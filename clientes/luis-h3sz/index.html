@@ -406,7 +406,7 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 
 /* ================= Plan · bloque 2 · 4 semanas · fase Base ================= */
 const FOCUS={
-  1:["Bloque 2: un poco más de esfuerzo","¡Empezamos el bloque 2, Luis! Mismos días que antes. Ahora termina cada serie sintiendo que te quedan 2 o 3 repeticiones, no 4: un poquito más de esfuerzo, porque ya te mueves mejor. El jueves estrenas la Fuerza B en el gimnasio. Y tus paseos ya cuentan como entreno: 2 a la semana, tranquilos."],
+  1:["Bloque 2: un poco más de esfuerzo","¡Empezamos el bloque 2, Luis! Como el jueves te vas de viaje, esta semana entrenas lunes, martes y miércoles. Ahora termina cada serie sintiendo que te quedan 2 o 3 repeticiones, no 4: un poquito más de esfuerzo, porque ya te mueves mejor. El jueves estrenas la Fuerza B en el gimnasio. Y tus paseos ya cuentan como entreno: 2 a la semana, tranquilos."],
   2:["Sumar repeticiones","Mismos pesos y busca hacer 1 o 2 repeticiones más que la semana pasada. Cuando llegues a 12 con 2-3 en la recámara, la app te dirá que subas. El martes 8 es festivo: si el gimnasio está cerrado, haz la Fuerza A el lunes."],
   3:["Paso a paso","Sigue lo que te diga la app en cada ejercicio: sumar repeticiones o subir un poco el peso. En la piscina, 25 minutos tranquilos, como siempre: cuenta minutos, no largos."],
   4:["Semana de Navidad","Semana de fiestas, ¡disfrútala! Si el jueves 24 no puedes, haz la Fuerza A el lunes 22 y la Fuerza B el miércoles 23, y cambia la piscina por un paseo tranquilo. Y si un día solo tienes 20 minutos, haz la sesión mínima: mejor eso que nada."]
@@ -487,7 +487,7 @@ function sesCasa(w){return{type:"fuerza",t:"Fuerza B · en casa",dur:45,
   {n:"Elevación lateral de pierna con tobilleras",sets:2,reps:"12-15 / lado",rest:45,how:"Tumbado de lado, con una sola tobillera. Sube la pierna de arriba recta, sin girar la cadera, y baja despacio. Si se te hace fácil, sube y baja más lento antes que añadir peso: tienen que sobrarte 2-3 repeticiones.",alt:"Sin tobillera"}]}}
 
 const PLAN={
-  1:{mar:sesA(1),mie:sesNat(1),jue:sesC(1)},
+  1:{lun:sesA(1),mar:sesNat(1),mie:sesC(1)},   // jueves 3 de viaje: lunes, martes y miércoles
   2:{mar:sesA(2),mie:sesNat(2),jue:sesC(2)},
   3:{mar:sesA(3),mie:sesNat(3),jue:sesC(3)},
   4:{mar:sesA(4),mie:sesNat(4),jue:sesC(4)}
