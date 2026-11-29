@@ -357,11 +357,11 @@ details.more[open] summary::before{content:"▾ "}
    DATOS DEL CLIENTE · lo único que cambia de un cliente a otro
    ========================================================================= */
 const CLIENTE={
-  id:"alba-otbq",
+  id:"alba-otbq-b2",                  // bloque 2: datos separados del bloque 1 (que sigue en bloque-1/)
   nombre:"Alba",
   ejemplo:false,
   servicio:"Esencial",
-  inicio:"2026-11-02",                // lunes de la semana 1 (la app empieza el miércoles 4)
+  inicio:"2026-11-30",                // lunes de la semana 1 del bloque 2
   objetivo:"Ganar fuerza y sentirte ágil",
   nivel:"Principiante",
   edad:21, sexo:"mujer",
@@ -370,6 +370,7 @@ const CLIENTE={
 };
 /* Valoración de Paula al cerrar el bloque (aparece en Progreso → Informe). Sin datos de salud. */
 const INFORME={fuerte:"",mejorar:"",siguiente:""};
+const BLOQUES_ANT=[{n:"Bloque 1",fechas:"2 nov – 29 nov",url:"bloque-1/"}];
 
 /* ================= Fechas ================= */
 const START=(()=>{const [y,m,d]=CLIENTE.inicio.split("-").map(Number);return new Date(y,m-1,d)})();
@@ -408,94 +409,53 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 
 /* ================= Plan · 4 semanas · marcha → recuperación → base de fuerza ================= */
 const FOCUS={
-  1:["Semana de la marcha","Hoy todo va dirigido al sábado: piernas frescas, nada nuevo y descanso. Miércoles, rodaje corto; jueves, movilidad suave; viernes, descanso."],
-  2:["Recuperar y aprender la técnica","Tras la marcha, la semana es suave: un paseo o bici el martes y 2 sesiones de técnica con cargas muy cómodas. Si esta semana te viene la regla, guíate por cómo te encuentras."],
-  3:["Empiezan tus 3 días de fuerza","Lunes, miércoles y viernes fuerza; martes, rodaje suave. Piernas: la semana pasada te sobraba mucho, así que sube hasta que te sobren 3-4 repeticiones. Hombro: esta semana, todo más suave y el face pull y la rotación, con goma."],
-  4:["Una semana a tu medida","Fuerza lunes, martes y jueves; el miércoles, natación suave, y de viernes a domingo descansas. Mantenemos las cargas y las 2 series porque esta semana has dormido poco y has ido baja de energía: primero recuperamos y luego subimos. Los brazos, de uno en uno y empezando por el izquierdo, para que no tire todo el derecho."],
+  1:["Tu plan, a tu medida","Ahora son 2 días de fuerza: lunes y jueves, cuerpo completo en 45'. El miércoles, si te apetece, a nadar. Mejor 2 días que hagas siempre que 4 que no te caben. Esta semana, 2 series para coger el ritmo."],
+  2:["Tres series en lo principal","Sentadilla, hip thrust, peso muerto y los remos pasan a 3 series porque ya los dominas. Si una semana vas sin energía, haz 2 y no pasa nada: mejor eso que saltarte el día."],
+  3:["Consolidar","Mismo plan que la semana pasada. Donde completes las repeticiones con margen, sube un poco el peso. El brazo izquierdo sigue marcando el ritmo."],
+  4:["Semana de Navidad","Semana más suave: 2 series y sin apurar. Fuerza el lunes 21 y el miércoles 23, y los días de fiesta, a disfrutar y a pasear."]
 };
-const WARM_F=["4' de bici o elíptica suave (RPE 3)","Movilidad de cadera, tobillo y hombro (3')","1 serie ligera de cada ejercicio principal"];
-const WARM_M=["5' andando a buen paso","Movilidad suave de tobillo y cadera"];
-const DOLOR="Si la rodilla o el hombro te molestan en un ejercicio, usa la alternativa y apúntalo en las notas. Si la molestia va a más, para y avísame.";
+const WARM_F=["4' de bici o elíptica suave (RPE 3)","Movilidad de cadera, tobillo y hombro (3')","Pasos laterales y cambios de dirección: 2 × 20\", sin saltos","1 serie ligera de cada ejercicio principal"];
+const IZQ="Empieza siempre por el brazo izquierdo y, con el derecho, haz las mismas repeticiones aunque pudieras hacer más.";
 
-/* Fuerza A · piernas y core */
-function sesA(w){const s=2,su=2,rb=w===2?"4":"3-4";return{type:"fuerza",t:w===2?"Fuerza A · técnica":"Fuerza A · piernas y core",dur:45,
-  goal:w===2?"Aprender a moverte bien con cargas muy cómodas. Hoy no se trata de cansarte.":"Fuerza de piernas y cadera, con ejercicios amables para la rodilla.",
-  warm:WARM_F,cool:["3' andando suave","Estiramiento suave de cadera y cuádriceps"],
-  after:DOLOR+" Incluye proteína en tu siguiente comida.",
+/* Fuerza 1 · lunes · sentadilla, remo, hip thrust, press */
+function f1(w){const S=w===2||w===3?3:2,a=2,b1=w===1;return{type:"fuerza",t:"Fuerza 1 · cuerpo completo",dur:45,
+  goal:w===4?"Sesión suave antes de las fiestas: los mismos ejercicios, con menos series y sin apurar.":"Piernas fuertes y espalda equilibrada. Los brazos, de uno en uno: así el izquierdo no se esconde detrás del derecho.",
+  warm:WARM_F,cool:["3' andando suave","Estiramiento suave de cadera y pecho"],
+  after:"Si el hombro te molesta en un ejercicio, usa la alternativa o la goma y avísame. Incluye proteína en tu siguiente comida.",
   ex:[
-  {n:"Sentadilla goblet a cajón",sets:s,sug:w===4?"La semana pasada, 7 kg × 10 con RIR 3. <b>Mantén 7 kg</b> esta semana: subimos cuando duermas y tengas energía.":w===3?"La semana pasada, 3 kg × 10 y te sobraban 4 o más. Prueba con <b>6-8 kg</b> y ajusta para que te sobren 3-4 repeticiones.":"",lo:8,hi:10,rir:rb,rirMin:3,rest:90,inc:2,incTxt:"2 kg",how:"Mancuerna pegada al pecho. Siéntate hacia atrás hasta rozar el cajón y levántate sin impulso, con las rodillas en la línea de los pies.",alt:"Prensa de piernas"},
-  {n:"Hip thrust",sets:s,sug:w===4?"La semana pasada, 15 kg × 10 con RIR 3. <b>Mantén 15 kg</b> esta semana: subimos cuando duermas y tengas energía.":w===3?"La semana pasada, 6 kg × 10 y te sobraban 4 o más. Prueba con <b>10-15 kg</b> y ajusta para que te sobren 3-4 repeticiones.":"",lo:8,hi:10,rir:rb,rirMin:3,rest:90,inc:5,incTxt:"5 kg",how:"Espalda alta apoyada en el banco. Sube apretando glúteos, sin arquear la zona lumbar.",alt:"Puente de glúteo en el suelo"},
-  {n:"Remo con mancuerna",sets:su,sug:w===4?"<b>Mantén 7 kg.</b> Empieza siempre por el brazo izquierdo y, con el derecho, haz las mismas repeticiones aunque pudieras hacer más.":"",lo:10,hi:12,rir:"2-3",rirMin:2,rest:75,inc:2,incTxt:"la siguiente mancuerna",how:"Mano y rodilla en el banco, espalda recta. Lleva el codo hacia la cadera sin girar el tronco.",alt:"Remo en máquina"},
-  {n:"Plancha lateral",sets:s,time:"20-30\" / lado",rest:45,how:"Codo bajo el hombro y cuerpo en línea recta. Empuja el suelo con el antebrazo.",alt:"Con las rodillas apoyadas"}]}}
+  {n:"Sentadilla goblet a cajón",sets:S,lo:8,hi:10,rir:"3",rirMin:3,rest:90,inc:2,incTxt:"2 kg",sug:b1?"La última vez, 7 kg × 10 y te sobraban 4. Sube a <b>9 kg</b> y que te sobren 3.":"",how:"Mancuerna pegada al pecho. Siéntate hacia atrás hasta rozar el cajón y levántate sin impulso, con las rodillas en la línea de los pies.",alt:"Prensa de piernas"},
+  {n:"Remo con mancuerna",sets:S,lo:10,hi:12,rir:"2-3",rirMin:2,rest:60,inc:2,incTxt:"la siguiente mancuerna",sug:b1?"<b>Mantén 7 kg</b>: con el izquierdo te sobraban 2 y con el derecho, 4. "+IZQ:"",how:"Mano y rodilla en el banco, espalda recta. Lleva el codo hacia la cadera sin girar el tronco. "+IZQ,alt:"Remo en máquina a una mano"},
+  {n:"Hip thrust",sets:S,lo:8,hi:10,rir:"3",rirMin:3,rest:90,inc:5,incTxt:"5 kg",sug:b1?"La última vez, 15 kg × 10 con RIR 2 porque estabas cansada. <b>Mantén 15 kg</b> y que te sobren 3.":"",how:"Espalda alta apoyada en el banco. Sube apretando glúteos, sin arquear la zona lumbar.",alt:"Puente de glúteo en el suelo"},
+  {n:"Press inclinado a una mano (agarre neutro)",sets:a,lo:8,hi:10,rir:"3",rirMin:3,rest:60,inc:1,incTxt:"la siguiente mancuerna",sug:b1?"Empieza con la mancuerna de <b>6 kg</b>. "+IZQ:"",how:"Banco a unos 30°. Una mancuerna, la otra mano en el abdomen. Palma mirando hacia dentro, escápula atrás y abajo, y baja con control hasta la altura del pecho. "+IZQ,alt:"Press en máquina a un brazo"},
+  {n:"Face pull con goma",sets:a,reps:"12-15",rest:45,how:"Goma a la altura de la cara (si el hombro se queja, a la altura del pecho). Tira separando las manos y llevando los codos atrás, despacio y sin dolor.",alt:"Aperturas inversas con goma"},
+  {n:"Plancha lateral",sets:a,time:"20-30\" / lado",rest:45,how:"Codo bajo el hombro y cuerpo en línea recta. Empuja el suelo con el antebrazo.",alt:"Con las rodillas apoyadas"}]}}
 
-/* Fuerza B · tren superior y hombros */
-function sesB(w){const s=2,rb=w===2?"4":"3-4",hc=w>=3,uni=w>=4;return{type:"fuerza",t:w===2?"Fuerza B · técnica":"Fuerza B · espalda y hombros",dur:45,
-  goal:"Espalda y hombros fuertes y estables. Empujamos con un ángulo cómodo para el hombro y no por encima de la cabeza.",
-  warm:WARM_F,cool:["Movilidad de hombros con palo (1')","Estiramiento suave de pecho"],
-  after:(uni?"Hoy, cada brazo trabaja solo: así el izquierdo no puede esconderse detrás del derecho. Empieza siempre por el izquierdo. Si algo te molesta, usa la goma o la alternativa y avísame. ":hc?"Hombro izquierdo: si algún ejercicio te molesta, usa la goma o la alternativa, apúntalo en las notas y avísame. Mejor quedarte corta que pasarte. ":DOLOR+" ")+(uni?"":"Fin de semana: rellena el check-in el domingo."),
-  ex:uni?[
-  {n:"Press inclinado a una mano (agarre neutro)",sets:s,lo:8,hi:10,rir:"3",rirMin:3,rest:60,inc:1,incTxt:"la siguiente mancuerna",sug:"Con la mancuerna de 6 kg. Primero todas las repeticiones con el izquierdo y luego las mismas con el derecho. Descansa al terminar los dos brazos.",how:"Banco a unos 30°. Una mancuerna, la otra mano en el abdomen. Palma mirando hacia dentro, escápula atrás y abajo, y baja con control hasta la altura del pecho.",alt:"Press en máquina a un brazo"},
-  {n:"Jalón a una mano",sets:s,lo:10,hi:12,rir:"3",rirMin:3,rest:60,inc:2.5,incTxt:"1 placa",sug:"Es nuevo: empieza con <b>7-9 kg</b> y ajusta para que te sobren 3 repeticiones con el izquierdo. El derecho usa el mismo peso.",how:"En la polea alta con un agarre de una mano, sentada o de rodillas. Tira llevando el codo hacia el costado, sin girar el tronco.",alt:"Jalón a una mano con goma"},
-  {n:"Face pull con goma",sets:s,reps:"12-15",rest:60,how:"Goma a la altura de la cara (si el hombro se queja, a la altura del pecho). Tira separando las manos y llevando los codos atrás, despacio y sin dolor.",alt:"Aperturas inversas con goma"},
-  {n:"Rotación externa con goma",sets:2,reps:"12-15 / lado",rest:45,how:"Codo pegado al costado con una toalla. Gira el antebrazo hacia fuera despacio, sin mover el codo. Empieza por el izquierdo.",alt:"Solo el movimiento, sin goma"},
-  {n:"Dead bug",sets:2,reps:"8 / lado",rest:45,how:"Zona lumbar pegada al suelo. Suelta el aire al estirar brazo y pierna contrarios.",alt:"Solo piernas"}]:[
-  {n:"Press inclinado con mancuernas (agarre neutro)",sets:s,lo:8,hi:10,rir:hc?"3":rb,rirMin:3,sug:w===3?"La semana pasada, 6 kg con RIR 2. <b>Mantén 6 kg</b> y que te sobren 3 repeticiones.":"",rest:90,inc:2,incTxt:"1 kg por mano",how:"Banco a unos 30°. Palmas mirándose, escápulas atrás y abajo. Baja con control hasta la altura del pecho.",alt:"Press en máquina"},
-  {n:"Jalón al pecho (agarre neutro)",sets:s,lo:10,hi:12,rir:hc?"3":"2-3",rirMin:hc?3:2,sug:w===3?"La semana pasada, 20 kg con RIR 0: fuiste al límite. <b>Baja a 15-17,5 kg</b> para que te sobren 3 repeticiones.":"",rest:75,inc:2.5,incTxt:"1 placa",how:"Pecho arriba. Tira llevando los codos hacia abajo y atrás, sin balancearte.",alt:"Jalón con banda elástica"},
-  hc?{n:"Face pull con goma",sets:s,reps:"12-15",rest:60,how:"Goma a la altura de la cara. Tira separando las manos y llevando los codos atrás y arriba, despacio y sin dolor. Elige una goma con la que te sobren 3 o más.",alt:"Aperturas inversas con goma"}:
-  {n:"Face pull en polea",sets:s,lo:12,hi:15,rir:"2-3",rirMin:2,rest:60,inc:2.5,incTxt:"1 placa",how:"Cuerda a la altura de la cara. Tira separando las manos y llevando los codos atrás y arriba.",alt:"Aperturas inversas con banda"},
-  {n:hc?"Rotación externa con goma":"Rotación externa en polea",sets:2,reps:"12-15 / lado",rest:45,how:"Codo pegado al costado con una toalla. Gira el antebrazo hacia fuera despacio, sin mover el codo."+(hc?" Goma suave: tiene que ser fácil y sin molestia.":" Peso muy ligero."),alt:hc?"Solo el movimiento, sin goma":"Con banda elástica"},
-  {n:"Dead bug",sets:2,reps:"8 / lado",rest:45,how:"Zona lumbar pegada al suelo. Suelta el aire al estirar brazo y pierna contrarios.",alt:"Solo piernas"}]}}
-
-/* Fuerza C · cuerpo completo + agilidad */
-function sesC(w){const s=2,su=2;return{type:"fuerza",t:"Fuerza C · cuerpo completo y agilidad",dur:45,
-  goal:"Cadena posterior, una pierna cada vez y un poco de agilidad: lo que te hace sentirte ligera y ágil.",
+/* Fuerza 2 · jueves · bisagra, jalón, una pierna, empuje, carga */
+function f2(w){const S=w===2||w===3?3:2,a=2,b1=w===1;return{type:"fuerza",t:"Fuerza 2 · cuerpo completo",dur:45,
+  goal:w===4?"Última sesión del año: suave, con buena técnica y sin apurar.":"Cadera, espalda y una pierna cada vez, y un poco de agilidad en el calentamiento: lo que te hace sentirte ligera y ágil.",
   warm:WARM_F,cool:["3' andando suave","Estira lo que notes cargado"],
-  after:DOLOR+" Fin de semana: rellena el check-in el domingo.",
+  after:"Si el hombro te molesta en un ejercicio, usa la alternativa o la goma y avísame. Fin de semana: rellena el check-in el domingo.",
   ex:[
-  {n:"Peso muerto rumano con mancuernas",sets:s,lo:8,hi:10,rir:"3-4",rirMin:3,rest:90,inc:2,incTxt:"1 kg por mano",how:"Cadera atrás, mancuernas pegadas a las piernas y espalda neutra. Baja hasta notar tensión detrás del muslo.",alt:"Puente de glúteo con peso"},
-  {n:"Subida al cajón (por pierna)",sets:s,lo:8,hi:10,rir:"2-3",rirMin:2,rest:75,inc:1,incTxt:"1 kg por mano",how:"Cajón bajo, a media espinilla. Sube empujando con la pierna de arriba, sin impulsarte con la de abajo y con la rodilla en la línea del pie.",alt:"Puente de glúteo a una pierna"},
-  w>=4?{n:"Press en polea a una mano",sets:su,lo:10,hi:12,rir:"3",rirMin:3,rest:60,inc:2.5,incTxt:"1 placa",sug:"Es nuevo: elige un peso con el que te sobren 3 repeticiones con el izquierdo, y el derecho usa el mismo.",how:"De pie, de espaldas a la polea a la altura del pecho, con un pie delante. Empuja al frente sin girar el tronco. Empieza por el izquierdo.",alt:"Press con mancuerna a una mano en banco"}:{n:"Flexiones inclinadas",sets:su,reps:"6-10",rest:75,how:"Manos en un banco o en la barra de la máquina Smith. Cuerpo en línea recta y codos a unos 45° del cuerpo. Cuanto más baja la superficie, más difícil.",alt:"Press en máquina"},
-  w>=4?{n:"Paseo de maleta (una mano)",sets:su,reps:"20 m / lado",rest:60,inc:2,incTxt:"2 kg",kg:true,how:"Una mancuerna en una sola mano, hombros a la misma altura y tronco recto, sin inclinarte hacia el peso. Empieza por el izquierdo.",alt:"Con kettlebell"}:{n:"Paseo del granjero",sets:su,reps:"30 m",rest:60,inc:2,incTxt:"2 kg por mano",kg:true,how:"Hombros abajo, tronco recto y pasos cortos.",alt:"Con kettlebells"},
-  {n:"Pasos laterales y cambios de dirección",sets:2,time:"30\"",rest:45,how:"Pasos laterales cortos y rápidos durante 3-4 m, toca el suelo, y vuelta. Sin saltos y con las rodillas suaves.",alt:"Pasos laterales con banda en las rodillas, andando"}]}}
+  {n:"Peso muerto rumano con mancuernas",sets:S,lo:8,hi:10,rir:"3",rirMin:3,rest:90,inc:2,incTxt:"1 kg por mano",sug:b1?"La última vez, 9 kg × 10 y te sobraban 5. Sube <b>2 kg</b> y que te sobren 3.":"",how:"Cadera atrás, mancuernas pegadas a las piernas y espalda neutra. Baja hasta notar tensión detrás del muslo.",alt:"Puente de glúteo con peso"},
+  {n:"Jalón a una mano",sets:S,lo:10,hi:12,rir:"3",rirMin:3,rest:60,inc:2.5,incTxt:"1 placa",sug:b1?"Es nuevo: empieza con <b>7-9 kg</b> y ajusta para que te sobren 3 con el izquierdo. El derecho, el mismo peso.":"",how:"En la polea alta con un agarre de una mano, sentada o de rodillas. Tira llevando el codo hacia el costado, sin girar el tronco. "+IZQ,alt:"Jalón a una mano con goma"},
+  {n:"Subida al cajón (por pierna)",sets:a,lo:8,hi:10,rir:"2-3",rirMin:2,rest:75,inc:1,incTxt:"1 kg por mano",how:"Cajón bajo, a media espinilla. Sube empujando con la pierna de arriba, sin impulsarte con la de abajo y con la rodilla en la línea del pie.",alt:"Puente de glúteo a una pierna"},
+  {n:"Press en polea a una mano",sets:a,lo:10,hi:12,rir:"3",rirMin:3,rest:60,inc:2.5,incTxt:"1 placa",sug:b1?"Es nuevo: elige un peso con el que te sobren 3 con el izquierdo. "+IZQ:"",how:"De pie, de espaldas a la polea a la altura del pecho, con un pie delante. Empuja al frente sin girar el tronco. "+IZQ,alt:"Press con mancuerna a una mano en banco"},
+  {n:"Rotación externa con goma",sets:a,reps:"12-15 / lado",rest:45,how:"Codo pegado al costado con una toalla. Gira el antebrazo hacia fuera despacio, sin mover el codo. Empieza por el izquierdo.",alt:"Solo el movimiento, sin goma"},
+  {n:"Paseo de maleta (una mano)",sets:a,reps:"20 m / lado",rest:60,inc:2,incTxt:"2 kg",kg:true,how:"Una mancuerna en una sola mano, hombros a la misma altura y tronco recto, sin inclinarte hacia el peso. Empieza por el izquierdo.",alt:"Con kettlebell"}]}}
 
-/* Motor y movilidad */
-function natacion(){return{type:"motor",t:"Natación suave",dur:40,
-  goal:"Mover el cuerpo sin impacto y descansar las piernas entre las sesiones de fuerza. Todo suave.",warm:["3' de movilidad de hombros fuera del agua","2 largos muy suaves"],cool:["Ducha y estira suave lo que notes cargado"],
+function natacion(){return{type:"motor",opt:true,t:"Natación suave · opcional",dur:40,
+  goal:"Si te apetece y tienes tiempo: mover el cuerpo sin impacto entre las dos sesiones de fuerza. Si no, un paseo y listo.",warm:["3' de movilidad de hombros fuera del agua","2 largos muy suaves"],cool:["Ducha y estira suave lo que notes cargado"],
   cardio:{mins:25,txt:"Natación a ritmo cómodo, con pausas en la pared cuando quieras. Si el hombro izquierdo se queja en algún estilo, cámbialo o usa tabla de piernas"},
-  after:"Hoy no cuenta la velocidad: que salgas del agua con más energía de la que entraste."}}
-function rodaje(w){const mins={3:30,4:35}[w];return{type:"motor",t:"Rodaje suave",dur:mins+10,
-  goal:"Mantener tu base de carrera sin que te pese el invierno. Hoy todo suave.",warm:WARM_M,cool:["5' andando","Estira gemelos y cadera"],
-  cardio:{mins,txt:"Carrera suave, más despacio que cuando sales sola. Si te cuesta hablar, camina un poco y sigue"},
-  after:"Si hace muy mal tiempo, haz el mismo tiempo en cinta o elíptica."}}
-function progresiones(){return{type:"motor",t:"Rodaje corto + 4 progresiones",dur:35,
-  goal:"Soltar piernas antes del sábado, sin cansarte.",warm:WARM_M,cool:["5' andando","Estira suave gemelos y cadera"],
-  cardio:{mins:25,txt:"Unos 4 km muy suaves. Al final, 4 progresiones de 20\": acelera poco a poco hasta un ritmo alegre (nunca a tope) y camina 1' entre ellas"},
-  after:"Mañana, solo movilidad. Prepara ya la mochila y lo que vas a comer el sábado."}}
-function movPre(){return{type:"mov",t:"Movilidad suave",dur:20,
-  goal:"Llegar al sábado con las piernas sueltas. Hoy nada de fuerza ni de carrera.",warm:["2' de respiración tranquila tumbada"],cool:["Respira tranquila 1'"],
-  after:"Mañana viernes, descanso: como mucho un paseo suave de 15-20'. Deja la mochila lista, cena algo que ya conozcas y acuéstate temprano.",
-  ex:[
-  {n:"Movilidad de tobillo en pared",sets:2,reps:"10 / lado",rest:20,how:"Pie a un palmo de la pared. Lleva la rodilla a tocarla sin levantar el talón.",alt:"De pie, balanceando la rodilla adelante"},
-  {n:"Gato-camello",sets:2,reps:"8",rest:20,how:"A cuatro patas, redondea y arquea la espalda despacio, siguiendo la respiración.",alt:"Sentada en una silla"},
-  {n:"Estiramiento de flexores de cadera",sets:2,time:"30\" / lado",rest:20,how:"Rodilla atrás apoyada, aprieta el glúteo y lleva la cadera un poco adelante.",alt:"De pie, con un pie en un escalón"},
-  {n:"Rotaciones de hombro con palo",sets:2,reps:"8",rest:20,how:"Palo o toalla con las manos separadas. Pasa por delante y por encima solo hasta donde no moleste.",alt:"Círculos de brazos"}]}}
-function marcha(){return{type:"motor",t:"La marcha · 47,5 km",dur:600,durTxt:"Sábado",
-  goal:"Disfrutarla y llegar entera. El ritmo de los primeros kilómetros tiene que parecerte demasiado fácil.",
-  warm:["Desayuno conocido unas 3 horas antes","10' andando suave y movilidad de tobillo y cadera"],
-  cool:["Camina suave unos minutos","Come y bebe en cuanto puedas","Ducha y piernas en alto"],
-  after:"Durante la marcha: bebe un poco cada 15-20' y come algo cada hora desde el principio, aunque no tengas hambre. Nada de comida, ropa ni zapatillas nuevas. Mañana, descanso."}}
-function recup(){return{type:"motor",t:"Paseo o bici suave",dur:30,
-  goal:"Mover las piernas para recuperar después de la marcha. Si sigues con agujetas, solo paseo.",warm:["Empieza muy despacio"],cool:["Estira suave lo que notes cargado"],
-  cardio:{mins:30,txt:"Paseo, bici o natación suave"},
-  after:"Si todavía notas las piernas muy cargadas, cambia este día por descanso."}}
+  after:"Es opcional: si no puedes, no cuenta como sesión perdida."}}
 
 const PLAN={
-  1:{mie:progresiones(),jue:movPre(),sab:marcha()},
-  2:{mar:recup(),mie:sesA(2),vie:sesB(2)},
-  3:{lun:sesA(3),mar:rodaje(3),mie:sesB(3),vie:sesC(3)},
-  4:{lun:sesA(4),mar:sesB(4),mie:natacion(),jue:sesC(4)}
+  1:{lun:f1(1),mie:natacion(),jue:f2(1)},
+  2:{lun:f1(2),mie:natacion(),jue:f2(2)},
+  3:{lun:f1(3),mie:natacion(),jue:f2(3)},
+  4:{lun:f1(4),mie:f2(4)}               // jueves 24, Nochebuena: Fuerza 2 el miércoles 23
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
+const DAYSC=w=>DAYS(w).filter(d=>!PLAN[w][d].opt);   // las opcionales no cuentan en la adherencia
 
 /* ================= Estado (en el móvil del cliente) ================= */
 const LS="pct-"+CLIENTE.id;
@@ -850,7 +810,7 @@ const pdate=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=
    Se rellena solo con lo que el cliente apunta. Paula añade su valoración en INFORME (sin datos de salud: la web es pública). */
 function renderInforme(){
   const IN=typeof INFORME!=="undefined"?INFORME:{};
-  let tot=0,dn=0;for(let w=1;w<=NW;w++)for(const dd of DAYS(w)){tot++;if(S.ses[sid(w,dd)]?.done)dn++}
+  let tot=0,dn=0;for(let w=1;w<=NW;w++)for(const dd of DAYSC(w)){tot++;if(S.ses[sid(w,dd)]?.done)dn++}
   let hb=0,hbMax=0;for(let w=1;w<=NW;w++){const x=S.hab[sid(w,"hab")]||{};HABITS.forEach(([k])=>{hbMax+=7;hb+=(x[k]||[]).filter(Boolean).length})}
   const sem=[];for(let w=1;w<=NW;w++)sem.push(S.ci["w"+w]?semaforo(w).split(" ")[0]:null);
   const verdes=sem.filter(v=>v==="VERDE").length,conCi=sem.filter(Boolean).length;
@@ -865,7 +825,7 @@ function renderInforme(){
   const chip=(v,i)=>`<span class="semchip ${v?v.toLowerCase():"na"}">S${i+1}<b>${v?v[0]+v.slice(1).toLowerCase():"—"}</b></span>`;
   const nota=IN.fuerte||IN.mejorar||IN.siguiente;
   return `<div class="card"><p class="eyebrow">Informe del bloque</p><h2>${esc(CLIENTE.objetivo)}</h2>
-      <p class="lead">${fmt(dateOf(1,"lun"))} – ${fmt(dateOf(NW,"dom"))}. Así han ido tus ${NW} semanas.</p></div>
+      <p class="lead">${fmt(dateOf(1,"lun"))} – ${fmt(dateOf(NW,"dom"))}. Así han ido tus ${NW} semanas.</p>${typeof BLOQUES_ANT!=="undefined"?BLOQUES_ANT.map(x=>`<p class="note"><a href="${x.url}">Ver tu ${esc(x.n)} (${esc(x.fechas)}) y su informe →</a></p>`).join(""):""}</div>
     <div class="wsum"><div><b>${dn}/${tot}</b><span>sesiones</span></div><div><b>${tot?Math.round(dn/tot*100):0}%</b><span>constancia</span></div><div><b>${verdes}/${conCi||NW}</b><span>semanas verdes</span></div><div><b>${hbMax?Math.round(hb/hbMax*100):0}%</b><span>hábitos</span></div></div>
     <div class="card"><p class="eyebrow">Semana a semana</p><h2>Tu semáforo</h2><div class="semrow">${sem.map(chip).join("")}</div>
       <p class="note">Sale de tus check-ins. Una semana en amarillo o rojo no es un fracaso: es la información que me ayuda a ajustar tu plan.</p></div>
@@ -883,7 +843,7 @@ function renderProgreso(){
   if(CLIENTE.ejemplo)h+=`<p class="example">Valores iniciales de ejemplo.</p>`;
   const d=(a,b,u)=>a!=null&&b!=null?`<span class="d" style="color:var(--muted)">${b-a>0?"+":""}${nf(b-a)} ${u}</span>`:`<span class="d"></span>`;
   if(s==="resumen"){
-    let tot=0,dn=0;for(let w=1;w<=NW;w++)for(const dd of DAYS(w)){tot++;if(S.ses[sid(w,dd)]?.done)dn++}
+    let tot=0,dn=0;for(let w=1;w<=NW;w++)for(const dd of DAYSC(w)){tot++;if(S.ses[sid(w,dd)]?.done)dn++}
     let hb=0;for(let w=1;w<=NW;w++){const x=S.hab[sid(w,"hab")]||{};HABITS.forEach(([k])=>hb+=(x[k]||[]).filter(Boolean).length)}
     const rp=[];for(let w=1;w<=NW;w++)for(const dd of DAYS(w)){const r=num(S.ses[sid(w,dd)]?.rpe);if(r!=null)rp.push(r)}
     h+=`<div class="card"><p class="eyebrow">Objetivo</p><h2>${esc(CLIENTE.objetivo)}</h2><p class="lead">Nivel ${esc(CLIENTE.nivel.toLowerCase())} · servicio ${esc(CLIENTE.servicio)}. ${pdate(I.fecha)?"Valoración inicial: "+fmt(pdate(I.fecha))+".":""} Los tests los haremos más adelante.</p></div>
@@ -908,11 +868,11 @@ function renderProgreso(){
   if(s==="fuerza"){
     const rms=[["rm_sentadilla","Sentadilla goblet"],["rm_hip","Hip thrust"],["rm_press","Press con mancuernas"],["rm_remo","Remo en máquina"]].map(([k,n])=>{
       const kg=num(T[k+"_kg"]),r=num(T[k+"_r"]);return `<div><span class="k">${n}</span><span class="v ${kg==null?"muted":""}">${kg!=null?nf(kg)+" kg":"—"}</span><span class="v ${r==null?"muted":""}">${r!=null?"× "+r:""}</span><span class="d"></span></div>`}).join("");
-    const bars=["Sentadilla goblet a cajón","Hip thrust","Press inclinado con mancuernas (agarre neutro)","Jalón al pecho (agarre neutro)","Remo con mancuerna","Peso muerto rumano con mancuernas"].map(name=>{
-      const vals=[2,3,4].map(w=>{for(const dd of DAYS(w)){const x=PLAN[w][dd];if(!x.ex)continue;const i=x.ex.findIndex(e=>e.n===name);if(i<0)continue;return num(S.ses[sid(w,dd)]?.ex?.[i]?.kg)}return null});
+    const bars=["Sentadilla goblet a cajón","Hip thrust","Peso muerto rumano con mancuernas","Remo con mancuerna","Jalón a una mano","Press inclinado a una mano (agarre neutro)"].map(name=>{
+      const vals=[1,2,3,4].map(w=>{for(const dd of DAYS(w)){const x=PLAN[w][dd];if(!x.ex)continue;const i=x.ex.findIndex(e=>e.n===name);if(i<0)continue;return num(S.ses[sid(w,dd)]?.ex?.[i]?.kg)}return null});
       const mx=Math.max(...vals.filter(v=>v!=null),0),last=[...vals].reverse().find(v=>v!=null);
       return `<div class="barrow"><div class="t">${name}<span>${last!=null?nf(last)+" kg":"sin datos"}</span></div>
-        <div class="bw">${vals.map((v,i)=>`<div><div class="track"><i style="width:${v!=null&&mx?Math.round(v/mx*100):0}%"></i></div><small>S${i+2}${v!=null?" · "+nf(v):""}</small></div>`).join("")}</div></div>`}).join("");
+        <div class="bw">${vals.map((v,i)=>`<div><div class="track"><i style="width:${v!=null&&mx?Math.round(v/mx*100):0}%"></i></div><small>S${i+1}${v!=null?" · "+nf(v):""}</small></div>`).join("")}</div></div>`}).join("");
     h+=`<div class="card"><p class="eyebrow">En el gimnasio</p><h2>Tus cargas semana a semana</h2><div class="bars">${bars}</div></div>`;
   }
   if(s==="informe")h+=renderInforme();
@@ -1000,7 +960,7 @@ const CIQ=[
   ["energia","¿Cómo has estado de energía y ánimo?","Muy bajo","Muy alto"]
 ];
 function weekAuto(w){
-  const ds=DAYS(w),dn=ds.filter(d=>S.ses[sid(w,d)]?.done).length;
+  const ds=DAYSC(w),dn=ds.filter(d=>S.ses[sid(w,d)]?.done).length;
   const rp=ds.map(d=>num(S.ses[sid(w,d)]?.rpe)).filter(v=>v!=null);
   const hs=S.hab[sid(w,"hab")]||{};
   return {tot:ds.length,dn,rpe:rp.length?rp.reduce((a,b)=>a+b,0)/rp.length:null,hab:HABITS.map(([k,t])=>[t,(hs[k]||[]).filter(Boolean).length])};
