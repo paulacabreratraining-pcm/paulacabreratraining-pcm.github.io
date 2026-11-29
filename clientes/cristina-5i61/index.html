@@ -399,6 +399,9 @@ const TLABEL={fuerza:"Fuerza",motor:"Motor",test:"Test"};
 const VIDEOS={
   // "Sentadilla goblet":"https://www.youtube.com/watch?v=XXXXXXXXXXX",
 };
+/* Nombre en inglés de cada máquina, como suele aparecer escrito en ella */
+const EN={"Cinta":"Treadmill","Bici sentada":"Recumbent bike","Prensa horizontal":"Seated leg press","Press de pecho en máquina":"Chest press","Remo sentado en máquina":"Seated row","Abductores en máquina":"Hip abduction","Pallof press en polea":"Cable","Patada de glúteo en máquina":"Glute kickback","Curl femoral sentada":"Seated leg curl","Jalón al pecho":"Lat pulldown","Press de hombro en máquina":"Shoulder press"};
+const enTag=n=>EN[n]?`<small style="display:block;font-weight:600;font-size:12px;color:var(--muted)">(${esc(EN[n])})</small>`:"";
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 const vidUrl=e=>e.vid||VIDEOS[e.n]||"https://www.youtube.com/results?search_query="+encodeURIComponent("técnica "+e.n);
 const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="noopener">${PLAY} Ver vídeo${e.vid||VIDEOS[e.n]?"":" en YouTube"}</a>`;
@@ -407,7 +410,7 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 const FOCUS={
   1:["Volvemos con calma","Dos series de cada ejercicio y cargas cómodas: termina cada serie sintiendo que podías hacer 3 o 4 más. Esta semana la fuerza es martes y viernes. Lo importante es moverte bien y apuntar los pesos."],
   2:["Repetimos y apuntamos","Repetimos la semana 1, con 2 series, porque la sesión B se quedó sin hacer. El martes empiezas por la B y el viernes haces la A. Muy importante: apunta los kilos y las repeticiones de cada ejercicio, que así la app te dice cuándo subir."],
-  3:["Vuelven los jueves","Fuerza martes y jueves, como querías. Añadimos 10 minutos suaves al final de cada sesión de fuerza: el martes en bici y el jueves andando en cinta. Es lo único que cambia."],
+  3:["Tres series","Hiciste la semana completa, así que pasamos a 3 series. Vuelven los jueves y añadimos 10 minutos suaves al final: el martes en bici y el jueves andando en cinta. La patada de glúteo ya es en la máquina que te enseñé, empezando con poco peso."],
   4:["Cerrar el mes","Misma estructura que la semana pasada. Si subes de carga, solo donde la app te lo diga. Al terminar, quedamos para tu valoración presencial."]
 };
 const WARM_A=["5' andando en cinta a paso cómodo (RPE 3): así sumas pasos","Movilidad de cadera y hombros, de pie (3')","1 serie ligera del primer ejercicio con carga"];
@@ -441,7 +444,7 @@ function sesB(w,last){const s=w<=2?2:3;return{type:"fuerza",t:"Fuerza B · glút
   easyEnd:w>=3?10:null,easyTxt:"bici sentada suave · RPE 3",
   ex:[
   {n:"Sentadilla en pared con foam roller",sets:s,reps:"8-10",rest:60,how:"El foam roller entre la pared y la zona lumbar, pies un paso por delante. Baja deslizando solo un poco, sin llegar a sentarte, y sube empujando el suelo. Suelta el aire al subir. Si notas la rodilla, baja menos y apúntalo en la nota.",alt:"Sentadilla isométrica en pared"},
-  {n:"Patada de glúteo en polea",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:60,inc:1.25,incTxt:"la placa más pequeña",how:"De pie, agarrada a la máquina con las dos manos y la tobillera puesta. Lleva la pierna hacia atrás apretando el glúteo, sin arquear la zona lumbar, y vuelve despacio. Haz todas las repeticiones con una pierna y luego con la otra; apunta las de la pierna que te cueste más.",alt:"Abducción de pie en polea"},
+  {n:"Patada de glúteo en máquina",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:60,inc:2.5,incTxt:"1 placa",how:"Como la vimos juntas: pecho y antebrazos apoyados, el pie en la plataforma. Empuja hacia atrás apretando el glúteo, sin arquear la zona lumbar, y vuelve despacio. Empieza con poco peso. Haz todas las repeticiones con una pierna y luego con la otra; apunta las de la que te cueste más.",alt:"Abductores en máquina"},
   {n:"Curl femoral sentada",sets:s,lo:10,hi:12,rir:"2-3",rirMin:2,rest:60,inc:2.5,incTxt:"1 placa",how:"Ajusta el rodillo justo encima del tobillo. Lleva los talones hacia abajo y atrás y vuelve despacio.",alt:"Curl femoral en polea de pie"},
   {n:"Jalón al pecho",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho arriba. Tira llevando los codos hacia abajo y atrás, hasta la parte alta del pecho.",alt:"Jalón con agarre neutro"},
   {n:"Press de hombro en máquina",sets:s,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada y abdomen firme. Sube soltando el aire, sin arquear la zona lumbar.",alt:"Elevaciones laterales con mancuernas ligeras"},
@@ -566,7 +569,7 @@ function exCard(w,id,e,i){
   const sg=suggest(e,prevLog(w,e.n));
   const loaded=e.lo||e.kg;
   return `<div class="ex">
-    <div class="exhead"><span class="n">${esc(e.n)}<a class="vidchip" href="${esc(vidUrl(e))}" target="_blank" rel="noopener" aria-label="Vídeo de ${esc(e.n)}">${PLAY}</a></span><span class="rx">${rx}</span></div>
+    <div class="exhead"><span class="n">${esc(e.n)}<a class="vidchip" href="${esc(vidUrl(e))}" target="_blank" rel="noopener" aria-label="Vídeo de ${esc(e.n)}">${PLAY}</a>${enTag(e.n)}</span><span class="rx">${rx}</span></div>
     <div class="exmeta"><div class="dots">${dots}</div>${e.rir?`<span class="rirtag">RIR ${e.rir}</span>`:""}
       <button class="restbtn" type="button" data-rest="${e.rest}" data-label="${esc(e.n)}">${IC.timer} ${tdur(e.rest)}</button></div>
     ${sg?`<div class="sugg">${sg}</div>`:""}
@@ -652,7 +655,7 @@ function renderGuia(){
   if(s==="ejercicios"){
     const seen=new Map();for(let w=1;w<=NW;w++)for(const d of DAYS(w)){const x=PLAN[w][d];(x.ex||[]).forEach(e=>{if(!seen.has(e.n))seen.set(e.n,{e,type:x.type})})}
     h+=`<div class="card"><p class="eyebrow">Biblioteca</p><h2>Tus ejercicios</h2><p class="lead">Cómo hacer cada uno y qué hacer si la máquina está ocupada.</p>
-      <div class="lib">${[...seen.values()].map(({e})=>`<details class="more lib-i"><summary>${esc(e.n)}</summary><div class="morebody"><p>${esc(e.how)}</p><p>${vidBtn(e)}</p><p><b>Alternativa:</b> ${esc(e.alt)}</p></div></details>`).join("")}</div></div>`;
+      <div class="lib">${[...seen.values()].map(({e})=>`<details class="more lib-i"><summary>${esc(e.n)}${EN[e.n]?" ("+esc(EN[e.n])+")":""}</summary><div class="morebody"><p>${esc(e.how)}</p><p>${vidBtn(e)}</p><p><b>Alternativa:</b> ${esc(e.alt)}</p></div></details>`).join("")}</div></div>`;
   }
   if(s==="instalar"){
     h+=`<div class="card"><p class="eyebrow">Tu plan como una app</p><h2>Instálalo en tu móvil</h2>
@@ -702,7 +705,7 @@ const MAQ=[
   ["Remo sentado en máquina","Fuerza A","Asiento con las asas a la altura del pecho o un poco por debajo. Ajusta el apoyo del pecho para llegar a las asas con los brazos estirados sin despegarte."],
   ["Abductores en máquina","Fuerza A","Empieza con la apertura más cerrada, la que te resulte cómoda. Espalda apoyada y manos en las asas."],
   ["Pallof press en polea","Fuerza A","Polea a la altura del pecho. Ponte de lado, a un paso largo de la máquina."],
-  ["Patada de glúteo en polea","Fuerza B","Polea abajo del todo y tobillera en el tobillo. Agárrate a la máquina con las dos manos."],
+  ["Patada de glúteo en máquina","Fuerza B","Ajusta la plataforma del pecho para que la cadera quede libre. Antes de empezar, pon el peso más bajo y sube desde ahí."],
   ["Curl femoral sentada","Fuerza B","La rodilla, a la altura del eje de giro (la marca de la máquina). Rodillo justo encima del tobillo y almohadilla sujetando el muslo."],
   ["Jalón al pecho","Fuerza B","Ajusta la almohadilla de las piernas para que no se te levanten los muslos al tirar. Agarre algo más ancho que los hombros."],
   ["Press de hombro en máquina","Fuerza B","Asiento con las asas a la altura de los hombros al empezar. Espalda apoyada."]
@@ -711,7 +714,7 @@ function renderMaquinas(){
   let h=`<div class="card"><p class="eyebrow">Tus máquinas</p><h2>Cómo dejarlas listas</h2>
     <p class="lead">Antes de empezar cada ejercicio, ajusta la máquina. Apunta tu posición (número del asiento, del respaldo…) y la próxima vez lo tendrás hecho en un momento.</p>
     <p class="note">Lo que apuntas se guarda en este móvil.</p></div>`;
-  h+=MAQ.map(([n,ses,t],i)=>`<div class="card"><div class="sph"><b style="font-size:16px">${esc(n)}</b><span class="chip b">${esc(ses)}</span></div>
+  h+=MAQ.map(([n,ses,t],i)=>`<div class="card"><div class="sph"><b style="font-size:16px">${esc(n)}${enTag(n)}</b><span class="chip b">${esc(ses)}</span></div>
     <p class="lead" style="color:var(--ink)">${esc(t)}</p>
     <div class="field"><label for="maq-${i}">Mi ajuste</label><input class="txt" id="maq-${i}" data-maq="${esc(n)}" value="${esc(S.maq[n]||"")}" placeholder="Ej.: asiento 4, respaldo 2"></div></div>`).join("");
   return h;
@@ -793,7 +796,7 @@ function renderProgreso(){
       <p class="note">Las volveremos a medir juntas en tu valoración presencial. El peso sube y baja de un día a otro: fíjate en la tendencia.</p></div>`;
   }
   if(s==="fuerza"){
-    const bars=["Prensa horizontal","Patada de glúteo en polea","Press de pecho en máquina","Remo sentado en máquina","Jalón al pecho","Curl femoral sentada"].map(name=>{
+    const bars=["Prensa horizontal","Patada de glúteo en máquina","Press de pecho en máquina","Remo sentado en máquina","Jalón al pecho","Curl femoral sentada"].map(name=>{
       const vals=[1,2,3,4].map(w=>{for(const dd of DAYS(w)){const x=PLAN[w][dd];if(!x.ex)continue;const i=x.ex.findIndex(e=>e.n===name);if(i<0)continue;return num(S.ses[sid(w,dd)]?.ex?.[i]?.kg)}return null});
       const mx=Math.max(...vals.filter(v=>v!=null),0),last=[...vals].reverse().find(v=>v!=null);
       return `<div class="barrow"><div class="t">${name}<span>${last!=null?nf(last)+" kg":"sin datos"}</span></div>
