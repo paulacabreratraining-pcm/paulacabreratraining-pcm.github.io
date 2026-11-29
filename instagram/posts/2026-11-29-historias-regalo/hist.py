@@ -34,7 +34,7 @@ def pegar_tarjeta(im,cx,cy,ang,w=760):
 # 1
 im=fondo(); d=ImageDraw.Draw(im)
 d.text((80,330),'REGALA',font=f('InterDisplay-Black.otf',150),fill=OFF)
-d.text((80,485),'ENTRENAMIENTO',font=f('InterDisplay-Black.otf',100),fill=PINK)
+d.text((80,470),'SALUD',font=f('InterDisplay-Black.otf',150),fill=PINK)
 d.text((84,620),'esta Navidad',font=f('InterDisplay-BoldItalic.otf',70),fill=OFF)
 pegar_tarjeta(im,W//2,1130,-6)
 centro(d,'Un plan hecho a medida para alguien que quieres',f('InterDisplay-Medium.otf',38),1480,(201,214,230))
