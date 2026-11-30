@@ -526,6 +526,10 @@ const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setIt
 const sid=(w,d)=>`w${w}-${d}`;
 const ses=id=>S.ses[id]||(S.ses[id]={});
 const exSt=(id,i)=>{const s=ses(id);s.ex=s.ex||{};return s.ex[i]||(s.ex[i]={})};
+/* Corrección (30 nov): en la semana 3, lunes y miércoles, el peso apuntado en la sentadilla era de la prensa. Pasa a la nota, una sola vez. */
+["lun","mie"].forEach(d=>{const x=S.ses[sid(3,d)],st=x?.ex?.[0];if(!x||x.fixPrensa||!st||st.kg==null||st.kg==="")return;
+  const t="Prensa: "+[st.kg+" kg",st.reps!=null&&st.reps!==""?st.reps+" reps":"",st.rir!=null&&st.rir!==""?"RIR "+st.rir:""].filter(Boolean).join(" · ");
+  x.nota=(x.nota?x.nota+" · ":"")+t;delete st.kg;delete st.reps;delete st.rir;x.fixPrensa=1;save()});
 const tSt=id=>{const s=ses(id);return s.t||(s.t={})};
 
 /* ================= Utilidades ================= */
