@@ -322,6 +322,10 @@ details.more[open] summary::before{content:"▾ "}
 .instb .btn{padding:9px 12px;background:var(--surface)}
 .instb .x{appearance:none;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;width:32px;height:32px;cursor:pointer}
 .big-steps{font-size:14px;color:var(--ink);gap:8px}
+.linkbtn{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--blue-ink);font-weight:700;text-decoration:underline;cursor:pointer}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.btnrow .btn{flex:1 1 140px}
+input.hora{width:130px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -496,7 +500,7 @@ const nf=(n,d=1)=>Number(n).toLocaleString("es-ES",{maximumFractionDigits:d});
 const mmss=sec=>{sec=Math.max(0,Math.ceil(sec));return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`};
 const tdur=sec=>sec%60?(sec>=60?`${Math.floor(sec/60)}'${sec%60}"`:`${sec}"`):`${sec/60}'`;
 const num=v=>{if(v===""||v==null)return null;const n=parseFloat(String(v).replace(",","."));return isNaN(n)?null:n};
-function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2000)}
+function toast(t,ms){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),ms||2000)}
 const parseT=s=>{if(!s)return null;const m=String(s).trim().match(/^(\d{1,2})[:'.,](\d{1,2})$/);return m?+m[1]+(+m[2])/60:num(s)};
 
 /* Milla de Rockport (Kline et al., 1987): VO2máx en L/min → ml/kg/min */
@@ -550,7 +554,7 @@ function renderSemana(){
   const url=CLIENTE.checkinUrl;
   h+=`<div class="card"><div class="checkin"><div class="ic">${IC.form}</div><div><b>Check-in del domingo</b><p class="note">5 preguntas y me mandas tu semana por WhatsApp.</p></div></div>
     <button class="btn soft" type="button" data-tab="checkin">Ir al check-in</button></div>
-    <p class="note" style="text-align:center">Lo que apuntas se guarda en este móvil.</p>`;
+    <p class="note" style="text-align:center">Lo que apuntas se guarda en este móvil. <button class="linkbtn" type="button" data-gocopia="1">Haz una copia de seguridad</button></p>`;
   return h;
 }
 
@@ -657,7 +661,16 @@ function renderGuia(){
       </div></div>
     <div class="card"><p class="eyebrow">Ejemplo</p><h2>3 × 8-10 a RIR 3-4</h2>
       <div class="flow"><div><b>12 kg</b>10-10-10<br>RIR 3</div><span>→</span><div><b>14 kg</b>9-8-8<br>RIR 3</div><span>→</span><div><b>14 kg</b>10-10-9<br>RIR 3</div></div>
-      <p class="note">La app te propone la carga de cada ejercicio con lo que apuntaste la semana anterior. Si esa semana dormiste mal o estabas muy cansada, no subas.</p></div>`;
+      <p class="note">La app te propone la carga de cada ejercicio con lo que apuntaste la semana anterior. Si esa semana dormiste mal o estabas muy cansada, no subas.</p></div>
+    <div class="card"><p class="eyebrow">Imprevistos</p><h2>Si te saltas una sesión</h2>
+      <p class="lead">Pasa, y no estropea nada. Lo que cuenta es volver en la siguiente.</p>
+      <div class="tips">
+        <div><b>Si puedes, hazla al día siguiente</b>Y mueve las demás un día. Deja siempre un día entre dos sesiones de fuerza.</div>
+        <div><b>No juntes dos en un día</b>Te cansa más de lo que suma. Mejor una bien hecha que dos a medias.</div>
+        <div><b>Si ya es fin de semana, déjala</b>Empieza el lunes con lo que toca. No hace falta recuperarla.</div>
+        <div><b>Una semana o más sin entrenar</b>Repite los kilos de la última vez en vez de subir. En una o dos sesiones vuelves a tu ritmo.</div>
+      </div>
+      <p class="note">Si te pasa a menudo, cuéntamelo en el check-in y ajustamos tu semana a los días que de verdad tienes.</p></div>`;
   }
   if(s==="cardio"){
     h+=`<div class="card"><p class="eyebrow">Test del habla</p><h2>A qué ritmo vas</h2>
@@ -690,7 +703,18 @@ function renderGuia(){
         <li>Confirma con <b>Añadir</b>.</li></ol></div>
     <div class="card"><p class="eyebrow">Importante</p><h2>Ábrelo siempre desde el icono</h2>
       <p class="lead">Lo que apuntas se guarda en el navegador desde el que lo usas. Si un día lo abres desde WhatsApp y otro desde el icono, verás datos distintos.</p>
-      <p class="note">No borres los datos de navegación de Safari o Chrome: perderías lo que has apuntado. Lo importante ya me llega cada domingo con tu check-in.</p></div>`;
+      <p class="note">No borres los datos de navegación de Safari o Chrome: perderías lo que has apuntado. Lo importante ya me llega cada domingo con tu check-in.</p></div>
+    <div class="card"><p class="eyebrow">Avisos</p><h2>Tus sesiones en el calendario</h2>
+      <p class="lead">Elige a qué hora sueles entrenar y añade las sesiones que te quedan a tu calendario. Te avisará media hora antes.</p>
+      <div class="btnrow"><div class="field"><label for="cal-hora">Hora</label><input class="num hora" type="time" id="cal-hora" value="${esc(calHora())}"></div>
+        <button class="btn soft" type="button" data-cal="1">Añadir al calendario</button></div>
+      <p class="note">Si un día cambias de hora, muévela en tu calendario: tu plan no cambia.</p></div>
+    <div class="card" id="copia"><p class="eyebrow">Copia de seguridad</p><h2>Que no se pierda nada</h2>
+      <p class="lead">Guarda una copia de todo lo que has apuntado. Si cambias de móvil o se borran los datos del navegador, la recuperas en un momento.</p>
+      <div class="btnrow"><button class="btn" type="button" data-backup="1">Guardar copia</button>
+        <button class="btn soft" type="button" data-restore="1">Recuperar copia</button></div>
+      <input type="file" id="restore-file" accept=".json,application/json" hidden>
+      <p class="note">Guárdala en Archivos, en tu correo o mándatela por WhatsApp. Hazla, por ejemplo, cada domingo después del check-in.</p></div>`;
   }
   if(s==="seguridad"){
     h+=`<div class="card"><p class="eyebrow">Importante</p><h2>Cuándo parar y avisarme</h2>
@@ -1019,6 +1043,10 @@ document.addEventListener("click",e=>{
     const manual=()=>{box.focus();box.select();toast("Mantén pulsado el texto y cópialo")};
     try{navigator.clipboard.writeText(txt).then(()=>toast("Copiado. Pégalo en WhatsApp"),manual)}catch(_){manual()}return}
   if(t.dataset.goinst){tab="guia";SUB.guia="instalar";render();window.scrollTo(0,0);return}
+  if(t.dataset.gocopia){tab="guia";SUB.guia="instalar";render();$("#copia")?.scrollIntoView({block:"start"});return}
+  if(t.dataset.backup){backup();return}
+  if(t.dataset.restore){$("#restore-file").click();return}
+  if(t.dataset.cal){calendario();return}
   if(t.dataset.hideinst){try{localStorage.setItem(LS+"-inst","1")}catch(_){}render();return}
   if(t.dataset.sub){const [tb,k]=t.dataset.sub.split("|");SUB[tb]=k;render();return}
   if(t.dataset.w){week=Math.min(NW,Math.max(1,week+ +t.dataset.w));render();return}
@@ -1041,26 +1069,101 @@ document.addEventListener("input",e=>{const t=e.target;
   else if(t.dataset.rpe){ses(t.dataset.rpe).rpe=t.value;save()}
 });
 
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.ex){const [id,i,f]=t.dataset.ex.split("|");if(f==="kg"||f==="reps")record(id,+i)}
+  else if(t.id==="restore-file"&&t.files&&t.files[0]){restore(t.files[0]);t.value=""}
+  else if(t.id==="cal-hora"){try{localStorage.setItem(LS+"-hora",t.value)}catch(_){}}
+});
+
+/* ================= Récords =================
+   Compara con todo lo que ha apuntado antes en ese ejercicio (cualquier semana y día). */
+const recAvisado={};
+function record(id,i){
+  const m=id.match(/^w(\d+)-(\w+)$/);if(!m)return;const w=+m[1],d=m[2],e=PLAN[w]?.[d]?.ex?.[i];if(!e||(!e.lo&&!e.kg))return;
+  const l=S.ses[id]?.ex?.[i]||{},kg=num(l.kg),r=num(l.reps);if(kg==null||kg<=0)return;
+  let best=null;
+  for(let pw=1;pw<=NW;pw++)for(const pd of DAYS(pw)){const x=PLAN[pw][pd];if(!x.ex||sid(pw,pd)===id)continue;
+    x.ex.forEach((y,j)=>{if(y.n!==e.n)return;const q=S.ses[sid(pw,pd)]?.ex?.[j];const qk=num(q?.kg),qr=num(q?.reps);if(qk==null)return;
+      if(!best||qk>best.kg||(qk===best.kg&&(qr??0)>(best.r??0)))best={kg:qk,r:qr}})}
+  if(!best)return;
+  const masKg=kg>best.kg,masReps=e.lo&&kg===best.kg&&r!=null&&r>(best.r??0);
+  if(!masKg&&!masReps)return;
+  const key=`${id}|${i}|${kg}|${r}`;if(recAvisado[key])return;recAvisado[key]=1;
+  toast(`¡Nuevo récord en ${e.n}! ${masKg?nf(kg)+" kg":nf(kg)+" kg × "+r}`,3500);
+  try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(_){}
+}
+
+/* ================= Copia de seguridad =================
+   Guarda S tal cual (misma estructura) en un archivo. Recuperar escribe en la misma clave. */
+function backup(){
+  const data={app:"pct",id:CLIENTE.id,fecha:iso(new Date()),datos:S};
+  const name=`mi-plan-${String(CLIENTE.nombre).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"")||"copia"}-${iso(new Date())}.json`;
+  const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+  try{const f=new File([blob],name,{type:"application/json"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Copia de mi plan"}).then(()=>toast("Copia guardada"),()=>{});return}}catch(_){}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("Copia descargada");
+}
+function restore(file){
+  const r=new FileReader();
+  r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(_){toast("Ese archivo no es una copia de tu plan",3000);return}
+    const x=o&&o.app==="pct"&&o.datos;
+    if(!x||typeof x!=="object"){toast("Ese archivo no es una copia de tu plan",3000);return}
+    if(o.id&&o.id!==CLIENTE.id&&!confirm("Esta copia es de otro plan. ¿Quieres recuperarla igualmente?"))return;
+    const hay=Object.keys(S.ses).length||Object.keys(S.hab).length||Object.keys(S.ci).length||Object.keys(S.ini).length;
+    if(hay&&!confirm("Lo que hay apuntado en este móvil se cambiará por la copia del "+(o.fecha||"archivo")+". ¿Seguimos?"))return;
+    S={ses:x.ses||{},hab:x.hab||{},ci:x.ci||{},ini:x.ini||{}};
+    try{localStorage.setItem(LS,JSON.stringify(S))}catch(_){toast("No se pudo guardar en este móvil");return}
+    render();toast("Copia recuperada",3000)};
+  r.readAsText(file);
+}
+
+/* ================= Calendario =================
+   Crea un archivo .ics con las sesiones que quedan, a la hora elegida y con aviso 30' antes. */
+function calHora(){let h="";try{h=localStorage.getItem(LS+"-hora")||""}catch(_){}return /^\d{2}:\d{2}$/.test(h)?h:"18:00"}
+function calendario(){
+  const hora=($("#cal-hora")?.value||calHora()),[hh,mm]=hora.split(":").map(Number);
+  const p2=n=>String(n).padStart(2,"0"),stamp=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
+  const icsTxt=s=>String(s).replace(/[\\;,]/g,c=>"\\"+c).replace(/\n/g,"\\n");
+  const now=new Date(),ev=[];
+  for(let w=1;w<=NW;w++)for(const d of DAYS(w)){const s=PLAN[w][d],a=dateOf(w,d);a.setHours(hh,mm,0,0);if(a<now)continue;
+    const b=new Date(a.getTime()+(s.dur||60)*60000);
+    ev.push(["BEGIN:VEVENT",`UID:${CLIENTE.id}-${sid(w,d)}@paulacabreratraining`,`DTSTAMP:${stamp(now)}`,`DTSTART:${stamp(a)}`,`DTEND:${stamp(b)}`,
+      `SUMMARY:${icsTxt("Entreno · "+s.t)}`,`DESCRIPTION:${icsTxt("Semana "+w+". Abre tu plan para ver la sesión: "+location.href.split("#")[0])}`,
+      "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsTxt("Hoy toca: "+s.t)}`,"TRIGGER:-PT30M","END:VALARM","END:VEVENT"].join("\r\n"))}
+  if(!ev.length){toast("Ya no quedan sesiones en este bloque",3000);return}
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Paula Cabrera Training//Mi plan//ES","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
+  const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="mis-sesiones.ics";document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  try{localStorage.setItem(LS+"-hora",hora)}catch(_){}
+  toast(`${ev.length} sesiones listas para tu calendario`,3000);
+}
+
 /* ================= Temporizador ================= */
-let tEnd=0,tTot=0,tInt=null,ivQueue=null;
+let tEnd=0,tTot=0,tInt=null,ivQueue=null,wLock=null;
+/* Mantiene la pantalla encendida mientras corre el temporizador (si el móvil lo permite) */
+async function lockOn(){try{if("wakeLock" in navigator&&!wLock&&document.visibilityState==="visible"){wLock=await navigator.wakeLock.request("screen");wLock.addEventListener("release",()=>{wLock=null})}}catch(_){wLock=null}}
+function lockOff(){try{wLock&&wLock.release()}catch(_){}wLock=null}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!$("#timer").hidden)lockOn()});
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(a.currentTime+.25)}catch(_){}try{navigator.vibrate&&navigator.vibrate(200)}catch(_){}}
 function startTimer(sec,label){ivQueue=null;runTimer(sec,label)}
 function runTimer(sec,label){
   tTot=sec;tEnd=Date.now()+sec*1000;$("#tlabel").textContent=label;$("#timer").hidden=false;$("#tbox").classList.remove("end");
-  clearInterval(tInt);tick();tInt=setInterval(tick,250);
+  clearInterval(tInt);tick();tInt=setInterval(tick,250);lockOn();
 }
 function tick(){
   const left=(tEnd-Date.now())/1000;$("#tleft").textContent=mmss(left);$("#tprog").style.width=Math.min(100,(1-left/tTot)*100)+"%";
   if(left<=0){clearInterval(tInt);beep();
     if(ivQueue&&ivQueue.length){const [s,l]=ivQueue.shift();runTimer(s,l);return}
-    $("#tbox").classList.add("end");$("#tlabel").textContent="¡A por la siguiente!";setTimeout(()=>{if(Date.now()>=tEnd)$("#timer").hidden=true},4000)}
+    $("#tbox").classList.add("end");$("#tlabel").textContent="¡A por la siguiente!";setTimeout(()=>{if(Date.now()>=tEnd){$("#timer").hidden=true;lockOff()}},4000)}
 }
 function startIntervals(n,on,off){
   const q=[];for(let i=1;i<=n;i++){q.push([on,`Bloque ${i}/${n} · moderado`]);if(i<n)q.push([off,"Suave"])}
   const [s,l]=q.shift();ivQueue=q;runTimer(s,l);
 }
 $("#tplus").onclick=()=>{tEnd+=15000;tTot+=15};
-$("#tstop").onclick=()=>{clearInterval(tInt);ivQueue=null;$("#timer").hidden=true};
+$("#tstop").onclick=()=>{clearInterval(tInt);ivQueue=null;$("#timer").hidden=true;lockOff()};
 
 try{const t=localStorage.getItem(LS+"-tab");if(t)tab=t}catch(_){}
 render();
