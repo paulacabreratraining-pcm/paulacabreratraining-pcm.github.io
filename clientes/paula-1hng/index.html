@@ -410,12 +410,12 @@ const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
 const vidUrl=e=>e.vid||VIDEOS[e.n]||"https://www.youtube.com/results?search_query="+encodeURIComponent("técnica "+e.n);
 const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="noopener">${PLAY} Ver vídeo${e.vid||VIDEOS[e.n]?"":" en YouTube"}</a>`;
 
-/* ================= Plan · semana 1 valoración + semanas 2-4 fase Base ================= */
+/* ================= Plan · semanas 1-4 fase Base (valoración en la semana 1 del bloque 2) ================= */
 const FOCUS={
   1:["Semana tranquila","Esta semana solo vuelves a moverte: 2 series por ejercicio, cargas cómodas con las que te sobren 3-4 repeticiones y nada de tests. Lo que cuenta es ir."],
   2:["Empieza la Base","¡4 de 4, Paula! Pasamos a 3 series, pero los pesos se quedan igual: tu energía estuvo baja. La carrera repite la de la semana 1, porque solo hiciste 4 tramos y se te puso en RPE 7. El trote es suave: si no puedes hablar, baja la velocidad o anda más."],
   3:["Mismos pesos, más margen","La semana pasada fuiste más cerca del fallo de lo previsto (RIR 0-2) y por eso tantas agujetas. Esta semana, mismas cargas pero parando con 3-4 repeticiones de margen. Zancada más ligera y paso más corto si la rodilla avisa. El trote, más lento (6-6,5 km/h): si no puedes hablar, no es suave. El martes es más corto para que te dé tiempo, y el press militar pasa al miércoles."],
-  4:["Semana de valoración","Lunes, test de fuerza y medidas; jueves, 2 km de remo y técnica de estaciones. El martes y el miércoles van suaves para que llegues fresca. Nada al fallo."]
+  4:["Semana para entrenar","La semana pasada saliste en verde: te recuperas bien, solo faltó tiempo. Por eso no bajamos nada: mismos pesos, buscando el rango con 3-4 repeticiones de margen. Los tests pasan a la primera semana del bloque 2 (7-10 de diciembre), y así llegas con una semana más de técnica. Si un día vas justa de tiempo o no te encuentras bien, haz la sesión mínima: sentadilla (o prensa), press banca y jalón, 2 series de cada uno, en unos 25 minutos. Lo que no se hace no se recupera otro día."]
 };
 const WARM_F=["5' de bici o remo suave (RPE 3)","Movilidad de cadera, tobillo y hombro (3')","1-2 series ligeras del primer ejercicio"];
 const WARM_M=["5' andando rápido en la cinta (1 % de inclinación)"];
@@ -513,7 +513,7 @@ const PLAN={
   1:{lun:vuelta(),mar:sesB(1),mie:sesC(1),jue:sesH(1)},
   2:{lun:sesA(2),mar:sesB(2),mie:sesC(2),jue:sesH(2)},
   3:{lun:sesA(3),mar:sesB(3),mie:semana3mie(),jue:sesH(3)},
-  4:{lun:testFuerza(),mar:{...sesB(4),after:"Hoy y mañana, suave: el jueves es el test de remo."},mie:sesC(4),jue:testRemoHyrox()}
+  4:{lun:sesA(4),mar:sesB(4),mie:sesC(4),jue:sesH(4)}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
 
@@ -580,7 +580,7 @@ function renderSemana(){
    `<div class="weekbar">
       <button class="arrow" type="button" data-w="-1" ${week===1?"disabled":""} aria-label="Semana anterior">‹</button>
       <div class="mid"><h2>Semana ${week}</h2><small>${fmt(ws)} – ${fmt(we)}</small>
-        <div class="chips"><span class="chip b">Fase Base</span>${week===4?'<span class="chip p">Valoración</span>':''}<span class="chip">${done}/${days.length} hechas</span></div></div>
+        <div class="chips"><span class="chip b">Fase Base</span><span class="chip">${done}/${days.length} hechas</span></div></div>
       <button class="arrow" type="button" data-w="1" ${week===NW?"disabled":""} aria-label="Semana siguiente">›</button></div>
     <div class="strip">${strip}</div>
     <div class="legend"><span><i style="background:var(--blue-ink)"></i>Fuerza</span><span><i style="background:var(--pink-ink)"></i>Motor</span><span><i style="background:var(--test)"></i>Test</span><span><i style="background:var(--blue)"></i>HYROX</span><span><i style="background:var(--ok)"></i>Hecha</span></div>
@@ -863,11 +863,11 @@ function renderProgreso(){
     let tot=0,dn=0;for(let w=1;w<=NW;w++)for(const dd of DAYS(w)){tot++;if(S.ses[sid(w,dd)]?.done)dn++}
     let hb=0;for(let w=1;w<=NW;w++){const x=S.hab[sid(w,"hab")]||{};HABITS.forEach(([k])=>hb+=(x[k]||[]).filter(Boolean).length)}
     const rp=[];for(let w=1;w<=NW;w++)for(const dd of DAYS(w)){const r=num(S.ses[sid(w,dd)]?.rpe);if(r!=null)rp.push(r)}
-    h+=`<div class="card"><p class="eyebrow">Objetivo</p><h2>${esc(CLIENTE.objetivo)}</h2><p class="lead">Nivel ${esc(CLIENTE.nivel.toLowerCase())}. Valoración inicial: semana 4 (30 nov – 6 dic). Próxima valoración: ${REVAL}, con los mismos tests y en las mismas condiciones.</p></div>
+    h+=`<div class="card"><p class="eyebrow">Objetivo</p><h2>${esc(CLIENTE.objetivo)}</h2><p class="lead">Nivel ${esc(CLIENTE.nivel.toLowerCase())}. Valoración inicial: primera semana del bloque 2 (7-10 dic). Próxima valoración: ${REVAL}, con los mismos tests y en las mismas condiciones.</p></div>
       <div class="wsum"><div><b>${dn}/${tot}</b><span>sesiones</span></div><div><b>${tot?Math.round(dn/tot*100):0}%</b><span>constancia</span></div><div><b>${rp.length?nf(rp.reduce((a,b)=>a+b,0)/rp.length):"–"}</b><span>RPE medio</span></div><div><b>${hb}</b><span>hábitos</span></div></div>
       <div class="card"><p class="eyebrow">El camino</p><h2>Hasta Málaga</h2><div class="tips">
         <div><b>Base · desde el 9 nov</b>Técnica y tolerancia a la carga, 4-8 semanas.</div>
-        <div><b>Valoración · 30 nov – 6 dic</b>Tests de fuerza, remo y medidas.</div>
+        <div><b>Valoración · 7-10 dic</b>Tests de fuerza, remo y medidas.</div>
         <div><b>Construcción · 8-12 semanas</b>Fuerza pesada y más carrera. Revaloración ${REVAL}.</div>
         <div><b>Objetivo HYROX · marzo</b>Bloque específico con las cargas de tu categoría.</div>
         <div><b>Tapering · últimos 10-14 días</b>Volumen −40-60 %, misma intensidad. Nada nuevo la última semana.</div>
@@ -884,17 +884,17 @@ function renderProgreso(){
         <div><span class="k">Peso</span>${v(I.peso,"kg")}${pend}<span class="d"></span></div>
         <div><span class="k">Cintura</span>${v(I.cintura,"cm")}${pend}<span class="d"></span></div></div>
       <p class="note">Los datos de inicio salen de tu test de la semana 4. El peso sube y baja de un día a otro: mira la tendencia.</p></div>
-    <div class="card"><p class="eyebrow">Movilidad</p><h2>Cribado</h2><div class="mob">${mobRows}</div><p class="note">Izquierda: semana 4. Derecha: próxima valoración.</p></div>`;
+    <div class="card"><p class="eyebrow">Movilidad</p><h2>Cribado</h2><div class="mob">${mobRows}</div><p class="note">Izquierda: valoración de diciembre. Derecha: próxima valoración.</p></div>`;
   }
   if(s==="fuerza"){
     const rms=[["rm_sentadilla","Sentadilla trasera"],["rm_hip","Hip thrust"],["rm_press","Press banca"],["rm_remo","Remo en máquina"]].map(([k,n])=>{
       const kg=num(I[k+"_kg"]),r=num(I[k+"_r"]);return `<div><span class="k">${n}</span><span class="v ${kg==null?"muted":""}">${kg!=null?nf(kg)+" kg":"—"}</span><span class="v ${r==null?"muted":""}">${r!=null?"× "+r:""}</span><span class="d"></span></div>`}).join("");
     const bars=["Sentadilla trasera","Peso muerto rumano","Extensión de cuádriceps","Press banca","Jalón al pecho","Empuje de trineo"].map(name=>{
-      const vals=[1,2,3].map(w=>{for(const dd of DAYS(w)){const x=PLAN[w][dd];if(!x.ex)continue;const i=x.ex.findIndex(e=>e.n===name);if(i<0)continue;return num(S.ses[sid(w,dd)]?.ex?.[i]?.kg)}return null});
+      const vals=[1,2,3,4].map(w=>{for(const dd of DAYS(w)){const x=PLAN[w][dd];if(!x.ex)continue;const i=x.ex.findIndex(e=>e.n===name);if(i<0)continue;const v=num(S.ses[sid(w,dd)]?.ex?.[i]?.kg);if(v!=null)return v}return null});
       const mx=Math.max(...vals.filter(x=>x!=null),0),last=[...vals].reverse().find(x=>x!=null);
       return `<div class="barrow"><div class="t">${name}<span>${last!=null?nf(last)+" kg":"sin datos"}</span></div>
         <div class="bw">${vals.map((x,i)=>`<div><div class="track"><i style="width:${x!=null&&mx?Math.round(x/mx*100):0}%"></i></div><small>S${i+1}${x!=null?" · "+nf(x):""}</small></div>`).join("")}</div></div>`}).join("");
-    h+=`<div class="card"><p class="eyebrow">Test · semana 4</p><h2>3-6RM</h2><div class="cmp">${rms}</div><p class="note">Tu punto de partida. En febrero repites el mismo test: un cambio cuenta si sube al menos un 5 % la carga o 2 repeticiones con la misma.</p></div>
+    h+=`<div class="card"><p class="eyebrow">Test · 7-10 dic</p><h2>3-6RM</h2><div class="cmp">${rms}</div><p class="note">Tu punto de partida. En febrero repites el mismo test: un cambio cuenta si sube al menos un 5 % la carga o 2 repeticiones con la misma.</p></div>
     <div class="card"><p class="eyebrow">En el gimnasio</p><h2>Tus cargas semana a semana</h2><div class="bars">${bars}</div></div>`;
   }
   if(s==="informe")h+=renderInforme();
