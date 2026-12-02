@@ -413,7 +413,7 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 /* ================= Plan · 4 semanas · fase Base ================= */
 const FOCUS={
   1:["Empezamos con calma","Dos series de cada ejercicio y cargas muy cómodas: termina cada serie sintiendo que podías hacer 3 o 4 más. Espalda neutra en todo y suelta el aire al hacer el esfuerzo. Lunes y miércoles, tu pilates: márcalo como hecho, que cuenta igual."],
-  2:["Repetimos y sumamos un paseo","Esta semana cambiamos el orden: el martes hacemos juntas en el gimnasio la sesión B, la que hiciste en casa, y el jueves haces la A en casa. Mismos ejercicios y 2 series, para que la técnica te salga sola. Si la semana pasada te sobraban más de 4 repeticiones, sube un poco la carga. Añadimos un paseo en llano el domingo: caminar es de lo que mejor le sienta a tu espalda."],
+  2:["Repetimos y sumamos un paseo","Esta semana cambiamos el orden: el martes hacemos juntas en el gimnasio la sesión B, la que hiciste en casa, y el viernes haces la A en casa. Mismos ejercicios y 2 series, para que la técnica te salga sola. Si la semana pasada te sobraban más de 4 repeticiones, sube un poco la carga. Añadimos un paseo en llano el domingo: caminar es de lo que mejor le sienta a tu espalda."],
   3:["Una serie más","Pasamos a 3 series. El martes la sentadilla ya lleva una mancuerna, siempre sentándote en el banco. El sábado el paseo sube a 20 minutos, en llano."],
   4:["Semana de valoración","El martes apuntamos tus medidas y tu fuerza de partida. El jueves, sesión suave. El sábado repites la caminata cómoda para ver cómo responde tu espalda. Con todo esto preparo tu siguiente mes."]
 };
@@ -451,16 +451,16 @@ function sesB(w){const dl=w===4,s=dl||w<=2?2:3;return{type:"fuerza",t:dl?"Fuerza
   {n:"Plancha lateral desde rodillas",sets:s,time:w<=2?"15\" / lado":"20\" / lado",rest:45,how:"Apoyada en el antebrazo y las rodillas, cuerpo en línea. Respira con normalidad todo el tiempo.",alt:"Plancha lateral en la pared, de pie"}]}}
 
 function sesCasaA(w){const s=2;return{type:"fuerza",t:"Fuerza en casa · piernas, pecho y espalda",dur:45,
-  goal:"La sesión A de esta semana, en versión casa con tus pesas de agua, la kettlebell y las bandas. Piernas y espalda fuertes para tu día a día, con la espalda neutra y sin doblarla con peso.",
+  goal:"La sesión A de esta semana, en versión casa con tus pesas de agua y las bandas, sin tener que atarlas a nada. Piernas y espalda fuertes para tu día a día, con la espalda neutra y sin doblarla con peso.",
   warm:["3' de marcha en el sitio o andando por casa, a paso cómodo","Respiración: 5 respiraciones lentas soltando el aire largo, como en pilates","Movilidad de cadera y hombros, de pie (3'), sin doblar la espalda","1 serie ligera del primer ejercicio"],
   cool:["3' andando suave por casa","Bebe agua"],
   after:"Apunta cuánto has llenado las pesas de agua y qué banda has usado, para repetirlo. El domingo, tu check-in.",
   ex:[
   {n:"Sentarse y levantarse de una silla",sets:s,reps:"8-10",rest:75,how:"Sin peso, con los brazos al frente. Baja llevando la cadera atrás hasta sentarte sin dejarte caer, con la espalda neutra, y levántate soltando el aire. Si notas que la espalda se redondea, usa una silla más alta o un cojín.",alt:"Sentadilla isométrica en pared"},
   {n:"Flexiones inclinadas en encimera",sets:s,reps:"10-12",rest:75,how:"Manos en el borde de una encimera o una mesa firme, un poco más abiertas que los hombros. Cuerpo en línea de los talones a la cabeza, sin que la cadera caiga. Baja el pecho despacio y empuja soltando el aire. Cuanto más alto el apoyo, más fácil.",alt:"Flexiones contra la pared"},
-  {n:"Remo de pie con banda",sets:s,reps:"12-15",rest:60,how:"Banda atada a la altura del pecho (en el pomo de una puerta cerrada). De pie, rodillas un poco dobladas y espalda recta. Lleva los codos atrás soltando el aire y junta las escápulas al final.",alt:"Remo a una mano con pesa de agua, apoyando la otra mano en la pared"},
+  {n:"Remo sentada con banda",sets:s,reps:"12-15",rest:60,how:"Sentada en una silla, espalda recta y rodillas dobladas, con la banda pasada por debajo de los dos pies. Coge un extremo en cada mano y lleva los codos atrás soltando el aire, juntando las escápulas al final. El tronco no se mueve: tiran solo los brazos.",alt:"Remo a una mano con pesa de agua, con la otra mano y la rodilla apoyadas en una silla"},
   {n:"Pasos laterales con banda",sets:s,reps:"10 / lado",rest:45,how:"Banda por encima de las rodillas, rodillas un poco dobladas y espalda recta. Pasos cortos de lado sin que los pies se junten del todo.",alt:"Abducción de pie con banda en los tobillos, agarrada a una silla"},
-  {n:"Face pull con banda",sets:s,reps:"12-15",rest:60,how:"Banda atada a la altura de la cara. Tira hacia la frente separando las manos y abriendo los codos, soltando el aire. Espalda recta, sin echarte atrás. Elige una banda con la que te sobren 2-3 repeticiones.",alt:"Aperturas con banda: brazos al frente y abre hasta el pecho"},
+  {n:"Aperturas con banda",sets:s,reps:"12-15",rest:60,how:"De pie, brazos estirados al frente a la altura del pecho y la banda cogida con las dos manos. Abre los brazos hacia los lados hasta que la banda toque el pecho, soltando el aire y juntando las escápulas. Espalda recta, sin arquearla. Elige una banda o un agarre con el que te sobren 2-3 repeticiones.",alt:"Pájaros con pesas de agua sentada en una silla, con el pecho recto"},
   {n:"Plancha frontal desde rodillas",sets:s,time:"15-20\"",rest:45,how:"Antebrazos y rodillas apoyados, cuerpo en línea de las rodillas a la cabeza. Respira con normalidad todo el tiempo: nada de aguantar el aire.",alt:"Plancha en la pared, de pie"}]}}
 
 function sesCasa(w){const s=2;return{type:"fuerza",t:"Fuerza en casa · glúteos, isquios y espalda",dur:45,
@@ -511,7 +511,7 @@ function testCaminata(){return{type:"test",t:"Caminata cómoda",dur:35,
    Paseo en llano el sábado y, desde la semana 2, también el domingo. */
 const PLAN={
   1:{lun:pilates(1),mar:sesA(1),mie:pilates(1),jue:sesCasa(1),sab:paseo(15,1)},
-  2:{lun:pilates(2),mar:sesB(2),mie:pilates(2),jue:sesCasaA(2),sab:paseo(15,2),dom:paseo(15,2)},
+  2:{lun:pilates(2),mar:sesB(2),mie:pilates(2),vie:sesCasaA(2),sab:paseo(15,2),dom:paseo(15,2)},
   3:{lun:pilates(3),mar:sesA(3),mie:pilates(3),jue:sesB(3),sab:paseo(20,3),dom:paseo(15,3)},
   4:{lun:pilates(4),mar:testFuerza(),mie:pilates(4),jue:sesB(4),sab:testCaminata()}
 };
