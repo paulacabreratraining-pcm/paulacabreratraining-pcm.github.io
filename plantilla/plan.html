@@ -92,6 +92,9 @@ nav.tabs button[aria-selected="true"]{color:var(--blue-ink);background:var(--blu
 .focus .ic svg{width:20px;height:20px}
 .focus b{display:block;font-size:15px}
 .focus p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.racha{display:flex;align-items:center;gap:10px;background:var(--ok-soft);color:var(--ok);border-radius:var(--r);padding:10px 14px;font-size:13.5px}
+.racha .rn{font:800 22px var(--display);line-height:1;flex:none}
+.racha span{color:var(--ink)}
 .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 8px}
 .sd{appearance:none;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;border-radius:10px;color:var(--ink);cursor:default}
 .sd[data-go]{cursor:pointer}
@@ -383,6 +386,7 @@ const fmt=d=>d.toLocaleDateString("es-ES",{day:"numeric",month:"short"}).replace
 const dateOf=(w,d)=>{const x=new Date(START);x.setDate(x.getDate()+7*(w-1)+OFF[d]);return x};
 const NW=4;
 let week=Math.min(Math.max(1,Math.floor((today-START)/(7*864e5))+1||1),NW);
+const WEEK_HOY=week;
 let tab="semana";
 
 /* ================= Iconos ================= */
@@ -549,13 +553,27 @@ function renderSemana(){
       <button class="arrow" type="button" data-w="1" ${week===NW?"disabled":""} aria-label="Semana siguiente">›</button></div>
     <div class="strip">${strip}</div>
     <div class="legend"><span><i style="background:var(--blue-ink)"></i>Fuerza</span><span><i style="background:var(--pink-ink)"></i>Motor</span><span><i style="background:var(--test)"></i>Test</span><span><i style="background:var(--ok)"></i>Hecha</span></div>
-    <div class="focus"><div class="ic">${IC.target}</div><div><b>${esc(ft)}</b><p>${esc(fp)}</p></div></div>`;
+    <div class="focus"><div class="ic">${IC.target}</div><div><b>${esc(ft)}</b><p>${esc(fp)}</p></div></div>`+rachaHtml();
   h+=days.map(d=>dayCard(week,d,plan[d])).join("");
   const url=CLIENTE.checkinUrl;
   h+=`<div class="card"><div class="checkin"><div class="ic">${IC.form}</div><div><b>Check-in del domingo</b><p class="note">5 preguntas y me mandas tu semana por WhatsApp.</p></div></div>
     <button class="btn soft" type="button" data-tab="checkin">Ir al check-in</button></div>
     <p class="note" style="text-align:center">Lo que apuntas se guarda en este móvil. <button class="linkbtn" type="button" data-gocopia="1">Haz una copia de seguridad</button></p>`;
   return h;
+}
+
+/* Racha de constancia: semanas seguidas (hasta hoy) con todas las sesiones hechas. Solo se lee lo guardado. */
+function racha(){
+  const llena=w=>{const ds=DAYS(w);return ds.length>0&&ds.every(d=>S.ses[sid(w,d)]?.done)};
+  let w=llena(WEEK_HOY)?WEEK_HOY:WEEK_HOY-1,n=0;
+  while(w>=1&&llena(w)){n++;w--}
+  return n;
+}
+function rachaHtml(){
+  if(week!==WEEK_HOY)return "";
+  const n=racha();if(!n)return "";
+  const txt=n===1?"<b>semana</b> con todas tus sesiones hechas. ¡A por la siguiente!":"<b>semanas seguidas</b> con todas tus sesiones hechas. Esta constancia es lo que más te hace avanzar.";
+  return `<div class="racha" role="status"><span class="rn">${n}</span><span>${txt}</span></div>`;
 }
 
 function dayCard(w,d,s){
