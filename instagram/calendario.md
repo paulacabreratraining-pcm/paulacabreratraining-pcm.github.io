@@ -21,7 +21,7 @@ Estados: Borrador → Aprobado → Programado/Publicado.
 | — | — | Carrusel | Educa | ¿Fuerza con un banco y una mochila? SÍ: 5 ejercicios sin máquinas (era el plan B del 26/11; el reel sí llegó, queda de reserva) | `posts/2026-11-26-banco-y-mochila` | Borrador, de reserva |
 | — | — | Carrusel | Educa | Con 2 días ya cuenta (`posts/2026-11-29-dos-dias-fuerza`) | — | En reserva hasta tener sus fotos |
 | 2026-12-01 | 19:00 | Carrusel | Confianza | Camino a HYROX: «Abril. Mi primer HYROX» (Málaga, 15–18/04/2027), qué es, por qué lo hago y cómo me preparo (con sus fotos entrenando; fotos hasta el lunes 30 a las 20:00) | `posts/2026-12-01-carrusel-hyrox` | Idea aprobada (27/11).  Fecha confirmada por Paula el 29/11: HYROX Málaga, 15–18 de abril |
-| 2026-12-03 | 19:00 | Reel | Confianza | Un día conmigo: uni, gimnasio, clase, entreno de HYROX y vuelta de noche; texto tipo diario (clips hasta el miércoles 2 a las 20:00). Sustituye al entreno en pareja, descartado el 27/11 | — | Idea aprobada (27/11) |
+| 2026-12-04 | 19:00 | Reel | Confianza | Un día conmigo: uni, HYROX con su compañero, clases y vuelta a casa (`posts/2026-12-04-reel-dia-conmigo`) | — | Aprobado 3/12; lo sube Paula a mano con su música el viernes 4 (no llegó al jueves 3) |
 | — | — | Reel | Educa | Si la sentadilla te cuesta, empieza por aquí (sentadilla al banco) | `posts/2026-11-19-reel-sentadilla-banco` | Aparcado: tema demasiado cerca del reel del 12/11 |
 | 2026-12-08 | 19:00 | Carrusel | Educa | Tu primera semana de fuerza (movido desde el 1/12; fotos hasta el lunes 7 a las 20:00) | — | Idea aprobada |
 | — | — | Carrusel | Confianza | 5 cosas que no sabías de mí (con fotos) | — | En reserva (movido desde el 8/12) |
