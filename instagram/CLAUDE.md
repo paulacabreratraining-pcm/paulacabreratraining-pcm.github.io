@@ -159,6 +159,10 @@ Cuando Paula apruebe un post, pon `"aprobado": true`, haz push y espera 1–2 mi
 
 Al publicar o programar, pon `"publicado": true`, actualiza `calendario.md` y haz push.
 
+### Texto en carruseles con fotos (decisión de Paula, 4/12/2026)
+
+Todo el texto en **blanco con sombra suave**: nada de letras oscuras (azul marino) sobre la foto, porque no se leen bien, y nada de franjas oscuras. En carruseles de un entreno: **una foto por ejercicio con su nombre** (y el bloque encima en rosa pequeño). Ver `posts/2026-12-08-entreno-hyrox/render.py`.
+
 ### Texto en los vídeos (decisión de Paula, 3/12/2026)
 
 Nada de franjas ni degradados oscuros detrás del texto: no le gustan nada. Solo el texto con una sombra suave pegada a la letra. Estilo que le gusta: texto tipo diario (frases normales, centradas, en blanco), y la intro con las palabras apareciendo una a una.
