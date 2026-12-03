@@ -723,7 +723,7 @@ function renderGuia(){
       <p class="lead">Lo que apuntas se guarda en el navegador desde el que lo usas. Si un día lo abres desde WhatsApp y otro desde el icono, verás datos distintos.</p>
       <p class="note">No borres los datos de navegación de Safari o Chrome: perderías lo que has apuntado. Lo importante ya me llega cada domingo con tu check-in.</p></div>
     <div class="card"><p class="eyebrow">Avisos</p><h2>Tus sesiones en el calendario</h2>
-      <p class="lead">Elige a qué hora sueles entrenar y añade las sesiones que te quedan a tu calendario. Te avisará media hora antes.</p>
+      <p class="lead">Elige a qué hora sueles entrenar y añade las sesiones que te quedan a tu calendario. Te avisará media hora antes, y el domingo a las 19:00 te recordará el check-in.</p>
       <div class="btnrow"><div class="field"><label for="cal-hora">Hora</label><input class="num hora" type="time" id="cal-hora" value="${esc(calHora())}"></div>
         <button class="btn soft" type="button" data-cal="1">Añadir al calendario</button></div>
       <p class="note">Si un día cambias de hora, muévela en tu calendario: tu plan no cambia.</p></div>
@@ -1149,13 +1149,19 @@ function calendario(){
     ev.push(["BEGIN:VEVENT",`UID:${CLIENTE.id}-${sid(w,d)}@paulacabreratraining`,`DTSTAMP:${stamp(now)}`,`DTSTART:${stamp(a)}`,`DTEND:${stamp(b)}`,
       `SUMMARY:${icsTxt("Entreno · "+s.t)}`,`DESCRIPTION:${icsTxt("Semana "+w+". Abre tu plan para ver la sesión: "+location.href.split("#")[0])}`,
       "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsTxt("Hoy toca: "+s.t)}`,"TRIGGER:-PT30M","END:VALARM","END:VEVENT"].join("\r\n"))}
+  let nci=0;
+  for(let w=1;w<=NW;w++){const a=dateOf(w,"dom");a.setHours(19,0,0,0);if(a<now)continue;const b=new Date(a.getTime()+15*60000);nci++;
+    ev.push(["BEGIN:VEVENT",`UID:${CLIENTE.id}-w${w}-checkin@paulacabreratraining`,`DTSTAMP:${stamp(now)}`,`DTSTART:${stamp(a)}`,`DTEND:${stamp(b)}`,
+      `SUMMARY:${icsTxt("Check-in · semana "+w)}`,`DESCRIPTION:${icsTxt("Abre tu plan, rellena el check-in y mándamelo por WhatsApp: "+location.href.split("#")[0])}`,
+      "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsTxt("Toca el check-in de la semana "+w)}`,"TRIGGER:PT0M","END:VALARM","END:VEVENT"].join("\r\n"))}
   if(!ev.length){toast("Ya no quedan sesiones en este bloque",3000);return}
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Paula Cabrera Training//Mi plan//ES","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
   const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="mis-sesiones.ics";document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
   try{localStorage.setItem(LS+"-hora",hora)}catch(_){}
-  toast(`${ev.length} sesiones listas para tu calendario`,3000);
+  const nses=ev.length-nci;
+  toast(nses?`${nses} sesiones${nci?" y "+nci+" check-ins listos":" listas"} para tu calendario`:`${nci} check-ins listos para tu calendario`,3000);
 }
 
 /* ================= Temporizador ================= */
