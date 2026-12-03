@@ -11,17 +11,17 @@ def grad(im,y0,y1,amax):
         g.putpixel((0,y),a)
     gl=Image.new('RGBA',(W,H),(0,0,0,0)); gl.putalpha(g.resize((W,H))); im.alpha_composite(gl)
 def sombra(im,draw_fn):
-    sh=Image.new('RGBA',(W,H),(0,0,0,0)); draw_fn(ImageDraw.Draw(sh),(0,0,0,190))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8))); draw_fn(ImageDraw.Draw(im),None)
+    sh=Image.new('RGBA',(W,H),(0,0,0,0)); draw_fn(ImageDraw.Draw(sh),(0,0,0,230))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5))); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(2))); draw_fn(ImageDraw.Draw(im),None)
 def diario(path,lines,y=1230):
-    im=Image.new('RGBA',(W,H),(0,0,0,0)); grad(im,y-170,y+len(lines)*80+170,110)
+    im=Image.new('RGBA',(W,H),(0,0,0,0))
     f=font('InterDisplay-Bold.otf',60)
     def d(dr,c):
         for i,t in enumerate(lines):
             w=dr.textlength(t,font=f); assert w<990,(t,w); dr.text(((W-w)/2,y+i*80),t,font=f,fill=c or OFF)
     sombra(im,d); im.save(path)
 def gancho(path,n):
-    im=Image.new('RGBA',(W,H),(0,0,0,0)); grad(im,150,900,150)
+    im=Image.new('RGBA',(W,H),(0,0,0,0))
     big=font('InterDisplay-Black.otf',150); sub=font('InterDisplay-BoldItalic.otf',64)
     def d(dr,c):
         if n>=1:

@@ -6,3 +6,4 @@ Privacidad: niños y personas del fondo de la piscina pixelados; señor de la ci
 Cierre: «Un día cualquiera. ¿Cómo es el tuyo?». Vídeos originales en el chat (no se suben al repo).
 
 v2 (3/12, cambios de Paula): intro palabra a palabra (UN · DÍA · CONMIGO · uni, trabajo y HYROX); «Hoy, HYROX.» sin «con mi compañero»; solo se pixela la cara del niño sentado en el bordillo (lo demás sin pixelar, decisión de Paula); infinitivos «Correr… remar… saltar al cajón…»; sin tarjeta final; textos más cercanos («Cojo la mochila y para dentro», «Agua, que me la he ganado», «A comer, que empiezan las clases», «Primero, natación», «Luego, pilates…», «…y para terminar, baile», «¡Hasta mañana!»). Pie: pregunta «¿Queréis que os enseñe el entreno de HYROX completo?».
+v3 (3/12): sin franjas oscuras detrás del texto (a Paula no le gustan); solo sombra pegada a la letra. Regla general para todos los vídeos.
