@@ -46,7 +46,7 @@ def final(path):
 T={'uni':['Mañana de clase en la uni.'],'carretera':['Y de la uni, al gimnasio.'],
 'mochila':['Cojo la mochila','y para dentro.'],'andando':['Antes de trabajar,','toca entrenar.'],
 'escalera':['Hoy, HYROX.'],'corro':['Correr…'],'remo':['…remar…'],'cajon':['…saltar al cajón…'],
-'trineo':['…y trineo:','empujar y arrastrar.'],'agua':['Agua, que me la he ganado.'],'comida':['A comer, que empiezan','las clases.'],
+'trineo':['…y trineo:','empujar y arrastrar.'],'agua':['Entreno hecho.'],'comida':['A comer, que empiezan','las clases.'],
 'natacion':['Primero, natación.'],'pilates':['Luego, pilates…'],'baile':['…y para terminar, baile.'],
 'adios':['¡Hasta mañana!'],'casa':['Y a casa:','cenar y a dormir.']}
 for k,v in T.items(): diario(f't_{k}.png',v)
