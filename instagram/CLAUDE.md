@@ -161,7 +161,7 @@ Al publicar o programar, pon `"publicado": true`, actualiza `calendario.md` y ha
 
 ### Texto en carruseles con fotos (decisión de Paula, 4/12/2026)
 
-Todo el texto en **blanco con sombra suave**: nada de letras oscuras (azul marino) sobre la foto, porque no se leen bien, y nada de franjas oscuras. En carruseles de un entreno: **una foto por ejercicio con su nombre** (y el bloque encima en rosa pequeño). Ver `posts/2026-12-08-entreno-hyrox/render.py`.
+Todo el texto en **blanco con sombra suave**, con **letra tipo diario** (Inter Display Bold, centrada abajo; elegida el 4/12 frente a minimalista y cursiva): nada de letras oscuras sobre la foto y nada de franjas oscuras. En carruseles de un entreno: **una foto por ejercicio con su nombre** («Bloque N» encima, más pequeño) y, si el entreno va por bloques que empiezan corriendo, una foto corriendo antes de cada bloque. Ver `posts/2026-12-08-entreno-hyrox/render.py`.
 
 ### Texto en los vídeos (decisión de Paula, 3/12/2026)
 

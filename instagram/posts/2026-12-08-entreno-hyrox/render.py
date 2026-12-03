@@ -28,32 +28,30 @@ def pie(im,n,col=OFF):
     t='@paulacabrera.training'; d.text((60,H-70),t,font=f,fill=col)
     if n: d.text((W-60-d.textlength(f'{n}/10',font=f),H-70),f'{n}/10',font=f,fill=col)
 B='InterDisplay-Black.otf'; BO='InterDisplay-Bold.otf'; BI='InterDisplay-BoldItalic.otf'
-S=[]; N=11
+S=[]; N=13
 def pie(im,n,col=OFF):
-    lay=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(lay); f=font('InterDisplay-SemiBold.otf',30)
-    d.text((60,H-70),'@paulacabrera.training',font=f,fill=col)
-    if n: d.text((W-60-d.textlength(f'{n}/{N}',font=f),H-70),f'{n}/{N}',font=f,fill=col)
+    lay=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(lay); f=font('InterDisplay-SemiBold.otf',28)
+    d.text((60,H-66),'@paulacabrera.training',font=f,fill=col)
+    if n: d.text((W-60-d.textlength(f'{n}/{N}',font=f),H-66),f'{n}/{N}',font=f,fill=col)
     sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).bitmap((0,0),lay.getchannel('A'),fill=(0,0,0,220))
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5))); im.alpha_composite(lay)
-def prueba(k,pos,bloque,nombre,arriba=True,blur=()):
-    im=foto(k,pos,blur=blur); y=90 if arriba else 1010
-    texto(im,[(bloque,BO,40,60,y,PINK),(nombre,B,92,60,y+52)]); return im
-# 1 portada
-im=foto('d6545d4c',0.5); texto(im,[('MI ENTRENO',B,118,60,110),('DE HYROX',B,118,60,235),('completo, prueba a prueba',BI,52,64,370),('Desliza →',BO,40,60,1180)]); pie(im,0); S.append(im)
-P=[('8657767c',0.25,'BLOQUE 1','Correr',False,[(0.0,0.30,0.38,0.52)]),
-   ('a5e06307',0.6,'BLOQUE 1','Zancadas con saco',False,[]),
-   ('832bf123',0.35,'BLOQUE 1','Remo',False,[]),
-   ('963ef4b9',0.6,'BLOQUE 1','Salto al cajón',False,[]),
-   ('ca51ace8',0.05,'BLOQUE 2','Farmer carry',True,[]),
-   ('3710947d',0.1,'BLOQUE 2','Wall ball',True,[]),
-   ('22e99e3a',0.3,'BLOQUE 2','Air bike',False,[]),
-   ('b3abff67',0.05,'BLOQUE 3','Empuje de trineo',True,[]),
-   ('92c3feff',0.05,'BLOQUE 3','Arrastre de trineo',True,[])]
-for i,(k,pos,bl,nom,arr,bb) in enumerate(P,2):
-    im=prueba(k,pos,bl,nom,arr,bb); pie(im,i); S.append(im)
-im=foto('d1aaa5ff',0.6); texto(im,[('Y así termino.',B,84,60,960),('¿Lo probarías? Guárdalo',BO,50,60,1070)]); pie(im,11); S.append(im)
+def diario(im,lineas,y):
+    lay=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(lay)
+    for t,fn,sz,dy in lineas:
+        f=font(fn,sz); d.text(((W-d.textlength(t,font=f))/2,y+dy),t,font=f,fill=OFF)
+    sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).bitmap((0,0),lay.getchannel('A'),fill=(0,0,0,225))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10))); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3))); im.alpha_composite(lay)
+def prueba(k,pos,bloque,nombre):
+    im=foto(k,pos); diario(im,[(bloque,'InterDisplay-Medium.otf',38,0),(nombre,'InterDisplay-Bold.otf',68,50)],1080); return im
+im=foto('d6545d4c',0.5); diario(im,[('Mi entreno de HYROX','InterDisplay-Bold.otf',86,0),('completo, prueba a prueba','InterDisplay-Medium.otf',46,105)],170); pie(im,0); S.append(im)
+P=[('8657767c',0.25,'Bloque 1','Correr'),('a5e06307',0.6,'Bloque 1','Zancadas con saco'),('832bf123',0.35,'Bloque 1','Remo'),('963ef4b9',0.6,'Bloque 1','Salto al cajón'),
+   ('44ed9bd4',0.3,'Bloque 2','Correr'),('ca51ace8',0.15,'Bloque 2','Farmer carry'),('3710947d',0.1,'Bloque 2','Wall ball'),('22e99e3a',0.3,'Bloque 2','Air bike'),
+   ('8d7bb37c',0.3,'Bloque 3','Correr'),('b3abff67',0.05,'Bloque 3','Empuje de trineo'),('92c3feff',0.05,'Bloque 3','Arrastre de trineo')]
+for i,(k,pos,bl,nom) in enumerate(P,2):
+    im=prueba(k,pos,bl,nom); pie(im,i); S.append(im)
+im=foto('d1aaa5ff',0.6); diario(im,[('Y así termino.','InterDisplay-Bold.otf',72,0),('¿Lo probarías? Guárdalo','InterDisplay-Medium.otf',44,90)],1040); pie(im,13); S.append(im)
 import os; os.makedirs('out',exist_ok=True)
 for i,s in enumerate(S,1): s.convert('RGB').save(f'out/slide-{i}.jpg',quality=92)
-th=[s.convert('RGB').resize((216,270)) for s in S]; o=Image.new('RGB',(216*6,270*2))
-for i,t in enumerate(th): o.paste(t,((i%6)*216,(i//6)*270))
+th=[s.convert('RGB').resize((216,270)) for s in S]; o=Image.new('RGB',(216*7,270*2))
+for i,t in enumerate(th): o.paste(t,((i%7)*216,(i//7)*270))
 o.save('tira.jpg',quality=85)
