@@ -20,13 +20,16 @@ def diario(path,lines,y=1230):
         for i,t in enumerate(lines):
             w=dr.textlength(t,font=f); assert w<990,(t,w); dr.text(((W-w)/2,y+i*80),t,font=f,fill=c or OFF)
     sombra(im,d); im.save(path)
-def gancho(path):
+def gancho(path,n):
     im=Image.new('RGBA',(W,H),(0,0,0,0)); grad(im,150,900,150)
     big=font('InterDisplay-Black.otf',150); sub=font('InterDisplay-BoldItalic.otf',64)
     def d(dr,c):
-        for i,t in enumerate(['UN DÍA','CONMIGO']):
-            w=dr.textlength(t,font=big); dr.text(((W-w)/2,330+i*150),t,font=big,fill=c or OFF)
-        t='uni, trabajo y HYROX'; w=dr.textlength(t,font=sub); dr.text(((W-w)/2,660),t,font=sub,fill=c or PINK)
+        if n>=1:
+            t='UN' if n==1 else 'UN DÍA'; w=dr.textlength('UN DÍA',font=big); dr.text(((W-w)/2,330),t,font=big,fill=c or OFF)
+        if n>=3:
+            w=dr.textlength('CONMIGO',font=big); dr.text(((W-w)/2,480),'CONMIGO',font=big,fill=c or OFF)
+        if n>=4:
+            t='uni, trabajo y HYROX'; w=dr.textlength(t,font=sub); dr.text(((W-w)/2,660),t,font=sub,fill=c or PINK)
     sombra(im,d); im.save(path)
 def final(path):
     im=Image.new('RGBA',(W,H),NAVY+(225,))
@@ -39,11 +42,11 @@ def final(path):
     c('¿Cómo es el tuyo?',font('InterDisplay-BoldItalic.otf',60),1065,PINK)
     c('@paulacabrera.training',font('InterDisplay-Medium.otf',36),1175,BLUE)
     im.save(path)
-gancho('t_gancho.png'); final('t_final.png')
-T={'uni':['Por la mañana,','clase en la uni.'],'carretera':['De la uni,','directa al gimnasio.'],
-'mochila':['Mochila al hombro…'],'furgo':['…y cierro la furgo.'],'andando':['Antes de trabajar,','toca entrenar.'],
-'escalera':['Hoy, HYROX','con mi compañero.'],'corro':['Corro…'],'remo':['…remo…'],'cajon':['…saltos al cajón…'],
-'trineo':['…y trineo:','empujar y arrastrar.'],'agua':['Agua, y a trabajar.'],'comida':['Comer en el trabajo,','entre entreno y clases.'],
-'natacion':['Clase de natación.'],'pilates':['Preparo la clase','de pilates…'],'baile':['…y clase de baile.'],
-'adios':['Hasta mañana.'],'casa':['Y a casa:','cenar y a dormir.']}
+[gancho(f't_gancho{n}.png',n) for n in range(1,5)]
+T={'uni':['Mañana de clase en la uni.'],'carretera':['Y de la uni, al gimnasio.'],
+'mochila':['Cojo la mochila','y para dentro.'],'andando':['Antes de trabajar,','toca entrenar.'],
+'escalera':['Hoy, HYROX.'],'corro':['Correr…'],'remo':['…remar…'],'cajon':['…saltar al cajón…'],
+'trineo':['…y trineo:','empujar y arrastrar.'],'agua':['Agua, que me la he ganado.'],'comida':['A comer, que empiezan','las clases.'],
+'natacion':['Primero, natación.'],'pilates':['Luego, pilates…'],'baile':['…y para terminar, baile.'],
+'adios':['¡Hasta mañana!'],'casa':['Y a casa:','cenar y a dormir.']}
 for k,v in T.items(): diario(f't_{k}.png',v)
