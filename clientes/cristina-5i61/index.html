@@ -454,12 +454,27 @@ function sesB(w,last){const s=w<=2?2:3;return{type:"fuerza",t:"Fuerza B · glút
   {n:"Press de hombro en máquina",sets:s,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada y abdomen firme. Sube soltando el aire, sin arquear la zona lumbar.",alt:"Elevaciones laterales con mancuernas ligeras"},
   {n:"Dead bug",sets:s,reps:"6 / lado",rest:45,how:"Tumbada boca arriba en la colchoneta, brazos al techo y rodillas dobladas en el aire. Estira un brazo y la pierna contraria soltando el aire, sin que la zona lumbar se despegue del suelo. Lo dejamos al final para que solo bajes al suelo una vez. Para levantarte, en tres pasos: gírate de lado, quédate sentada unos segundos y después ponte de pie despacio.",alt:"Solo piernas, con los brazos apoyados en el suelo"}]}}
 
+function sesCasa(w,last){const s=w<=2?2:3;return{type:"fuerza",t:"Fuerza A en casa · piernas, pecho y espalda",dur:45,
+  goal:"Esta semana el jueves no te venía bien, así que la sesión A la haces el viernes en casa con tus gomas y tus pesas. Mismo trabajo que en el gimnasio: piernas, pecho y espalda. Todo de pie o sentada, sin bajar al suelo.",
+  warm:["5' andando por casa o marchando en el sitio (RPE 3)","Movilidad de cadera y hombros, de pie (3')","1 serie suave del primer ejercicio"],
+  cool:["Estiramiento suave de cadera, de pie","Bebe agua"],
+  expres:"Haz solo los 3 primeros ejercicios, 2 series de cada uno. Mejor 20 minutos que nada.",
+  after:last?"Apunta en la nota cuántos kilos tienen tus pesas. El domingo, rellena tu check-in y mándamelo por WhatsApp.":"Apunta en la nota cuántos kilos tienen tus pesas.",
+  easyEnd:w>=3?10:null,easyTxt:"paseo suave por la calle · RPE 3",
+  ex:[
+  {n:"Sentadilla isométrica en pared",sets:s,time:"20-30\"",rest:60,how:"Igual que en el gimnasio: espalda apoyada en la pared y pies un paso por delante. Baja poco y aguanta respirando con normalidad. Si notas la rodilla, sube un poco más.",alt:"Menos tiempo o bajando menos"},
+  {n:"Levantarse de la silla con pesa",sets:s,reps:"8-10",rest:90,how:"Silla alta y estable (si es baja, pon un cojín). Pesa pegada al pecho con las dos manos, pies a la anchura de la cadera. Siéntate despacio, sin dejarte caer, y levántate empujando el suelo y soltando el aire. Al terminar la serie, quédate unos segundos de pie antes de moverte.",alt:"Sin pesa"},
+  {n:"Flexiones en la pared",sets:s,reps:"8-12",rest:90,how:"De pie frente a la pared, manos a la altura del pecho y un poco más abiertas que los hombros. Baja el pecho hacia la pared con el cuerpo recto y empuja soltando el aire. Cuanto más lejos pongas los pies, más cuesta.",alt:"Press de pecho con goma pasada por la espalda"},
+  {n:"Remo con pesa apoyada en la mesa",sets:s,reps:"10-12 / brazo",rest:90,how:"Una mano y un pie adelantado apoyados en la mesa, espalda recta. Tira de la pesa llevando el codo hacia atrás, pegado al cuerpo, y baja despacio.",alt:"Remo con goma enganchada a una puerta"},
+  {n:"Abducción sentada con goma",sets:s,reps:"12-15",rest:60,how:"Sentada en la silla, goma justo por encima de las rodillas. Abre las rodillas con control y vuelve despacio, como en la máquina de abductores.",alt:"De pie, agarrada a la silla, abriendo una pierna"},
+  {n:"Pallof press con goma",sets:s,reps:"10 / lado",rest:45,how:"Engancha la goma a la altura del pecho (en el pomo de una puerta cerrada). De lado a la puerta, lleva la goma al pecho y empuja al frente sin que el tronco gire, soltando el aire.",alt:"Con menos tensión, más cerca de la puerta"}]}}
+
 /* Fuerza martes y jueves. Las semanas 1 y 2, el jueves pasa al viernes. Lunes y miércoles, aquagym.
    Desde la semana 2, B el martes y A el jueves/viernes (la B se quedó sin hacer en la semana 1). */
 const PLAN={
   1:{lun:aquagym(1),mar:sesA(1),mie:aquagym(1),vie:sesB(1,true)},
   2:{lun:aquagym(2),mar:sesB(2),mie:aquagym(2),vie:sesA(2,true)},
-  3:{lun:aquagym(3),mar:sesB(3),mie:aquagym(3),jue:sesA(3,true)},
+  3:{lun:aquagym(3),mar:sesB(3),mie:aquagym(3),vie:sesCasa(3,true)},
   4:{lun:aquagym(4),mar:sesB(4),mie:aquagym(4),jue:sesA(4,true)}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
