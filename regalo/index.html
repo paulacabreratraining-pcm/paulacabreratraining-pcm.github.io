@@ -118,7 +118,24 @@ footer b{color:var(--pink)}
 .what article:nth-child(1){border-top:6px solid var(--pink)}.what article:nth-child(2){border-top:6px solid var(--blue)}.what article:nth-child(3){border-top:6px solid var(--navy2)}
 .what h3{margin:0 0 6px;font-size:20px;font-weight:800}.what p{margin:0;color:var(--mute)}
 @media(max-width:900px){.steps3,.what{grid-template-columns:1fr}}
-@media(max-width:700px){.giftcard{justify-self:center;transform:rotate(-2deg);order:-1}}
+.giftwrap{position:relative;justify-self:end;width:100%;max-width:460px;padding-bottom:90px}
+.giftphoto{display:block;width:82%;margin-left:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:24px;border:6px solid var(--pink)}
+.giftwrap .giftcard{position:absolute;left:0;bottom:0;width:78%;max-width:360px}
+.what article{padding:0 0 24px;overflow:hidden}
+.what article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:18px}
+.what article h3,.what article p{padding:0 24px}
+.what article{border-top:0!important;border-bottom:6px solid var(--pink)}.what article:nth-child(2){border-bottom-color:var(--blue)}.what article:nth-child(3){border-bottom-color:var(--navy2)}
+.photo{position:relative;color:#fff;overflow:hidden}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;z-index:0}
+.photo::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,42,78,.88),rgba(18,42,78,.45));z-index:1}
+.photo .in{position:relative;z-index:2}
+.final.photo .cta{background:var(--pink);color:var(--navy)}
+.final.photo p{color:#e3e9f3}
+.final.photo{padding-top:clamp(80px,12vw,150px);padding-bottom:clamp(80px,12vw,150px)}
+@media(max-width:700px){.giftwrap{justify-self:center;order:-1;max-width:360px;padding-bottom:70px}.giftphoto{width:78%}.giftwrap .giftcard{transform:rotate(-3deg);width:80%}
+ nav .links{display:flex;font-size:14px}nav .links a:not(:last-child){display:none}.hero .stripes{display:none}
+ .giftphoto{width:66%}.giftwrap{padding-bottom:96px}.giftwrap .giftcard{width:88%;aspect-ratio:auto;padding:16px 18px;gap:10px}
+ .giftcard .gs{font-size:12px}.giftcard dl{font-size:13px;padding:8px 12px;gap:2px 10px}}
 </style></head><body>
 <nav><div class="in"><a class="logo" href="/"><img src="/icono.png" alt="">Paula Cabrera Training</a>
 <div class="links"><a href="#como-funciona">Cómo funciona</a><a href="#que-regalar">Qué regalar</a><a href="/">Inicio</a></div></div></nav>
@@ -132,10 +149,11 @@ footer b{color:var(--pink)}
 <p class="lead">Un plan hecho a medida para alguien que quieres. Tú eliges el plan y la persona tiene 6 meses para empezar.</p>
 <div class="ctas"><a class="cta" href="https://ig.me/m/paulacabrera.training">Pídela por Instagram</a><a class="cta ghost" href="#como-funciona">Cómo funciona</a></div>
 </div>
+<div class="giftwrap"><img class="giftphoto" src="/fotos/sobre-mi.jpg" alt="Paula Cabrera, entrenadora personal en Málaga" fetchpriority="high">
 <div class="giftcard" role="img" aria-label="Dibujo de la tarjeta regalo de Paula Cabrera Training">
 <div><p class="gt">Tarjeta regalo</p><p class="gs">Paula Cabrera Training · Navidad 2026</p></div>
 <dl><dt>Para</dt><dd>&nbsp;</dd><dt>De parte de</dt><dd>&nbsp;</dd><dt>Plan</dt><dd>&nbsp;</dd></dl>
-</div>
+</div></div>
 </div>
 </header>
 
@@ -155,9 +173,9 @@ footer b{color:var(--pink)}
 <h2>Tú eliges el plan</h2>
 <p class="intro">La tarjeta incluye el plan que aparece en ella.</p>
 <div class="what">
-<article><h3>Un plan online</h3><p>Esencial, Plus o Premium: plan de 4 semanas en su app y check-in cada semana.</p></article>
-<article><h3>Sesiones presenciales</h3><p>Una sesión de 60 minutos en Málaga para entrenar conmigo en persona.</p></article>
-<article><h3>Un bono</h3><p>Bonos de 4 u 8 sesiones presenciales.</p></article>
+<article><img src="/fotos/air-bike.jpg" alt="Paula entrenando en la air bike" loading="lazy"><h3>Un plan online</h3><p>Esencial, Plus o Premium: plan de 4 semanas en su app y check-in cada semana.</p></article>
+<article><img src="/fotos/empuje-trineo.jpg" alt="Paula empujando un trineo" loading="lazy"><h3>Sesiones presenciales</h3><p>Una sesión de 60 minutos en Málaga o Rincón de la Victoria para entrenar conmigo en persona.</p></article>
+<article><img src="/fotos/wall-ball.jpg" alt="Paula haciendo wall ball" loading="lazy"><h3>Un bono</h3><p>Bonos de 4 u 8 sesiones presenciales.</p></article>
 </div>
 <p class="note">Escríbeme y te cuento los precios de cada opción. <a href="/#planes">Ver qué incluye cada plan</a>.</p>
 </div></section>
@@ -170,11 +188,11 @@ footer b{color:var(--pink)}
 <details><summary>¿Cómo la recibo?</summary><p>Te la mando por mensaje, lista para enviar por el móvil o imprimir.</p></details>
 </div></section>
 
-<section class="band final"><div class="in">
+<section class="band final photo"><img src="/fotos/farmer-carry.jpg" alt="" loading="lazy"><div class="in">
 <h2>¿Te la preparo?</h2>
 <p>Escríbeme por Instagram con el nombre de quien la recibe y el plan que quieres regalar.</p>
 <a class="cta" href="https://ig.me/m/paulacabrera.training">Escríbeme por Instagram</a>
 </div></section>
 
-<footer><div class="in"><span><b>Paula Cabrera Training</b> · Fuerza y salud en cada etapa</span><span>Entrenamiento personal online y presencial · Málaga · <a href="https://instagram.com/paulacabrera.training">@paulacabrera.training</a></span></div></footer>
+<footer><div class="in"><span><b>Paula Cabrera Training</b> · Fuerza y salud en cada etapa</span><span>Entrenadora personal en Málaga y Rincón de la Victoria · Presencial y online · <a href="https://instagram.com/paulacabrera.training">@paulacabrera.training</a></span></div></footer>
 </body></html>

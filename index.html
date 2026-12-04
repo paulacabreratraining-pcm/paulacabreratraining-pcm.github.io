@@ -67,7 +67,17 @@ h2{font-size:clamp(30px,4.5vw,44px);line-height:1.08;margin:0 0 12px;font-weight
 .h2k::before{content:'';width:8px;height:20px;border-radius:3px;background:var(--pink)}
 .intro{color:var(--mute);max-width:60ch;margin:0 0 32px}
 .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.who article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.who article{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.who-bg .h2k{color:var(--pink)}.who-bg .intro{color:#e3e9f3}.who-bg>img{object-position:50% 45%}
+.who-bg::before{background:linear-gradient(180deg,rgba(18,42,78,.9) 0,rgba(18,42,78,.7) 55%,rgba(18,42,78,.85))!important}
+.trust{background:var(--pink);color:var(--navy);padding:14px max(5vw,18px)}
+.trust ul{list-style:none;margin:0 auto;padding:0;max-width:1100px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;font-weight:800;font-size:15px}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust li::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--navy)}
+.float{display:none}
+@media(max-width:760px){.float{display:flex;position:fixed;right:14px;bottom:14px;z-index:6;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:26px;background:var(--pink);color:var(--navy);font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:opacity .25s,transform .25s}
+ .float.off{opacity:0;transform:translateY(20px);pointer-events:none}
+ .trust ul{justify-content:flex-start;font-size:14px;gap:6px 18px}}
 .who article:nth-child(1){border-top:6px solid var(--pink)}
 .who article:nth-child(2){border-top:6px solid var(--blue)}
 .who article:nth-child(3){border-top:6px solid var(--navy2)}
@@ -182,7 +192,9 @@ footer b{color:var(--pink)}
 <div class="stripes"><i></i><i></i></div>
 </header>
 
-<section class="band" id="para-quien"><div class="in">
+<div class="trust"><ul><li>Estudiante de CAFYD</li><li>Plan a tu medida</li><li>Check-in cada semana</li><li>Presencial y online</li></ul></div>
+
+<section class="band photo who-bg" id="para-quien"><img src="/fotos/wall-ball-grande.jpg" alt="" loading="lazy"><div class="in">
 <p class="h2k">Para quién</p>
 <h2>Si quieres ganar fuerza con alguien que te acompañe</h2>
 <p class="intro">Da igual que nunca hayas pisado una sala de pesas o que ya entrenes: el plan parte de dónde estás tú.</p>
@@ -281,4 +293,6 @@ footer b{color:var(--pink)}
 </div></section>
 
 <footer><div class="in"><span><b>Paula Cabrera Training</b> · Fuerza y salud en cada etapa</span><span>Entrenadora personal en Málaga y Rincón de la Victoria · Presencial y online · <a href="https://instagram.com/paulacabrera.training">@paulacabrera.training</a></span></div></footer>
+<a class="float off" href="https://ig.me/m/paulacabrera.training" id="flt">Escríbeme</a>
+<script>(()=>{const f=document.getElementById('flt'),h=document.getElementById('inicio'),e=document.querySelector('.final');if(!('IntersectionObserver' in window)){f.classList.remove('off');return}const v=new Map();const o=new IntersectionObserver(es=>{es.forEach(x=>v.set(x.target,x.isIntersecting));f.classList.toggle('off',[...v.values()].some(Boolean))});o.observe(h);o.observe(e)})()</script>
 </body></html>
