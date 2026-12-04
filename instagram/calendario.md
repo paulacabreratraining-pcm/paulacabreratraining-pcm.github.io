@@ -28,7 +28,7 @@ Estados: Borrador → Aprobado → Programado/Publicado.
 | — | — | Carrusel | Confianza | 5 cosas que no sabías de mí (con fotos) | — | En reserva (movido desde el 8/12) |
 | 2026-12-10 | 19:00 | Reel | Confianza | Camino a HYROX · 1 en vídeo: así entreno (el carrusel del 1/12 es el anuncio) | — | Idea aprobada |
 | 2026-12-15 | 19:00 | Carrusel | Oferta | Regala entrenamiento: tarjeta regalo de Navidad (quien regala elige un plan; válida 6 meses). Publicación de servicio del mes, sin precios | — | Idea aprobada (23/11) |
-| 2026-12-17 | 19:00 | Reel | Educa | Entreno exprés para las fiestas: 20 min con tu peso para días de comidas y viajes | — | Idea aprobada (23/11) |
+| 2026-12-17 | 19:00 | Reel | Educa | Entreno exprés para las fiestas: 20 min con tu peso para días de comidas y viajes | — | Idea aprobada (23/11). Clips en «Grabar» de la app (hasta el martes 15 a las 20:00) |
 | 2026-12-22 | 19:00 | Carrusel | Educa | Navidad sin culpa: no compensar, moverte cuando puedas, volver sin dramas | — | Idea aprobada (23/11) |
 | 2026-12-23 | 19:00 | Reel | Confianza | Camino a HYROX · 2: entrenar en Navidad (adelantado para no publicar en Nochebuena) | — | Idea aprobada (23/11) |
 | 2026-12-24 / 25 / 31 y 2027-01-01 | — | Historia | — | Sin publicaciones: solo una historia de felicitación | — | Decisión de Paula (23/11) |
