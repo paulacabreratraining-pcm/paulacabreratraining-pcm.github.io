@@ -1161,7 +1161,8 @@ function calendario(){
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
   try{localStorage.setItem(LS+"-hora",hora)}catch(_){}
   const nses=ev.length-nci;
-  toast(nses?`${nses} sesiones${nci?" y "+nci+" check-ins listos":" listas"} para tu calendario`:`${nci} check-ins listos para tu calendario`,3000);
+  const nc=n=>n===1?"1 check-in listo":n+" check-ins listos";
+  toast(nses?`${nses===1?"1 sesión":nses+" sesiones"}${nci?" y "+nc(nci):nses===1?" lista":" listas"} para tu calendario`:`${nc(nci)} para tu calendario`,3000);
 }
 
 /* ================= Temporizador ================= */

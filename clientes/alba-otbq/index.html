@@ -92,6 +92,9 @@ nav.tabs button[aria-selected="true"]{color:var(--blue-ink);background:var(--blu
 .focus .ic svg{width:20px;height:20px}
 .focus b{display:block;font-size:15px}
 .focus p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.racha{display:flex;align-items:center;gap:10px;background:var(--ok-soft);color:var(--ok);border-radius:var(--r);padding:10px 14px;font-size:13.5px}
+.racha .rn{font:800 22px var(--display);line-height:1;flex:none}
+.racha span{color:var(--ink)}
 .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 8px}
 .sd{appearance:none;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;border-radius:10px;color:var(--ink);cursor:default}
 .sd[data-go]{cursor:pointer}
@@ -386,6 +389,7 @@ const fmt=d=>d.toLocaleDateString("es-ES",{day:"numeric",month:"short"}).replace
 const dateOf=(w,d)=>{const x=new Date(START);x.setDate(x.getDate()+7*(w-1)+OFF[d]);return x};
 const NW=4;
 let week=Math.min(Math.max(1,Math.floor((today-START)/(7*864e5))+1||1),NW);
+const WEEK_HOY=week;
 let tab="semana";
 
 /* ================= Iconos ================= */
@@ -527,13 +531,27 @@ function renderSemana(){
       <button class="arrow" type="button" data-w="1" ${week===NW?"disabled":""} aria-label="Semana siguiente">›</button></div>
     <div class="strip">${strip}</div>
     <div class="legend"><span><i style="background:var(--blue-ink)"></i>Fuerza</span><span><i style="background:var(--pink-ink)"></i>Motor</span><span><i style="background:var(--test)"></i>Movilidad</span><span><i style="background:var(--ok)"></i>Hecha</span></div>
-    <div class="focus"><div class="ic">${IC.target}</div><div><b>${esc(ft)}</b><p>${esc(fp)}</p></div></div>`;
+    <div class="focus"><div class="ic">${IC.target}</div><div><b>${esc(ft)}</b><p>${esc(fp)}</p></div></div>`+rachaHtml();
   h+=days.map(d=>dayCard(week,d,plan[d])).join("");
   const url=CLIENTE.checkinUrl;
   h+=`<div class="card"><div class="checkin"><div class="ic">${IC.form}</div><div><b>Check-in del domingo</b><p class="note">5 preguntas y me mandas tu semana por WhatsApp.</p></div></div>
     <button class="btn soft" type="button" data-tab="checkin">Ir al check-in</button></div>
     <p class="note" style="text-align:center">Lo que apuntas se guarda en este móvil. <button class="linkbtn" type="button" data-gocopia="1">Haz una copia de seguridad</button></p>`;
   return h;
+}
+
+/* Racha de constancia: semanas seguidas (hasta hoy) con todas las sesiones hechas. Solo se lee lo guardado. */
+function racha(){
+  const llena=w=>{const ds=DAYS(w);return ds.length>0&&ds.every(d=>S.ses[sid(w,d)]?.done)};
+  let w=llena(WEEK_HOY)?WEEK_HOY:WEEK_HOY-1,n=0;
+  while(w>=1&&llena(w)){n++;w--}
+  return n;
+}
+function rachaHtml(){
+  if(week!==WEEK_HOY)return "";
+  const n=racha();if(!n)return "";
+  const txt=n===1?"<b>semana</b> con todas tus sesiones hechas. ¡A por la siguiente!":"<b>semanas seguidas</b> con todas tus sesiones hechas. Esta constancia es lo que más te hace avanzar.";
+  return `<div class="racha" role="status"><span class="rn">${n}</span><span>${txt}</span></div>`;
 }
 
 function dayCard(w,d,s){
@@ -674,7 +692,7 @@ function renderGuia(){
       <p class="lead">Lo que apuntas se guarda en el navegador desde el que lo usas. Si un día lo abres desde WhatsApp y otro desde el icono, verás datos distintos.</p>
       <p class="note">No borres los datos de navegación de Safari o Chrome: perderías lo que has apuntado. Lo importante ya me llega cada domingo con tu check-in.</p></div>
     <div class="card"><p class="eyebrow">Avisos</p><h2>Tus sesiones en el calendario</h2>
-      <p class="lead">Elige a qué hora sueles entrenar y añade las sesiones que te quedan a tu calendario. Te avisará media hora antes.</p>
+      <p class="lead">Elige a qué hora sueles entrenar y añade las sesiones que te quedan a tu calendario. Te avisará media hora antes, y el domingo a las 12:00 te recordará el check-in.</p>
       <div class="btnrow"><div class="field"><label for="cal-hora">Hora</label><input class="num hora" type="time" id="cal-hora" value="${esc(calHora())}"></div>
         <button class="btn soft" type="button" data-cal="1">Añadir al calendario</button></div>
       <p class="note">Si un día cambias de hora, muévela en tu calendario: tu plan no cambia.</p></div>
@@ -1144,13 +1162,20 @@ function calendario(){
     ev.push(["BEGIN:VEVENT",`UID:${CLIENTE.id}-${sid(w,d)}@paulacabreratraining`,`DTSTAMP:${stamp(now)}`,`DTSTART:${stamp(a)}`,`DTEND:${stamp(b)}`,
       `SUMMARY:${icsTxt("Entreno · "+s.t)}`,`DESCRIPTION:${icsTxt("Semana "+w+". Abre tu plan para ver la sesión: "+location.href.split("#")[0])}`,
       "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsTxt("Hoy toca: "+s.t)}`,"TRIGGER:-PT30M","END:VALARM","END:VEVENT"].join("\r\n"))}
+  let nci=0;
+  for(let w=1;w<=NW;w++){const a=dateOf(w,"dom");a.setHours(12,0,0,0);if(a<now)continue;const b=new Date(a.getTime()+15*60000);nci++;
+    ev.push(["BEGIN:VEVENT",`UID:${CLIENTE.id}-w${w}-checkin@paulacabreratraining`,`DTSTAMP:${stamp(now)}`,`DTSTART:${stamp(a)}`,`DTEND:${stamp(b)}`,
+      `SUMMARY:${icsTxt("Check-in · semana "+w)}`,`DESCRIPTION:${icsTxt("Abre tu plan, rellena el check-in y mándamelo por WhatsApp: "+location.href.split("#")[0])}`,
+      "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsTxt("Toca el check-in de la semana "+w)}`,"TRIGGER:PT0M","END:VALARM","END:VEVENT"].join("\r\n"))}
   if(!ev.length){toast("Ya no quedan sesiones en este bloque",3000);return}
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Paula Cabrera Training//Mi plan//ES","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n");
   const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="mis-sesiones.ics";document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
   try{localStorage.setItem(LS+"-hora",hora)}catch(_){}
-  toast(`${ev.length} sesiones listas para tu calendario`,3000);
+  const nses=ev.length-nci;
+  const nc=n=>n===1?"1 check-in listo":n+" check-ins listos";
+  toast(nses?`${nses===1?"1 sesión":nses+" sesiones"}${nci?" y "+nc(nci):nses===1?" lista":" listas"} para tu calendario`:`${nc(nci)} para tu calendario`,3000);
 }
 
 /* ================= Temporizador ================= */
