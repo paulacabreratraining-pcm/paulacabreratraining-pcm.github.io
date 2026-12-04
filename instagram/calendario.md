@@ -21,9 +21,9 @@ Estados: Borrador → Aprobado → Programado/Publicado.
 | — | — | Carrusel | Educa | ¿Fuerza con un banco y una mochila? SÍ: 5 ejercicios sin máquinas (era el plan B del 26/11; el reel sí llegó, queda de reserva) | `posts/2026-11-26-banco-y-mochila` | Borrador, de reserva |
 | — | — | Carrusel | Educa | Con 2 días ya cuenta (`posts/2026-11-29-dos-dias-fuerza`) | — | En reserva hasta tener sus fotos |
 | 2026-12-01 | 19:00 | Carrusel | Confianza | Camino a HYROX: «Abril. Mi primer HYROX» (Málaga, 15–18/04/2027), qué es, por qué lo hago y cómo me preparo (con sus fotos entrenando; fotos hasta el lunes 30 a las 20:00) | `posts/2026-12-01-carrusel-hyrox` | Idea aprobada (27/11).  Fecha confirmada por Paula el 29/11: HYROX Málaga, 15–18 de abril |
-| 2026-12-04 | 19:00 | Reel | Confianza | Un día conmigo: uni, HYROX con su compañero, clases y vuelta a casa (`posts/2026-12-04-reel-dia-conmigo`) | — | Aprobado 3/12; lo sube Paula a mano con su música el viernes 4 (no llegó al jueves 3) |
+| 2026-12-04 | 14:00 | Reel | Confianza | Un día conmigo: uni, HYROX con su compañero, clases y vuelta a casa (`posts/2026-12-04-reel-dia-conmigo`) | — | Publicado por Paula a mano con su música el viernes 4 hacia las 14:00 (adelantado por el puente), en Instagram y TikTok |
 | — | — | Reel | Educa | Si la sentadilla te cuesta, empieza por aquí (sentadilla al banco) | `posts/2026-11-19-reel-sentadilla-banco` | Aparcado: tema demasiado cerca del reel del 12/11 |
-| 2026-12-08 | 19:00 | Carrusel | Confianza | Mi entreno de HYROX completo: 3 bloques con sus fotos del 3/12 (`posts/2026-12-08-entreno-hyrox`) | — | Borrador (4/12) |
+| 2026-12-08 | 19:00 | Carrusel | Confianza | Mi entreno de HYROX completo: 3 bloques con sus fotos del 3/12 (`posts/2026-12-08-entreno-hyrox`) | — | Aprobado por Paula en la app el 4/12 y programado en Metricool (letra tipo diario, v5) |
 | — | — | Carrusel | Educa | Tu primera semana de fuerza (movido desde el 8/12; falta sesión de fotos) | — | En reserva |
 | — | — | Carrusel | Confianza | 5 cosas que no sabías de mí (con fotos) | — | En reserva (movido desde el 8/12) |
 | 2026-12-10 | 19:00 | Reel | Confianza | Camino a HYROX · 1 en vídeo: así entreno (el carrusel del 1/12 es el anuncio) | — | Idea aprobada |
