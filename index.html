@@ -200,11 +200,112 @@ h1 em{color:var(--navy);background:linear-gradient(transparent 64%,rgba(255,255,
 .final .cta{background:var(--navy);color:#fff}
 .float{background:var(--navy)!important;color:#fff!important}
 @media(max-width:760px){.hero .pic::after{background:linear-gradient(0deg,var(--pink) 0,rgba(243,198,211,0) 38%)}}
+/* Test ¿qué plan te encaja? y formulario (5/12) */
+.quiz{background:var(--psoft)}
+.qbox{background:var(--card);border-radius:24px;padding:clamp(22px,4vw,40px);max-width:760px;box-shadow:0 18px 40px rgba(18,42,78,.12);border-top:8px solid var(--pink)}
+.qbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.qbar i{display:block;height:100%;width:0;background:var(--navy);border-radius:4px;transition:width .3s}
+.qn{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 6px}
+.qq{font-size:clamp(22px,3vw,28px);font-weight:900;line-height:1.2;margin:0 0 18px;letter-spacing:-.01em}
+.qopts{display:grid;gap:10px}
+.qopts button{font:inherit;font-weight:600;text-align:left;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 18px;min-height:56px;cursor:pointer;transition:border-color .15s,background .15s}
+.qopts button:hover{border-color:var(--navy)}
+.qopts button:active{background:var(--psoft)}
+.qback{font:inherit;font-size:15px;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:12px 0 0;min-height:44px}
+.qres .qn{color:var(--navy2)}
+.qres h3{font-size:clamp(28px,4vw,38px);font-weight:900;margin:0 0 10px;line-height:1.1}
+.qres h3 em{font-style:normal;background:linear-gradient(transparent 60%,var(--pink) 60%)}
+.qres p{margin:0 0 12px}
+.qres .small{font-size:15px;color:var(--mute)}
+.qres .ctas{margin-top:18px}
+.qres .cta.line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.plans-test{margin:18px 0 0;font-weight:700}
+.plans-test a{color:var(--ink)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,56px);align-items:center;text-align:left}
+.contact h2{margin:0 0 12px;max-width:none}
+.contact .side p{margin:0 0 18px;max-width:none}
+.contact .side .ig{font-weight:700;color:var(--navy)}
+.form[hidden]{display:none}
+.contact:has(.form[hidden]){grid-template-columns:1fr;text-align:center}.contact:has(.form[hidden]) .side{max-width:640px;margin:0 auto}
+.form{background:#fff;color:#122a4e;border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 50px rgba(18,42,78,.3);display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;color:#122a4e;background:#faf7f6;border:2px solid #e7dde0;border-radius:12px;padding:12px 14px;min-height:50px;width:100%}
+.form textarea{min-height:120px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:#122a4e;outline:none}
+.form .hint{font-weight:400;font-size:14px;color:#56627a}
+.form .ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:#56627a;grid-template-columns:none}
+.form .ok input{width:22px;height:22px;min-height:0;margin:1px 0 0;flex:0 0 auto;accent-color:#122a4e}
+.form button{font:inherit;font-weight:800;font-size:17px;min-height:52px;border:0;border-radius:28px;background:#122a4e;color:#fff;cursor:pointer}
+.form button:disabled{opacity:.6;cursor:wait}
+.form .msg{margin:0;font-weight:700;font-size:15px}
+.form .msg.bad{color:#a3274a}
+.form .hp{position:absolute;left:-9999px}
+.form.done{text-align:center;padding:40px 24px}
+.form.done h3{font-size:26px;margin:0 0 8px;font-weight:900}
+.form.done p{margin:0;color:#56627a}
+@media(max-width:760px){.contact{grid-template-columns:1fr}.contact .side{text-align:center}}
+/* Más limpio (5/12, Paula): más aire entre y dentro de las secciones */
+body{line-height:1.7}
+.band{padding:clamp(72px,10vw,136px) max(6vw,20px)}
+h2{margin-bottom:18px}
+.h2k{margin-bottom:14px}
+.intro{margin-bottom:48px;font-size:18px}
+.who,.steps,.plans,.where .grid{gap:24px}
+.who article{padding:32px 28px;box-shadow:0 10px 30px rgba(18,42,78,.12)}
+.who h3,.plan h3,.step h3,.where h3{margin-bottom:10px}
+.step{padding:30px 26px}
+.step b{margin-bottom:20px}
+.plan h3{margin:0}
+.strip{gap:16px}
+.plan{border:0;box-shadow:0 10px 30px rgba(18,42,78,.08)}
+.plan header{padding:26px 28px}
+.plan ul{padding:20px 28px 28px}
+.plan li{border-top:0;padding:7px 0 7px 30px}
+.extra{margin-top:24px;padding:28px 30px}
+.note{margin-top:24px}
+.val .in{gap:64px}
+.val ol{gap:16px}
+.val li{padding:18px 22px}
+.me .in{gap:72px}
+.me ul{margin-top:24px}
+.where article{padding:32px 30px}
+.faq details{margin-bottom:14px}
+.faq summary{padding:20px 24px}
+.faq details p{padding:0 24px 22px}
+.trust{padding:18px max(6vw,20px)}
+.trust ul{gap:10px 44px}
+.qbox{padding:clamp(26px,4.5vw,48px)}
+.qopts{gap:12px}
+.form{gap:18px;padding:clamp(24px,3.5vw,40px)}
+@media(max-width:760px){
+ .band{padding:72px 22px}
+ .intro{margin-bottom:36px;font-size:17px}
+ .who article,.step,.where article{padding:26px 22px}
+ .plan li{padding:6px 0 6px 30px;font-size:16px}.plan ul{padding:18px 24px 24px}.plan header{padding:22px 24px}
+ .hero .txt{padding-bottom:48px}
+ .me .in,.val .in{gap:36px}
+ .trust ul{gap:8px 22px}}
+/* Para quién: solo la foto, sin capa rosa (5/12, Paula) */
+.who-bg::before{background:linear-gradient(180deg,rgba(18,42,78,.62) 0,rgba(18,42,78,.25) 40%,rgba(18,42,78,.08) 70%,rgba(18,42,78,.3))!important}
+.who-bg{color:#fff}.who-bg .h2k{color:#fff}.who-bg .h2k::before{background:var(--pink)}
+.who-bg h2,.who-bg .intro{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.who-bg .who article{box-shadow:0 18px 40px rgba(0,0,0,.25)}
+/* Opiniones (5/12): reseñas reales de Google, copiadas a mano */
+.reviews{background:var(--psoft)}
+.reviews h2{margin-bottom:40px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.revs:has(.rev:only-child){max-width:760px}
+.rev{margin:0;background:var(--card);border-radius:22px;padding:clamp(26px,4vw,40px);box-shadow:0 10px 30px rgba(18,42,78,.08);border-top:6px solid var(--pink)}
+.rev .stars{color:#f2b301;font-size:22px;letter-spacing:3px;margin-bottom:14px}
+.rev blockquote{margin:0 0 22px;font-size:clamp(17px,2vw,19px);line-height:1.7}
+.rev figcaption{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.rev figcaption b{font-size:16px}
+.rev figcaption span{color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 
 <nav><div class="in"><a class="logo" href="#inicio"><img src="/icono.png" alt="">Paula Cabrera Training</a>
-<div class="links"><a href="#para-quien">Para quién</a><a href="#como-trabajo">Cómo trabajo</a><a href="#planes">Planes</a><a href="#valoracion">Valoración</a><a href="#sobre-mi">Sobre mí</a><a href="#donde">Dónde</a><a href="/regalo/">Tarjeta regalo</a></div></div></nav>
+<div class="links"><a href="#como-trabajo">Cómo trabajo</a><a href="#planes">Planes</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a><a href="/regalo/">Tarjeta regalo</a></div></div></nav>
 <a class="xmas" href="/regalo/"><span><b>Navidad:</b> regala entrenamiento con mi tarjeta regalo</span><span>Ver cómo funciona →</span></a>
 
 <header class="hero" id="inicio">
@@ -217,7 +318,7 @@ h1 em{color:var(--navy);background:linear-gradient(transparent 64%,rgba(255,255,
 <div class="stripes"><i></i><i></i></div>
 </header>
 
-<div class="trust"><ul><li>Estudiante de CAFYD</li><li>Plan a tu medida</li><li>Check-in cada semana</li><li>Presencial y online</li></ul></div>
+<div class="trust"><ul><li>Plan a tu medida</li><li>Check-in cada semana</li><li>Presencial y online</li></ul></div>
 
 <section class="band photo who-bg" id="para-quien"><img src="/fotos/wall-ball-grande.jpg" alt="" loading="lazy"><div class="in">
 <p class="h2k">Para quién</p>
@@ -264,7 +365,18 @@ h1 em{color:var(--navy);background:linear-gradient(transparent 64%,rgba(255,255,
 <div class="extra"><p><strong>¿Prefieres entrenar en persona?</strong> También hago sesiones sueltas de 60 minutos y bonos de 4 y 8 sesiones en Málaga y Rincón de la Victoria.</p></div>
 <p class="note">Escríbeme y te cuento precios y la opción de pago trimestral, que sale más barata.</p>
 <a class="cta dark" href="https://ig.me/m/paulacabrera.training">Escríbeme por Instagram</a>
+<p class="plans-test">¿No sabes cuál elegir? <a href="#test">Haz el test, es un minuto</a></p>
 </div></section>
+
+<section class="band quiz" id="test"><div class="in">
+<p class="h2k">Test rápido</p>
+<h2>¿Qué plan te encaja?</h2>
+<p class="intro">Cuatro preguntas y te digo por dónde empezaría yo contigo.</p>
+<div class="qbox" id="quiz" aria-live="polite">
+<noscript><p>Escríbeme y te digo qué plan te encaja.</p></noscript>
+</div>
+</div></section>
+
 
 <section class="band val photo" id="valoracion"><img src="/fotos/salto-cajon.jpg" alt="" loading="lazy"><div class="in">
 <div>
@@ -286,8 +398,16 @@ h1 em{color:var(--navy);background:linear-gradient(transparent 64%,rgba(255,255,
 <div>
 <p class="h2k">Sobre mí</p>
 <h2>Soy Paula Cabrera</h2>
-<p>Soy estudiante de Ciencias de la Actividad Física y del Deporte (CAFYD) y trabajo en un gimnasio como entrenadora personal y monitora de clases dirigidas y natación. Lo que más me llevó a esto fue ver a otras personas mejorar, y eso es lo que busco con cada cliente.</p>
+<p>Trabajo en un gimnasio como entrenadora personal y monitora de clases dirigidas y natación. Lo que más me llevó a esto fue ver a otras personas mejorar, y eso es lo que busco con cada cliente.</p>
 <ul><li>Entrenamiento con base científica</li><li>Fuerza y resistencia</li><li>Cercanía y seguimiento cada semana</li></ul>
+</div>
+</div></section>
+
+<section class="band reviews" id="opiniones"><div class="in">
+<p class="h2k">Opiniones</p>
+<h2>Lo que dicen quienes entrenan conmigo</h2>
+<div class="revs">
+<figure class="rev"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>«Llevo entrenando ya dos meses con Paula, la verdad que la recomiendo mucho. Siempre me ha gustado hacer deporte pero me costaba mantener la constancia sobretodo en gimnasio, gracias al planning le he cogido el gusto al gimnasio y me motiva a ir entrenando porque voy notando los resultados. Gracias Paula 🪷🪷»</blockquote><figcaption><b>Alba C.</b><span>Reseña en Google</span></figcaption></figure>
 </div>
 </div></section>
 
@@ -311,13 +431,64 @@ h1 em{color:var(--navy);background:linear-gradient(transparent 64%,rgba(255,255,
 <details><summary>¿Cuánto cuesta?</summary><p>Depende del plan y de si pagas mes a mes o cada 3 meses. Escríbeme y te lo explico.</p></details>
 </div></section>
 
-<section class="band final photo"><img src="/fotos/farmer-carry.jpg" alt="" loading="lazy"><div class="in">
+<section class="band final photo" id="contacto"><img src="/fotos/farmer-carry.jpg" alt="" loading="lazy"><div class="in contact">
+<div class="side">
 <h2>¿Empezamos?</h2>
-<p>Escríbeme por Instagram, cuéntame tu objetivo y vemos juntos qué plan te encaja.</p>
-<a class="cta" href="https://ig.me/m/paulacabrera.training">Escríbeme por Instagram</a>
+<p>Cuéntame tu objetivo y te respondo yo misma para ver juntos qué plan te encaja. Sin compromiso.</p>
+<!-- FORM-OFF: mientras el formulario está oculto --><a class="cta" href="https://ig.me/m/paulacabrera.training">Escríbeme por Instagram</a>
+<!-- FORM-ON: <p>¿Prefieres Instagram? <a class="ig" href="https://ig.me/m/paulacabrera.training">Escríbeme por mensaje directo</a></p> -->
+</div>
+<form class="form" id="form" novalidate hidden>
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Tu nombre<input name="nombre" autocomplete="given-name" required></label>
+<label>¿Cómo te respondo?<span class="hint">Tu correo o tu teléfono</span><input name="contacto" autocomplete="email" required></label>
+<label>¿Qué te interesa?<select name="interes" id="interes"><option>Aún no lo sé</option><option>Plan Esencial</option><option>Plan Plus</option><option>Plan Premium</option><option>Sesiones en persona</option><option>Tarjeta regalo</option></select></label>
+<label>Cuéntame tu objetivo<span class="hint">Sin datos de salud: eso lo vemos con calma en el cuestionario.</span><textarea name="mensaje" placeholder="Por ejemplo: quiero ganar fuerza y no sé por dónde empezar" required></textarea></label>
+<label class="ok"><input type="checkbox" name="acepto" required><span>Acepto que Paula Cabrera use estos datos solo para responderme.</span></label>
+<button type="submit">Enviar</button>
+<p class="msg" id="fmsg" role="status"></p>
+</form>
 </div></section>
 
 <footer><div class="in"><span><b>Paula Cabrera Training</b> · Fuerza y salud en cada etapa</span><span>Entrenadora personal en Málaga y Rincón de la Victoria · Presencial y online · <a href="https://instagram.com/paulacabrera.training">@paulacabrera.training</a></span></div></footer>
 <a class="float off" href="https://ig.me/m/paulacabrera.training" id="flt">Escríbeme</a>
 <script>(()=>{const f=document.getElementById('flt'),h=document.getElementById('inicio'),e=document.querySelector('.final');if(!('IntersectionObserver' in window)){f.classList.remove('off');return}const v=new Map();const o=new IntersectionObserver(es=>{es.forEach(x=>v.set(x.target,x.isIntersecting));f.classList.toggle('off',[...v.values()].some(Boolean))});o.observe(h);o.observe(e)})()</script>
+<script>
+/* Test ¿qué plan te encaja? */
+(()=>{const box=document.getElementById('quiz');if(!box)return;
+const Q=[
+{q:'¿Dónde te gustaría entrenar?',o:[['Online, a mi ritmo','on'],['Online, y alguna vez contigo en persona','mix'],['En persona, en Málaga o Rincón de la Victoria','pres']]},
+{q:'¿Cuánto has entrenado fuerza antes?',o:[['Nada o casi nada',1],['Algo, pero sin constancia',1],['Bastante, ya sé cómo moverme',0]]},
+{q:'¿Cuánto seguimiento te gustaría?',o:[['Con mi plan y un check-in a la semana me basta',0],['Que revises mi técnica y hablemos una vez al mes',1],['Tenerte muy cerca y cambiar el plan cuando lo necesite',2]]},
+{q:'¿Qué más te ayudaría?',o:[['Con el entrenamiento voy bien',0],['Ordenar mis hábitos: descanso, comida y rutina',1],['Ver cómo progreso con un informe cada trimestre',2]]}];
+const R={
+Esencial:['Te encaja el plan <em>Esencial</em>','Tienes claro lo que quieres y te organizas bien. Con tu plan en la app, el check-in de cada semana y una revisión de técnica semanal vas a avanzar a tu ritmo.','Plan Esencial'],
+Plus:['Te encaja el plan <em>Plus</em>','Te va a venir bien que revise contigo la técnica de cada ejercicio nuevo y que nos veamos por videollamada una vez al mes. Así no te quedas con dudas y ajustamos el plan juntos.','Plan Plus'],
+Premium:['Te encaja el plan <em>Premium</em>','Quieres tenerme cerca: entrenamos juntos en persona dos veces al mes, hablamos cada dos semanas y cambio tu plan cuando lo necesites.','Plan Premium'],
+Pres:['Te encajan las <em>sesiones en persona</em>','Puedes empezar con una sesión suelta de 60 minutos o con un bono de 4 u 8 sesiones en Málaga o Rincón de la Victoria. Si además quieres un plan para los días que entrenas por tu cuenta, el Premium junta las dos cosas.','Sesiones en persona']};
+let a=[];
+const esc=t=>t;
+function show(){if(a.length===Q.length)return result();const i=a.length,x=Q[i];
+box.innerHTML='<div class="qbar"><i style="width:'+(i/Q.length*100)+'%"></i></div><p class="qn">Pregunta '+(i+1)+' de '+Q.length+'</p><p class="qq">'+x.q+'</p><div class="qopts">'+x.o.map((o,k)=>'<button type="button" data-k="'+k+'">'+o[0]+'</button>').join('')+'</div>'+(i?'<button type="button" class="qback">← Anterior</button>':'');
+box.querySelectorAll('.qopts button').forEach(b=>b.onclick=()=>{a.push(x.o[+b.dataset.k][1]);show()});
+const bk=box.querySelector('.qback');if(bk)bk.onclick=()=>{a.pop();show()}}
+function result(){let k;if(a[0]==='pres')k='Pres';else if(a[0]==='mix')k='Premium';else{const s=a[1]+a[2]+a[3];k=s>=4?'Premium':s>=2?'Plus':'Esencial'}
+const r=R[k];
+box.innerHTML='<div class="qbar"><i style="width:100%"></i></div><div class="qres"><p class="qn">Tu resultado</p><h3>'+r[0]+'</h3><p>'+r[1]+'</p><p class="small">Es una orientación: en la valoración lo vemos juntos y sin compromiso.</p><div class="ctas"><a class="cta dark" href="#contacto" id="qgo">Quiero información</a><button type="button" class="qback">Repetir el test</button></div></div>';
+box.querySelector('#qgo').onclick=()=>{const s=document.getElementById('interes');if(s)s.value=r[2]};
+box.querySelector('.qback').onclick=()=>{a=[];show()}}
+show()})();
+/* Formulario de contacto (Web3Forms) */
+(()=>{const f=document.getElementById('form');if(!f)return;const KEY='PON_AQUI_LA_CLAVE';const m=document.getElementById('fmsg');
+const fail=t=>{m.className='msg bad';m.innerHTML=t};
+f.addEventListener('submit',async e=>{e.preventDefault();
+if(!f.nombre.value.trim()||!f.contacto.value.trim()||!f.mensaje.value.trim())return fail('Rellena tu nombre, cómo te respondo y tu objetivo.');
+if(!f.acepto.checked)return fail('Marca la casilla para poder enviarlo.');
+if(f.botcheck.checked)return;
+const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando…';m.className='msg';m.textContent='';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Nuevo mensaje desde la web: '+f.interes.value,from_name:'Web Paula Cabrera Training',Nombre:f.nombre.value.trim(),'Cómo responder':f.contacto.value.trim(),'Le interesa':f.interes.value,Mensaje:f.mensaje.value.trim()})});
+const j=await r.json();if(!j.success)throw 0;
+f.className='form done';f.innerHTML='<h3>¡Recibido!</h3><p>Gracias por escribirme. Te respondo yo misma muy pronto.</p>'}
+catch(_){b.disabled=false;b.textContent='Enviar';fail('No se ha podido enviar. Prueba otra vez o <a href="https://ig.me/m/paulacabrera.training">escríbeme por Instagram</a>.')}})})();
+</script>
 </body></html>
