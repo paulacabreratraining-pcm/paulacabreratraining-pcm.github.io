@@ -288,6 +288,17 @@ h2{margin-bottom:18px}
 .who-bg{color:#fff}.who-bg .h2k{color:#fff}.who-bg .h2k::before{background:var(--pink)}
 .who-bg h2,.who-bg .intro{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .who-bg .who article{box-shadow:0 18px 40px rgba(0,0,0,.25)}
+/* Opiniones (5/12): reseñas reales de Google, copiadas a mano */
+.reviews{background:var(--psoft)}
+.reviews h2{margin-bottom:40px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.revs:has(.rev:only-child){max-width:760px}
+.rev{margin:0;background:var(--card);border-radius:22px;padding:clamp(26px,4vw,40px);box-shadow:0 10px 30px rgba(18,42,78,.08);border-top:6px solid var(--pink)}
+.rev .stars{color:#f2b301;font-size:22px;letter-spacing:3px;margin-bottom:14px}
+.rev blockquote{margin:0 0 22px;font-size:clamp(17px,2vw,19px);line-height:1.7}
+.rev figcaption{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.rev figcaption b{font-size:16px}
+.rev figcaption span{color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 
@@ -387,6 +398,14 @@ h2{margin-bottom:18px}
 <h2>Soy Paula Cabrera</h2>
 <p>Trabajo en un gimnasio como entrenadora personal y monitora de clases dirigidas y natación. Lo que más me llevó a esto fue ver a otras personas mejorar, y eso es lo que busco con cada cliente.</p>
 <ul><li>Entrenamiento con base científica</li><li>Fuerza y resistencia</li><li>Cercanía y seguimiento cada semana</li></ul>
+</div>
+</div></section>
+
+<section class="band reviews" id="opiniones"><div class="in">
+<p class="h2k">Opiniones</p>
+<h2>Lo que dicen quienes entrenan conmigo</h2>
+<div class="revs">
+<figure class="rev"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>«Llevo entrenando ya dos meses con Paula, la verdad que la recomiendo mucho. Siempre me ha gustado hacer deporte pero me costaba mantener la constancia sobretodo en gimnasio, gracias al planning le he cogido el gusto al gimnasio y me motiva a ir entrenando porque voy notando los resultados. Gracias Paula 🪷🪷»</blockquote><figcaption><b>Alba C.</b><span>Reseña en Google</span></figcaption></figure>
 </div>
 </div></section>
 
