@@ -301,6 +301,11 @@ h2{margin-bottom:18px}
 .rev figcaption{display:flex;flex-direction:column;gap:2px;font-size:15px}
 .rev figcaption b{font-size:16px}
 .rev figcaption span{color:var(--mute)}
+/* Páginas de servicios (5/12): enlaces desde «Para quién», «Dónde entreno» y el pie */
+.more-link{display:inline-block;margin-top:14px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:4px}
+.more-link:hover{text-decoration-color:var(--ink)}
+footer .svc{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);margin-top:6px}
+footer .svc a{text-decoration:none}footer .svc a:hover{color:var(--pink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 
@@ -325,9 +330,9 @@ h2{margin-bottom:18px}
 <h2>Si quieres ganar fuerza con alguien que te acompañe</h2>
 <p class="intro">Da igual que nunca hayas pisado una sala de pesas o que ya entrenes: el plan parte de dónde estás tú.</p>
 <div class="who">
-<article><h3>Si empiezas desde cero</h3><p>Aprendes la técnica de los ejercicios básicos paso a paso y sin agobios.</p></article>
-<article><h3>Si estás en la perimenopausia o la menopausia</h3><p>Entrenamiento de fuerza adaptado a esta etapa, con el ritmo que necesita tu cuerpo.</p></article>
-<article><h3>Si quieres fuerza y resistencia</h3><p>Combinamos fuerza con trabajo de resistencia para que rindas mejor en tu día a día y en tu deporte.</p></article>
+<article><h3>Si empiezas desde cero</h3><p>Aprendes la técnica de los ejercicios básicos paso a paso y sin agobios.</p><a class="more-link" href="/empezar-desde-cero/">Empezar desde cero →</a></article>
+<article><h3>Si estás en la perimenopausia o la menopausia</h3><p>Entrenamiento de fuerza adaptado a esta etapa, con el ritmo que necesita tu cuerpo.</p><a class="more-link" href="/fuerza-menopausia/">Fuerza en la menopausia →</a></article>
+<article><h3>Si quieres fuerza y resistencia</h3><p>Combinamos fuerza con trabajo de resistencia para que rindas mejor en tu día a día y en tu deporte.</p><a class="more-link" href="/hyrox/">Fuerza y resistencia: HYROX →</a></article>
 </div></div></section>
 
 <section class="band gal" id="entreno"><div class="in">
@@ -416,8 +421,8 @@ h2{margin-bottom:18px}
 <h2>Entrenadora personal en Málaga y Rincón de la Victoria</h2>
 <p class="intro">Si buscas entrenador o entrenadora personal cerca de ti, entrenamos en persona. Si vives en otro sitio, entrenamos online.</p>
 <div class="grid">
-<article><h3>En persona</h3><p>Sesiones sueltas de 60 minutos y bonos de 4 y 8 sesiones en Málaga y en Rincón de la Victoria. El plan Premium incluye 2 sesiones presenciales al mes.</p></article>
-<article><h3>Online, estés donde estés</h3><p>Tu plan de 4 semanas en la app, con cada ejercicio explicado, y un check-in cada semana para ajustarlo contigo.</p></article>
+<article><h3>En persona</h3><p>Sesiones sueltas de 60 minutos y bonos de 4 y 8 sesiones en Málaga y en Rincón de la Victoria. El plan Premium incluye 2 sesiones presenciales al mes.</p><a class="more-link" href="/entrenamiento-presencial/">Entrenamiento en persona →</a></article>
+<article><h3>Online, estés donde estés</h3><p>Tu plan de 4 semanas en la app, con cada ejercicio explicado, y un check-in cada semana para ajustarlo contigo.</p><a class="more-link" href="/entrenamiento-online/">Entrenamiento online →</a></article>
 </div></div></section>
 
 <section class="band faq"><div class="in" style="max-width:820px">
@@ -450,7 +455,8 @@ h2{margin-bottom:18px}
 </form>
 </div></section>
 
-<footer><div class="in"><span><b>Paula Cabrera Training</b> · Fuerza y salud en cada etapa</span><span>Entrenadora personal en Málaga y Rincón de la Victoria · Presencial y online · <a href="https://instagram.com/paulacabrera.training">@paulacabrera.training</a></span></div></footer>
+<footer><div class="in"><span><b>Paula Cabrera Training</b> · Fuerza y salud en cada etapa</span><span>Entrenadora personal en Málaga y Rincón de la Victoria · Presencial y online · <a href="https://instagram.com/paulacabrera.training">@paulacabrera.training</a></span>
+<span class="svc"><a href="/entrenamiento-presencial/">Entrenamiento en persona</a><a href="/entrenamiento-online/">Entrenamiento online</a><a href="/fuerza-menopausia/">Fuerza en la menopausia</a><a href="/hyrox/">Fuerza y resistencia: HYROX</a><a href="/empezar-desde-cero/">Empezar desde cero</a></span></div></footer>
 <a class="float off" href="https://ig.me/m/paulacabrera.training" id="flt">Escríbeme</a>
 <script>(()=>{const f=document.getElementById('flt'),h=document.getElementById('inicio'),e=document.querySelector('.final');if(!('IntersectionObserver' in window)){f.classList.remove('off');return}const v=new Map();const o=new IntersectionObserver(es=>{es.forEach(x=>v.set(x.target,x.isIntersecting));f.classList.toggle('off',[...v.values()].some(Boolean))});o.observe(h);o.observe(e)})()</script>
 <script>
