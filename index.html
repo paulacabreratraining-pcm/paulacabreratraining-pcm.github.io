@@ -242,11 +242,51 @@ h1 em{color:var(--navy);background:linear-gradient(transparent 64%,rgba(255,255,
 .form.done h3{font-size:26px;margin:0 0 8px;font-weight:900}
 .form.done p{margin:0;color:#56627a}
 @media(max-width:760px){.contact{grid-template-columns:1fr}.contact .side{text-align:center}}
+/* Más limpio (5/12, Paula): más aire entre y dentro de las secciones */
+body{line-height:1.7}
+.band{padding:clamp(72px,10vw,136px) max(6vw,20px)}
+h2{margin-bottom:18px}
+.h2k{margin-bottom:14px}
+.intro{margin-bottom:48px;font-size:18px}
+.who,.steps,.plans,.where .grid{gap:24px}
+.who article{padding:32px 28px;box-shadow:0 10px 30px rgba(18,42,78,.12)}
+.who h3,.plan h3,.step h3,.where h3{margin-bottom:10px}
+.step{padding:30px 26px}
+.step b{margin-bottom:20px}
+.plan h3{margin:0}
+.strip{gap:16px}
+.plan{border:0;box-shadow:0 10px 30px rgba(18,42,78,.08)}
+.plan header{padding:26px 28px}
+.plan ul{padding:20px 28px 28px}
+.plan li{border-top:0;padding:7px 0 7px 30px}
+.extra{margin-top:24px;padding:28px 30px}
+.note{margin-top:24px}
+.val .in{gap:64px}
+.val ol{gap:16px}
+.val li{padding:18px 22px}
+.me .in{gap:72px}
+.me ul{margin-top:24px}
+.where article{padding:32px 30px}
+.faq details{margin-bottom:14px}
+.faq summary{padding:20px 24px}
+.faq details p{padding:0 24px 22px}
+.trust{padding:18px max(6vw,20px)}
+.trust ul{gap:10px 44px}
+.qbox{padding:clamp(26px,4.5vw,48px)}
+.qopts{gap:12px}
+.form{gap:18px;padding:clamp(24px,3.5vw,40px)}
+@media(max-width:760px){
+ .band{padding:72px 22px}
+ .intro{margin-bottom:36px;font-size:17px}
+ .who article,.step,.where article{padding:26px 22px}
+ .plan li{padding:6px 0 6px 30px;font-size:16px}.plan ul{padding:18px 24px 24px}.plan header{padding:22px 24px}
+ .hero .txt{padding-bottom:48px}
+ .trust ul{gap:8px 22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 
 <nav><div class="in"><a class="logo" href="#inicio"><img src="/icono.png" alt="">Paula Cabrera Training</a>
-<div class="links"><a href="#para-quien">Para quién</a><a href="#como-trabajo">Cómo trabajo</a><a href="#planes">Planes</a><a href="#test">¿Qué plan?</a><a href="#valoracion">Valoración</a><a href="#sobre-mi">Sobre mí</a><a href="#donde">Dónde</a><a href="#contacto">Contacto</a><a href="/regalo/">Tarjeta regalo</a></div></div></nav>
+<div class="links"><a href="#como-trabajo">Cómo trabajo</a><a href="#planes">Planes</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a><a href="/regalo/">Tarjeta regalo</a></div></div></nav>
 <a class="xmas" href="/regalo/"><span><b>Navidad:</b> regala entrenamiento con mi tarjeta regalo</span><span>Ver cómo funciona →</span></a>
 
 <header class="hero" id="inicio">
@@ -259,7 +299,7 @@ h1 em{color:var(--navy);background:linear-gradient(transparent 64%,rgba(255,255,
 <div class="stripes"><i></i><i></i></div>
 </header>
 
-<div class="trust"><ul><li>Estudiante de CAFYD</li><li>Plan a tu medida</li><li>Check-in cada semana</li><li>Presencial y online</li></ul></div>
+<div class="trust"><ul><li>Plan a tu medida</li><li>Check-in cada semana</li><li>Presencial y online</li></ul></div>
 
 <section class="band photo who-bg" id="para-quien"><img src="/fotos/wall-ball-grande.jpg" alt="" loading="lazy"><div class="in">
 <p class="h2k">Para quién</p>
@@ -339,7 +379,7 @@ h1 em{color:var(--navy);background:linear-gradient(transparent 64%,rgba(255,255,
 <div>
 <p class="h2k">Sobre mí</p>
 <h2>Soy Paula Cabrera</h2>
-<p>Soy estudiante de Ciencias de la Actividad Física y del Deporte (CAFYD) y trabajo en un gimnasio como entrenadora personal y monitora de clases dirigidas y natación. Lo que más me llevó a esto fue ver a otras personas mejorar, y eso es lo que busco con cada cliente.</p>
+<p>Trabajo en un gimnasio como entrenadora personal y monitora de clases dirigidas y natación. Lo que más me llevó a esto fue ver a otras personas mejorar, y eso es lo que busco con cada cliente.</p>
 <ul><li>Entrenamiento con base científica</li><li>Fuerza y resistencia</li><li>Cercanía y seguimiento cada semana</li></ul>
 </div>
 </div></section>
