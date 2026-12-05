@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /clientes/
+Disallow: /plantilla/
+Disallow: /bienvenida/
+Disallow: /instagram/
+Disallow: /laura-ejemplo.html
+
+Sitemap: https://paulacabreratraining-pcm.github.io/sitemap.xml
