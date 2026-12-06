@@ -513,10 +513,17 @@ function semana3mie(){const A=sesA(3).ex,B=sesB(3).ex,dos=e=>({...e,sets:2});ret
   goal:"Esta semana el lunes y el martes no salieron, así que hoy juntamos lo más importante de los dos: el trote, una pierna, un empuje y una tracción. No recuperamos todo lo perdido: solo lo que más te acerca a HYROX.",
   after:"Mañana tienes HYROX con trineo: por eso hoy nada de zancadas y las piernas con 3-4 repeticiones de margen. Si llegas cansada, haz 2 series de todo.",
   ex:[A[0],dos(A[1]),B[0],B[1]]}}
-function semana4dom(){const A=sesA(4).ex,B=sesB(4).ex,dos=e=>({...e,sets:2}),ext=A.find(e=>e.n==="Extensión de cuádriceps");return{...sesB(4),t:"Andar-correr + fuerza completa",dur:75,
-  goal:"Lunes y martes no podrás venir por las fiestas, así que hoy juntamos lo esencial de los dos días: el trote, las piernas y la tracción y el empuje del tren superior.",
-  after:"Después tienes dos días de descanso, así que las piernas pueden ir completas, pero siempre con 3-4 repeticiones de margen. Si vas justa de tiempo, quita la extensión y deja el resto.",
-  ex:[A[0],A[1],B[0],B[1],dos(ext)]}}
+function semana4dom(){return{type:"fuerza",t:"Sesión distinta: superseries + mini HYROX",dur:70,
+  goal:"Para salir de la rutina: ejercicios nuevos, superseries para que la sesión vaya más dinámica y un circuito suave de HYROX al final. Lo esencial no cambia: pierna, empuje, tracción y algo de trote.",
+  warm:["5' de remo o bici suave","Movilidad de cadera y hombro","2 series ligeras del primer ejercicio"],cool:["5' andando","Estira suave lo que notes cargado"],
+  after:"Las cargas de los ejercicios nuevos, las que te dejen 3 repeticiones de margen: apúntalas, porque serán tu referencia. Lunes y martes, descanso.",
+  ex:[
+  {n:"Pirámide de trote en cinta",sets:1,reps:"1'-1'30\"-2'-1'30\"-1' trotando, con 2' andando entre cada tramo",rest:0,how:"A 6-6,5 km/h, que puedas hablar. El tramo de 2' es el más largo que has hecho: si te cuesta, hazlo de 1'30\".",alt:"Andar rápido en cinta con inclinación"},
+  {n:"Hip thrust",sets:3,lo:8,hi:12,rir:"3",rirMin:3,rest:60,inc:5,incTxt:"5 kg",how:"Superserie con el remo a una mano: haz una serie de cada y descansa al terminar las dos. Espalda alta en el banco, barbilla hacia el pecho y aprieta glúteos arriba 1 segundo. Además te sirve de práctica para el test de enero.",alt:"Puente de glúteo con barra en el suelo"},
+  {n:"Remo con mancuerna a una mano",sets:3,lo:8,hi:12,rir:"3",rirMin:3,rest:90,inc:2,incTxt:"2 kg",how:"Rodilla y mano en el banco, espalda recta. Lleva el codo hacia la cadera. Reps por lado.",alt:"Remo en máquina"},
+  {n:"Sentadilla goblet",sets:3,lo:10,hi:12,rir:"3",rirMin:3,rest:60,inc:2,incTxt:"2 kg",how:"Superserie con el press inclinado. Mancuerna o kettlebell pegada al pecho, codos por dentro de las rodillas. Baja controlando y sube con fuerza. Si la rodilla pasa de 3/10, baja menos.",alt:"Prensa de piernas"},
+  {n:"Press inclinado con mancuernas",sets:3,lo:8,hi:12,rir:"3",rirMin:3,rest:90,inc:2,incTxt:"1 kg por mano",how:"Banco a unos 30°. Escápulas juntas, baja las mancuernas a la altura del pecho y empuja.",alt:"Press en máquina inclinado"},
+  {n:"Mini HYROX suave · 3 vueltas",sets:3,reps:"250 m de remo o SkiErg + 10 wall balls + 40 m de paseo del granjero",rest:90,how:"A RPE 6: ritmo que podrías mantener mucho más rato. No es para ir a tope, es para practicar las transiciones y divertirte.",alt:"Cambia el wall ball por thrusters con mancuernas ligeras"}]}}
 const PLAN={
   1:{lun:vuelta(),mar:sesB(1),mie:sesC(1),jue:sesH(1)},
   2:{lun:sesA(2),mar:sesB(2),mie:sesC(2),jue:sesH(2)},
