@@ -517,7 +517,7 @@ const PLAN={
   1:{lun:vuelta(),mar:sesB(1),mie:sesC(1),jue:sesH(1)},
   2:{lun:sesA(2),mar:sesB(2),mie:sesC(2),jue:sesH(2)},
   3:{lun:sesA(3),mar:sesB(3),mie:semana3mie(),jue:sesH(3)},
-  4:{lun:sesA(4),mar:sesB(4),mie:sesC(4),jue:sesH(4)}
+  4:{lun:sesA(4),mar:sesB(4),mie:sesC(4),jue:sesH(4),dom:{...testFuerza(),after:"Lunes y martes, descanso por las fiestas. El jueves, test de 2 km de remo. Si ya has comido, el peso y la cintura apúntalos mañana por la mañana en ayunas."}}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
 
@@ -842,7 +842,7 @@ function renderNutricion(){
 
 /* ================= Valoración inicial ================= */
 /* Si CLIENTE.inicial es null, el cliente apunta sus datos en el móvil (no viajan en el archivo público) */
-function getIni(){const a=S.ses[sid(4,"lun")]?.t||{},b=S.ses[sid(4,"jue")]?.t||{};return {...a,...b}}
+function getIni(){const a=S.ses[sid(4,"lun")]?.t||{},c=S.ses[sid(4,"dom")]?.t||{},b=S.ses[sid(4,"jue")]?.t||{};return {...a,...c,...b}}
 const REVAL="del 1 al 7 de febrero";
 const pdate=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 /* ================= Informe del bloque =================
