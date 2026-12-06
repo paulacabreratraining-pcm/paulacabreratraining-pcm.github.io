@@ -513,11 +513,15 @@ function semana3mie(){const A=sesA(3).ex,B=sesB(3).ex,dos=e=>({...e,sets:2});ret
   goal:"Esta semana el lunes y el martes no salieron, así que hoy juntamos lo más importante de los dos: el trote, una pierna, un empuje y una tracción. No recuperamos todo lo perdido: solo lo que más te acerca a HYROX.",
   after:"Mañana tienes HYROX con trineo: por eso hoy nada de zancadas y las piernas con 3-4 repeticiones de margen. Si llegas cansada, haz 2 series de todo.",
   ex:[A[0],dos(A[1]),B[0],B[1]]}}
+function semana4dom(){const A=sesA(4).ex,B=sesB(4).ex,dos=e=>({...e,sets:2}),ext=A.find(e=>e.n==="Extensión de cuádriceps");return{...sesB(4),t:"Andar-correr + fuerza completa",dur:75,
+  goal:"Lunes y martes no podrás venir por las fiestas, así que hoy juntamos lo esencial de los dos días: el trote, las piernas y la tracción y el empuje del tren superior.",
+  after:"Después tienes dos días de descanso, así que las piernas pueden ir completas, pero siempre con 3-4 repeticiones de margen. Si vas justa de tiempo, quita la extensión y deja el resto.",
+  ex:[A[0],A[1],B[0],B[1],dos(ext)]}}
 const PLAN={
   1:{lun:vuelta(),mar:sesB(1),mie:sesC(1),jue:sesH(1)},
   2:{lun:sesA(2),mar:sesB(2),mie:sesC(2),jue:sesH(2)},
   3:{lun:sesA(3),mar:sesB(3),mie:semana3mie(),jue:sesH(3)},
-  4:{lun:sesA(4),mar:sesB(4),mie:sesC(4),jue:sesH(4),dom:{...testFuerza(),after:"Lunes y martes, descanso por las fiestas. El jueves, test de 2 km de remo. Si ya has comido, el peso y la cintura apúntalos mañana por la mañana en ayunas."}}
+  4:{lun:sesA(4),mar:sesB(4),mie:sesC(4),jue:sesH(4),dom:semana4dom()}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
 
