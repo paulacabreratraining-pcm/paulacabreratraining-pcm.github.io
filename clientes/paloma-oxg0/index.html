@@ -418,7 +418,7 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 const FOCUS={
   1:["Empezamos con calma","Dos series de cada ejercicio y cargas muy cómodas: termina cada serie sintiendo que podías hacer 3 o 4 más. Espalda neutra en todo y suelta el aire al hacer el esfuerzo. Lunes y miércoles, tu pilates: márcalo como hecho, que cuenta igual."],
   2:["Repetimos y sumamos un paseo","Esta semana cambiamos el orden: el martes hacemos juntas en el gimnasio la sesión B, la que hiciste en casa, y el viernes haces la A en casa. Mismos ejercicios y 2 series, para que la técnica te salga sola. Si la semana pasada te sobraban más de 4 repeticiones, sube un poco la carga. Añadimos un paseo en llano el domingo: caminar es de lo que mejor le sienta a tu espalda."],
-  3:["Una serie más","Pasamos a 3 series. El martes la sentadilla ya lleva una mancuerna, siempre sentándote en el banco. El sábado el paseo sube a 20 minutos, en llano."],
+  3:["Semana en casa","Martes y jueves entrenas en casa con tus pesas de agua y la kettlebell. Esta semana no subimos nada: mismas series, mismos minutos de paseo. Primero quiero que tu espalda esté tranquila, y luego subimos con seguridad."],
   4:["Semana de valoración","El martes apuntamos tus medidas y tu fuerza de partida. El jueves, sesión suave. El sábado repites la caminata cómoda para ver cómo responde tu espalda. Con todo esto preparo tu siguiente mes."]
 };
 const WARM_F=["5' andando en cinta en llano, a paso cómodo (RPE 3)","Respiración: 5 respiraciones lentas soltando el aire largo, como en pilates","Movilidad de cadera y hombros, de pie (3'), sin doblar la espalda","1 serie ligera del primer ejercicio"];
@@ -481,6 +481,33 @@ function sesCasa(w){const s=2;return{type:"fuerza",t:"Fuerza en casa · glúteos
   {n:"Pallof press con banda",sets:s,reps:"10 / lado",rest:45,how:"Banda atada a la altura del pecho y tú de lado a ella, con las manos pegadas al pecho. Empuja al frente soltando el aire sin que el tronco gire, y vuelve despacio.",alt:"Más cerca del anclaje para que tire menos"},
   {n:"Plancha lateral desde rodillas",sets:s,time:"15\" / lado",rest:45,how:"Apoyada en el antebrazo y las rodillas, cuerpo en línea. Respira con normalidad todo el tiempo.",alt:"Plancha lateral en la pared, de pie"}]}}
 
+const WARM_CASA=["3' de marcha en el sitio o andando por casa, a paso cómodo","Respiración: 5 respiraciones lentas soltando el aire largo, como en pilates","Movilidad de cadera y hombros, de pie (3'), sin doblar la espalda","1 serie ligera del primer ejercicio"];
+const COOL_CASA=["3' andando suave por casa","Bebe agua"];
+
+function sesPesasA(w){const s=2;return{type:"fuerza",t:"Fuerza en casa · piernas, pecho y espalda",dur:45,
+  goal:"Esta semana entrenas en casa solo con tus pesas de agua y la kettlebell. Mantenemos 2 series y las mismas cargas: antes de subir, quiero que tu cuerpo se asiente.",
+  warm:WARM_CASA,cool:COOL_CASA,
+  after:"Apunta cuánto has llenado las pesas de agua, para repetirlo.",
+  ex:[
+  {n:"Sentarse y levantarse de una silla",sets:s,reps:"8-10",rest:75,how:"Sin peso, con los brazos al frente. Baja llevando la cadera atrás hasta sentarte sin dejarte caer, con la espalda neutra, y levántate soltando el aire. Si notas que la espalda se redondea, usa una silla más alta o un cojín.",alt:"Sentadilla isométrica en pared"},
+  {n:"Flexiones inclinadas en encimera",sets:s,reps:"10-12",rest:75,how:"Manos en el borde de una encimera o una mesa firme, un poco más abiertas que los hombros. Cuerpo en línea de los talones a la cabeza, sin que la cadera caiga. Baja el pecho despacio y empuja soltando el aire. Cuanto más alto el apoyo, más fácil.",alt:"Flexiones contra la pared"},
+  {n:"Remo a una mano con pesa de agua",sets:s,reps:"12 / lado",rest:60,how:"De pie, un pie adelantado y la mano libre apoyada en la pared o en una mesa alta, con el tronco solo un poco inclinado y la espalda neutra. Lleva el codo atrás pegado al cuerpo soltando el aire, sin girar el tronco.",alt:"Con menos agua en la pesa"},
+  {n:"Abducción de cadera tumbada de lado",sets:s,reps:"12-15 / lado",rest:45,how:"Tumbada de lado, con la pierna de abajo doblada y la de arriba estirada en línea con el cuerpo. Sube la pierna de arriba soltando el aire, con el pie mirando al frente, sin echar la cadera hacia atrás. Baja despacio.",alt:"Abducción de pie agarrada a una silla"},
+  {n:"Elevaciones laterales sentada",sets:s,reps:"12-15",rest:60,how:"Sentada en una silla, espalda recta y una pesa de agua en cada mano. Sube los brazos hacia los lados hasta la altura de los hombros, con los codos un poco doblados, soltando el aire. Baja despacio. Poca agua: el hombro se cansa rápido.",alt:"De pie, de espaldas a la pared"},
+  {n:"Plancha frontal desde rodillas",sets:s,time:"15-20\"",rest:45,how:"Antebrazos y rodillas apoyados, cuerpo en línea de las rodillas a la cabeza. Respira con normalidad todo el tiempo: nada de aguantar el aire.",alt:"Plancha en la pared, de pie"}]}}
+
+function sesPesasB(w){const s=2;return{type:"fuerza",t:"Fuerza en casa · glúteos, isquios y espalda",dur:45,
+  goal:"Glúteos, parte de atrás de las piernas y espalda en casa, con tus pesas de agua y la kettlebell. Mismo volumen que la semana pasada.",
+  warm:WARM_CASA,cool:COOL_CASA,
+  after:"El domingo, rellena tu check-in y mándamelo por WhatsApp.",
+  ex:[
+  {n:"Puente de glúteo con kettlebell",sets:s,reps:"12-15",rest:60,how:"Boca arriba, rodillas dobladas, pies a la anchura de la cadera y la kettlebell sobre la cadera, sujeta con las manos. Sube apretando glúteos y soltando el aire hasta que hombros, cadera y rodillas queden en línea, sin arquear la zona lumbar. Aguanta 2 segundos y baja despacio.",alt:"Sin kettlebell"},
+  {n:"Puente con talones en una silla",sets:s,reps:"8-10",rest:60,how:"Boca arriba, talones apoyados en el asiento de una silla y rodillas un poco dobladas. Sube la cadera empujando con los talones hacia la silla, soltando el aire, hasta que hombros, cadera y rodillas queden en línea. Notarás la parte de atrás de las piernas. Baja despacio.",alt:"Con los talones en un escalón bajo"},
+  {n:"Zancada estática con pesas de agua",sets:s,reps:"8 / lado",rest:60,how:"Una pesa de agua en cada mano, brazos estirados a los lados. Un pie adelante y otro atrás, tronco recto y espalda neutra. Baja la rodilla de atrás hacia el suelo y sube empujando con la pierna de delante, soltando el aire.",alt:"Sin peso, con una mano apoyada en la pared"},
+  {n:"Remo a una mano con pesa de agua",sets:s,reps:"12 / lado",rest:60,how:"De pie, un pie adelantado y la mano libre apoyada en la pared o en una mesa alta, con el tronco solo un poco inclinado y la espalda neutra. Lleva el codo atrás pegado al cuerpo soltando el aire, sin girar el tronco.",alt:"Con menos agua en la pesa"},
+  {n:"Paseo con kettlebell a una mano",sets:s,time:"30\" / lado",rest:45,how:"Coge la kettlebell de una silla con una mano y camina despacio por casa, alta y recta, sin inclinarte hacia el lado del peso. Respira con normalidad. Cambia de mano.",alt:"Con una pesa de agua"},
+  {n:"Plancha lateral desde rodillas",sets:s,time:"15-20\" / lado",rest:45,how:"Apoyada en el antebrazo y las rodillas, cuerpo en línea. Respira con normalidad todo el tiempo.",alt:"Plancha lateral en la pared, de pie"}]}}
+
 function paseo(mins,w){return{type:"motor",t:"Paseo en llano",dur:mins,
   goal:"Caminar en llano le sienta bien a tu espalda y es tu cardio de esta fase. Cuestas, de momento no: empezamos por lo que mejor te sienta.",
   warm:["Los primeros 3' más despacio"],cool:["Termina andando más despacio 2'"],
@@ -516,7 +543,7 @@ function testCaminata(){return{type:"test",t:"Caminata cómoda",dur:35,
 const PLAN={
   1:{lun:pilates(1),mar:sesA(1),mie:pilates(1),jue:sesCasa(1),sab:paseo(15,1)},
   2:{lun:pilates(2),mar:sesB(2),mie:pilates(2),vie:sesCasaA(2),sab:paseo(15,2),dom:paseo(15,2)},
-  3:{lun:pilates(3),mar:sesA(3),mie:pilates(3),jue:sesB(3),sab:paseo(20,3),dom:paseo(15,3)},
+  3:{lun:pilates(3),mar:sesPesasA(3),mie:pilates(3),jue:sesPesasB(3),sab:paseo(15,3),dom:paseo(15,3)},
   4:{lun:pilates(4),mar:testFuerza(),mie:pilates(4),jue:sesB(4),sab:testCaminata()}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
