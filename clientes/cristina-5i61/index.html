@@ -419,7 +419,7 @@ const FOCUS={
   1:["Volvemos con calma","Dos series de cada ejercicio y cargas cómodas: termina cada serie sintiendo que podías hacer 3 o 4 más. Esta semana la fuerza es martes y viernes. Lo importante es moverte bien y apuntar los pesos."],
   2:["Repetimos y apuntamos","Repetimos la semana 1, con 2 series, porque la sesión B se quedó sin hacer. El martes empiezas por la B y el viernes haces la A. Muy importante: apunta los kilos y las repeticiones de cada ejercicio, que así la app te dice cuándo subir."],
   3:["Tres series","Hiciste la semana completa, así que pasamos a 3 series. Vuelven los jueves y añadimos 10 minutos suaves al final: el martes en bici y el jueves andando en cinta. La patada de glúteo ya es en la máquina que te enseñé, empezando con poco peso."],
-  4:["Cerrar el mes","Misma estructura que la semana pasada. Si subes de carga, solo donde la app te lo diga. Al terminar, quedamos para tu valoración presencial."]
+  4:["Cerrar el mes","Seguimos con 3 series, pero esta semana no subimos ningún peso: repite los kilos de la última vez. La semana pasada acabaste con agujetas y descansando poco, y antes de seguir subiendo quiero que te recuperes bien. El press de hombro lo quitamos hasta que te lo enseñe en persona. Al terminar, quedamos para tu valoración presencial."],
 };
 const WARM_A=["5' andando en cinta a paso cómodo (RPE 3): así sumas pasos","Movilidad de cadera y hombros, de pie (3')","1 serie ligera del primer ejercicio con carga"];
 const WARM_B=["5' de bici sentada suave (RPE 3)","Movilidad de cadera y hombros, de pie (3')","1 serie ligera del primer ejercicio con carga"];
@@ -473,13 +473,16 @@ function sesCasa(w,last){const s=w<=2?2:3;return{type:"fuerza",t:"Fuerza A en ca
   {n:"Abducción sentada con goma",sets:s,reps:"12-15",rest:60,how:"Sentada en la silla, goma justo por encima de las rodillas. Abre las rodillas con control y vuelve despacio, como en la máquina de abductores.",alt:"De pie, agarrada a la silla, abriendo una pierna"},
   {n:"Pallof press con goma",sets:s,reps:"10 / lado",rest:45,how:"Engancha la goma a la altura del pecho (en el pomo de una puerta cerrada). De lado a la puerta, lleva la goma al pecho y empuja al frente sin que el tronco gire, soltando el aire.",alt:"Con menos tensión, más cerca de la puerta"}]}}
 
+/* Semana 4: mismas cargas que la semana anterior, sin subir. El press de hombro sale hasta enseñárselo en presencial. */
+function mantener(ses){ses.ex=ses.ex.filter(e=>e.n!=="Press de hombro en máquina");ses.ex.forEach(e=>e.keep=true);return ses}
+
 /* Fuerza martes y jueves. Las semanas 1 y 2, el jueves pasa al viernes. Lunes y miércoles, aquagym.
    Desde la semana 2, B el martes y A el jueves/viernes (la B se quedó sin hacer en la semana 1). */
 const PLAN={
   1:{lun:aquagym(1),mar:sesA(1),mie:aquagym(1),vie:sesB(1,true)},
   2:{lun:aquagym(2),mar:sesB(2),mie:aquagym(2),vie:sesA(2,true)},
   3:{lun:aquagym(3),mar:sesB(3),mie:aquagym(3),vie:sesCasa(3,true)},
-  4:{lun:aquagym(4),mar:sesB(4),mie:aquagym(4),jue:sesA(4,true)}
+  4:{lun:aquagym(4),mar:mantener(sesB(4)),mie:aquagym(4),jue:mantener(sesA(4,true))}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
 
@@ -521,6 +524,7 @@ function prevLog(w,name){
 function suggest(e,p){
   if(!e.lo&&!e.kg)return "";
   if(e.ajuste)return e.ajuste;
+  if(e.keep&&p)return `Semana pasada: ${nf(p.kg)} kg${p.reps!=null?" × "+p.reps:""}. Esta semana <b>mantén ${nf(p.kg)} kg</b>: no subimos para que te recuperes bien.`;
   if(!p)return `Elige una carga con la que te sobren <b>${e.rir||"2-3"} repeticiones</b> en la última serie.`;
   const kg=p.kg;
   if(e.kg) return `Semana pasada: ${nf(kg)} kg. Si los 30 m fueron cómodos, prueba con <b>${nf(kg+e.inc)} kg</b>.`;
