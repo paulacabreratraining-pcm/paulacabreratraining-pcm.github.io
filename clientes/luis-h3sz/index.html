@@ -246,6 +246,23 @@ details.more[open] summary::before{content:"▾ "}
 .big b{font:800 30px var(--display);color:var(--pink-ink);line-height:1}
 .big span{font-size:13px;color:var(--muted)}
 
+/* Vídeo */
+.vplayer{border:0;padding:0;background:transparent;width:min(560px,94vw);max-width:none}
+.vplayer::backdrop{background:rgba(17,24,36,.72)}
+.vpbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
+.vphead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vphead b{font:800 16px var(--display);color:var(--ink)}
+.vpx{appearance:none;border:1px solid var(--line);background:var(--sunk);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
+.vpframe{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vpframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vplink{font-size:13px;color:var(--muted);text-align:center}
+/* Gráficas */
+.graf{width:100%;height:auto;display:block;overflow:visible}
+.graf .gx{font:700 11px var(--mono);fill:var(--muted)}
+.graf .gx.hoy{fill:var(--pink-ink)}
+.graf .gv{font:700 11px var(--mono);fill:var(--ink)}
+.grafsel{text-align:left;width:100%}
+
 /* Hábitos */
 .habit{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .habit:last-child{border-bottom:0}
@@ -406,6 +423,24 @@ const TLABEL={fuerza:"Fuerza",motor:"Motor",test:"Test"};
    Si un ejercicio no tiene vídeo aquí, el botón abre una búsqueda en YouTube.
    Mejor aún: tus propios vídeos (pueden ser «no listados» en YouTube). */
 const VIDEOS={
+  "Sentadilla a la silla":"https://www.youtube.com/watch?v=5fcd0pPWLEQ",
+  "Remo con mancuerna apoyado en una silla":"https://www.youtube.com/watch?v=9J9FdHOzt0M",
+  "Subida al escalón":"https://www.youtube.com/watch?v=y6bVbtICZ7I",
+  "Puente de glúteo con tobilleras":"https://www.youtube.com/watch?v=NUFvi-gPojg",
+  "Apoyo a una pierna":"https://www.youtube.com/watch?v=T1WskPZ_Neg",
+  "Bird dog":"https://www.youtube.com/watch?v=QABW99qPiNM",
+  "Deslizamientos en la pared":"https://www.youtube.com/watch?v=gr3i4mU5kBc",
+  "Hip thrust":"https://www.youtube.com/watch?v=3SHkXmrQtxQ",
+  "Jalón al pecho":"https://www.youtube.com/watch?v=oLQj4fySWQQ",
+  "Levantarse del suelo":"https://www.youtube.com/watch?v=W2TlTlf6dRs",
+  "Paseo del granjero":"https://www.youtube.com/watch?v=69hTPgHwA08",
+  "Peso muerto rumano con mancuernas":"https://www.youtube.com/watch?v=yxLk9X5C7RU",
+  "Prensa de piernas":"https://www.youtube.com/watch?v=KdT2g0iSdG0",
+  "Press con mancuernas en banco":"https://www.youtube.com/watch?v=jY0Z6Im2gmU",
+  "Remo en máquina":"https://www.youtube.com/watch?v=FOusO8JMU3Q",
+  "Sentadilla goblet":"https://www.youtube.com/watch?v=FoQsAJ1n0Mk",
+  "Sentadilla profunda asistida":"https://www.youtube.com/watch?v=I4MITLrH-3E",
+  "Subida al cajón (por pierna)":"https://www.youtube.com/watch?v=y6bVbtICZ7I",
   // "Sentadilla goblet":"https://www.youtube.com/watch?v=XXXXXXXXXXX",
 };
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -906,6 +941,87 @@ function renderInforme(){
       :`<p class="lead">Al cerrar el bloque te dejaré aquí tu punto fuerte, lo que vamos a mejorar y qué cambia en el siguiente.</p>`}
       <p class="note">Para guardarlo, haz una captura de pantalla.</p></div>`;
 }
+/* ================= Vídeo dentro de la app =================
+   Si el ejercicio tiene un vídeo elegido por Paula (VIDEOS o vid:), se ve aquí mismo sin salir del plan.
+   Sin vídeo elegido, el botón sigue abriendo la búsqueda en YouTube. */
+const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);return m?m[1]:null};
+function verVideo(url,nombre){
+  const id=ytId(url);if(!id)return false;
+  let d=$("#vplayer");
+  if(!d){d=document.createElement("dialog");d.id="vplayer";d.className="vplayer";document.body.appendChild(d);
+    d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest("[data-vclose]")){d.close()}});
+    d.addEventListener("close",()=>{d.innerHTML=""})}
+  d.innerHTML=`<div class="vpbox"><div class="vphead"><b>${esc(nombre||"Técnica")}</b><button type="button" class="vpx" data-vclose aria-label="Cerrar">✕</button></div>
+    <div class="vpframe"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&modestbranding=1" title="${esc(nombre||"Vídeo")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <a class="vplink" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">¿No se ve? Ábrelo en YouTube</a></div>`;
+  d.showModal();return true;
+}
+document.addEventListener("click",e=>{const a=e.target.closest("a.vid,a.vidchip");if(!a)return;
+  const ex=a.closest(".ex"),n=ex?.querySelector(".exhead .n")?.firstChild?.textContent||"";
+  if(verVideo(a.getAttribute("href"),n))e.preventDefault()},true);
+
+/* ================= Gráficas de progreso =================
+   Se dibujan solas con lo que el cliente apunta (kilos, sesiones y check-in). No guardan nada nuevo. */
+let GRAF_EX=null;
+const GX=w=>`S${w}`;
+function lineChart(vals,o){
+  o=o||{};const W=320,H=150,pl=14,pr=14,pt=26,pb=26,n=vals.length;
+  const ok=vals.map((v,i)=>[i,v]).filter(([,v])=>v!=null);
+  let lo=o.min,hi=o.max;const vs=ok.map(([,v])=>v);
+  if(lo==null){lo=Math.min(...vs);hi=Math.max(...vs);const pad=Math.max((hi-lo)*.25,hi*.06,1);lo=Math.max(0,lo-pad);hi=hi+pad*.6}
+  const x=i=>pl+(n===1?(W-pl-pr)/2:i*(W-pl-pr)/(n-1)),y=v=>pt+(H-pt-pb)*(1-(v-lo)/((hi-lo)||1));
+  const pts=ok.map(([i,v])=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+  const area=ok.length>1?`<path d="M${x(ok[0][0]).toFixed(1)},${H-pb} L${pts.join(" L")} L${x(ok[ok.length-1][0]).toFixed(1)},${H-pb} Z" style="fill:var(--pink-soft)"/>`:"";
+  const grid=[0,.5,1].map(f=>`<line x1="${pl}" x2="${W-pr}" y1="${(pt+(H-pt-pb)*f).toFixed(1)}" y2="${(pt+(H-pt-pb)*f).toFixed(1)}" style="stroke:var(--line)" stroke-width="1" ${f<1?'stroke-dasharray="3 4"':""}/>`).join("");
+  const xl=vals.map((_,i)=>`<text x="${x(i).toFixed(1)}" y="${H-8}" text-anchor="middle" class="gx${i===o.hoy?" hoy":""}">${o.lab?o.lab(i):GX(i+1)}</text>`).join("");
+  const dots=ok.map(([i,v])=>`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4.5" style="fill:var(--surface);stroke:var(--pink-ink)" stroke-width="2.5"/>
+    <text x="${x(i).toFixed(1)}" y="${(y(v)-10).toFixed(1)}" text-anchor="middle" class="gv">${o.fmt?o.fmt(v,i):nf(v)}</text>`).join("");
+  const line=ok.length>1?`<polyline points="${pts.join(" ")}" fill="none" style="stroke:var(--pink-ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`:"";
+  return `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Gráfica")}">${grid}${area}${line}${dots}${xl}</svg>`;
+}
+function barChart(rows,o){
+  const W=320,H=150,pt=24,pb=26,n=rows.length,gap=18,bw=(W-gap*(n+1))/n;
+  const bars=rows.map((r,i)=>{const x=gap+i*(bw+gap),h=(H-pt-pb),f=r.tot?Math.min(1,r.v/r.tot):0,bh=h*f;
+    return `<rect x="${x.toFixed(1)}" y="${pt}" width="${bw.toFixed(1)}" height="${h}" rx="8" style="fill:var(--sunk)"/>
+      ${bh>0?`<rect x="${x.toFixed(1)}" y="${(pt+h-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="8" style="fill:${f>=1?"var(--pink-ink)":"var(--pink)"}"/>`:""}
+      <text x="${(x+bw/2).toFixed(1)}" y="${pt-8}" text-anchor="middle" class="gv">${r.txt}</text>
+      <text x="${(x+bw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" class="gx${i===o.hoy?" hoy":""}">${GX(i+1)}</text>`}).join("");
+  return `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Gráfica")}">${bars}</svg>`;
+}
+/* Kilos de cada ejercicio con carga, semana a semana (la serie más pesada que apuntaste esa semana) */
+function grafSeries(){
+  const m={},orden=[];
+  for(let w=1;w<=NW;w++)for(const dd of DAYS(w)){const x=PLAN[w][dd];if(!x.ex)continue;
+    x.ex.forEach((e,i)=>{if(!e.lo&&!e.kg)return;if(!m[e.n]){m[e.n]=Array.from({length:NW},()=>null);orden.push(e.n)}
+      const l=S.ses[sid(w,dd)]?.ex?.[i],kg=num(l?.kg);if(kg==null)return;const r=num(l?.reps),c=m[e.n][w-1];
+      if(!c||kg>c.kg||(kg===c.kg&&(r??0)>(c.r??0)))m[e.n][w-1]={kg,r}})}
+  return {m,orden};
+}
+function grafFuerza(){
+  const {m,orden}=grafSeries();
+  const con=orden.filter(n=>m[n].some(Boolean));
+  if(!con.length)return `<div class="card"><p class="eyebrow">Tu evolución</p><h2>Cómo suben tus kilos</h2>
+    <p class="lead">Cuando apuntes los kilos de tus ejercicios, aquí verás una gráfica de cómo van subiendo semana a semana.</p></div>`;
+  if(!con.includes(GRAF_EX))GRAF_EX=con.slice().sort((a,b)=>m[b].filter(Boolean).length-m[a].filter(Boolean).length)[0];
+  const s=m[GRAF_EX],ok=s.filter(Boolean),a=ok[0],b=ok[ok.length-1],dif=b.kg-a.kg;
+  const msg=ok.length<2?"Apunta este ejercicio otra semana y verás la línea.":dif>0?`Has subido <b>${nf(dif)} kg</b> desde la primera semana que lo apuntaste. ¡Así se progresa!`:dif===0&&(b.r??0)>(a.r??0)?`Mismo peso y <b>${(b.r??0)-(a.r??0)} repeticiones más</b>: también es progresar.`:"Mantener la carga con buena técnica también es avanzar. Los kilos llegan.";
+  return `<div class="card"><p class="eyebrow">Tu evolución</p><h2>Cómo suben tus kilos</h2>
+    <div class="field"><label for="graf-ex">Ejercicio</label><select class="sel grafsel" id="graf-ex">${con.map(n=>`<option ${n===GRAF_EX?"selected":""} value="${esc(n)}">${esc(n)}</option>`).join("")}</select></div>
+    ${lineChart(s.map(v=>v?v.kg:null),{hoy:WEEK_HOY-1,aria:"Kilos de "+GRAF_EX+" por semana",fmt:(v,i)=>nf(v)+(s[i].r!=null?"×"+s[i].r:"")})}
+    <p class="note">${msg}</p><p class="note">Kilos × repeticiones de tu serie más pesada de cada semana.</p></div>`;
+}
+function grafResumen(){
+  const rows=[];for(let w=1;w<=NW;w++){const a=weekAuto(w);rows.push({v:a.dn,tot:a.tot,txt:`${a.dn}/${a.tot}`})}
+  const ci=[];for(let w=1;w<=NW;w++){const c=S.ci["w"+w]||{},v=CIQ.map(([k])=>num(c[k])).filter(x=>x!=null);ci.push(v.length?v.reduce((p,q)=>p+q,0)/v.length:null)}
+  return `<div class="card"><p class="eyebrow">Semana a semana</p><h2>Tus sesiones</h2>
+      ${barChart(rows,{hoy:WEEK_HOY-1,aria:"Sesiones hechas cada semana"})}
+      <p class="note">Sesiones hechas de las que tocaban cada semana.</p></div>
+    <div class="card"><p class="eyebrow">Check-in</p><h2>Cómo te has sentido</h2>
+      ${ci.some(v=>v!=null)?lineChart(ci,{min:1,max:5,hoy:WEEK_HOY-1,aria:"Cómo te has sentido cada semana",fmt:v=>nf(v)}):`<p class="lead">Cuando rellenes tu primer check-in del domingo, aquí verás cómo te vas sintiendo semana a semana.</p>`}
+      <p class="note">Media de tus respuestas del check-in, de 1 (muy mal) a 5 (muy bien).</p></div>`;
+}
+document.addEventListener("change",e=>{if(e.target.id==="graf-ex"){GRAF_EX=e.target.value;render()}});
+
 function renderProgreso(){
   const s=SUB.progreso,I=getIni(),T=testVals();let h=segBar("progreso");
   if(CLIENTE.ejemplo)h+=`<p class="example">Valores iniciales de ejemplo.</p>`;
@@ -917,6 +1033,7 @@ function renderProgreso(){
     h+=`<div class="card"><p class="eyebrow">Objetivo</p><h2>${esc(CLIENTE.objetivo)}</h2><p class="lead">Nivel ${esc(CLIENTE.nivel.toLowerCase())} · servicio ${esc(CLIENTE.servicio)}. ${pdate(I.fecha)?"Valoración inicial: "+fmt(pdate(I.fecha))+".":""} Siguiente: semana 4.</p></div>
       <div class="wsum"><div><b>${dn}/${tot}</b><span>sesiones</span></div><div><b>${tot?Math.round(dn/tot*100):0}%</b><span>constancia</span></div><div><b>${rp.length?nf(rp.reduce((a,b)=>a+b,0)/rp.length):"–"}</b><span>RPE medio</span></div><div><b>${hb}</b><span>hábitos</span></div></div>
       <p class="note" style="text-align:center">La constancia es lo que más predice tus resultados.</p>
+      ${grafResumen()}
       <button class="btn" type="button" data-sub="progreso|informe" style="margin-top:4px">Ver el informe del bloque</button>`;
   }
   if(s==="medidas"||s==="motor")h+=iniForm(s);
@@ -932,6 +1049,7 @@ function renderProgreso(){
       <p class="note">El peso sube y baja de un día a otro. Fíjate en la tendencia, no en un día.</p></div>
     <div class="card"><p class="eyebrow">Movilidad</p><h2>Cribado</h2><div class="mob">${mobRows}</div><p class="note">Izquierda: inicio. Derecha: semana 4.</p></div>`;
   }
+  if(s==="fuerza")h+=grafFuerza();
   if(s==="fuerza"){
     const rms=[["rm_sentadilla","Sentadilla goblet"],["rm_hip","Hip thrust"],["rm_press","Press con mancuernas"],["rm_remo","Remo en máquina"]].map(([k,n])=>{
       const kg=num(T[k+"_kg"]),r=num(T[k+"_r"]);return `<div><span class="k">${n}</span><span class="v ${kg==null?"muted":""}">${kg!=null?nf(kg)+" kg":"—"}</span><span class="v ${r==null?"muted":""}">${r!=null?"× "+r:""}</span><span class="d"></span></div>`}).join("");
