@@ -27,9 +27,9 @@ Estados: Borrador → Aprobado → Programado/Publicado.
 | 2026-12-08 | 19:00 | Carrusel | Confianza | Mi entreno de HYROX completo: 3 bloques con sus fotos del 3/12 (`posts/2026-12-08-entreno-hyrox`) | — | Aprobado por Paula en la app el 4/12 y programado en Metricool (letra tipo diario, v5) |
 | — | — | Carrusel | Educa | Tu primera semana de fuerza (movido desde el 8/12; falta sesión de fotos) | — | En reserva |
 | — | — | Carrusel | Confianza | 5 cosas que no sabías de mí (con fotos) | — | En reserva (movido desde el 8/12) |
-| 2026-12-13 | 13:30 | Reel | Oferta | Regala salud: tarjeta regalo con frase fija (movido del jueves 10: no llegaron los clips). Pie: quien regala elige el plan, válida 6 meses, sin precios | — | Clips hasta el sábado 12 a las 20:00; si no, Claude lo monta con sus fotos de HYROX. Lo sube Paula con su música |
-| 2026-12-15 | 19:00 | Reel | Confianza | Recargando batería: del 1 % al 100 % entrenando | — | Clips en «Grabar» hasta el lunes 14 a las 20:00 (decisión 6/12; sustituye al carrusel de la tarjeta) |
-| 2026-12-17 | 19:00 | Reel | Confianza | Reel de frase · 2 (formato del 6/12: frase fija sobre clips bonitos) | — | Clips hasta el miércoles 16 a las 20:00; valen de su galería. Frase por elegir (decisión 6/12; sustituye al entreno exprés, que no le gusta) |
+| 2026-12-13 | 13:30 | Reel | Confianza | «Entreno para poder decir que sí a todos los planes»: frase fija sobre clips de playa y surf (dron girando, neopreno, tabla, risa, orilla) (`posts/2026-12-13-reel-entreno-planes`) | — | Aprobado por Paula (v3, 10/12). Lo sube ella con «You Make My Dreams» |
+| 2026-12-15 | 19:00 | Reel | Oferta | Regala salud: tarjeta regalo con frase fija sobre sus fotos entrenando (movido del 13/12) | — | Claude lo monta con sus fotos |
+| 2026-12-17 | 19:00 | Reel | Confianza | «Querido Papá Noel, este año solo quiero…» con sus fotos (tendencia de diciembre) | — | Idea; sin grabar (Paula con dolor de muelas) |
 | 2026-12-22 | 19:00 | Reel | Confianza | Navidad sin culpa: reel de frase (antes carrusel; plan simple del 10/12) | — | Idea |
 | 2026-12-23 | 19:00 | Reel | Confianza | Camino a HYROX · 1 en vídeo: así entreno. Si su compañero quiere, en colaboración con él | — | Clips en «Grabar» hasta el lunes 21 a las 20:00 |
 | 2026-12-24 / 25 / 31 y 2027-01-01 | — | Historia | — | Sin publicaciones: solo una historia de felicitación | — | Decisión de Paula (23/11) |
