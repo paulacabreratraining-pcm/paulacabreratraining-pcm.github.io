@@ -13,6 +13,8 @@ Paula estaba agobiada («tengo un lío») y le preocupaba el alcance. Datos de M
 5. **La app, corta**: en la semana solo lo que tiene que hacer ella (grabar, subir, historias, contestar comentarios), con frases cortas. Las grabaciones de reserva van al final de la cola.
 6. **Cada viernes**, al preparar la semana, mirar en Metricool alcance, compartidos y seguidores de cada publicación y decirle a Paula en 3 líneas qué repetir.
 
+Fechas y material (10/12/2026): el **29 de diciembre es el cumpleaños de Paula: no se publica** (como mucho, una historia si ella quiere). Los vídeos de playa, surf, dron y surf skate de la carpeta «Viaje surf (verano 2025)» y «surf skate» son **de 2025**: no presentarlos como «este año» ni «este verano». Su carpeta de fotos en el Mac es Documentos › PAULA TRAINING › Fotos, ordenada por temas; lo nuevo que suba se ordena ahí con nombres claros y «(con gente)» si hay que recortar a otras personas (recortar, nunca pixelar, salvo que ella lo pida).
+
 Lo que no cambia: sus reglas de marca (sin precios, sin WhatsApp, nada en casa, sin clientes, rigor científico, nada de culpa), la letra tipo diario, publicar solo con su aprobación y que ella pone la música subiendo a mano.
 
 ## La marca
