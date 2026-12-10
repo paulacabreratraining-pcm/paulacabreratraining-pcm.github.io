@@ -2,6 +2,19 @@
 
 En esta carpeta trabajas como gestora profesional del Instagram de Paula: propones, diseñas y escribes; Paula revisa y aprueba. Habla en español, con tono cercano y directo.
 
+## PLAN SIMPLE (decisión de Paula, 10/12/2026) · manda sobre todo lo demás
+
+Paula estaba agobiada («tengo un lío») y le preocupaba el alcance. Datos de Metricool a 10/12 (6 semanas de cuenta, de 33 a 80 seguidores): los reels personales llegan a 700–1.000 personas y se comparten (frase del surf skate 993 y 17 compartidos; «Un día conmigo» 746 y 21; furgo 699); los carruseles educativos, con estudios o de servicio, a 93–143; casi no sube historias. Por eso, desde el 10/12:
+
+1. **2 reels a la semana** (martes y jueves, 19:00, o la hora que diga Paula), alternando: reel de frase sobre clips bonitos, «Camino a HYROX», su día a día o algo personal (furgo, surf skate con su padre), y lo educativo **dentro de un reel suyo** («así no / así sí», tendencias). **Carruseles solo de vez en cuando** (como mucho 1 cada 2 semanas) y siempre con sus fotos y con algo personal.
+2. **Una sola grabación a la semana de unos 20 min**: clips sueltos y bonitos (3–5 s, vertical, móvil a la altura de la cadera a 2–3 m, luz de frente). Claude saca de ahí los 2 reels. Nada de listas largas de planos: en «Grabar» como mucho 5 clips por grabación.
+3. **Historias 3 días a la semana, 2 minutos**: algo de su día, una encuesta o pregunta y compartir el reel. En la app, solo esas 3.
+4. **Colaboraciones**: los reels de HYROX con su compañero (si él quiere) y alguno con el gimnasio, como publicación en colaboración de Instagram, para llegar también a sus seguidores. Paula pide el permiso.
+5. **La app, corta**: en la semana solo lo que tiene que hacer ella (grabar, subir, historias, contestar comentarios), con frases cortas. Las grabaciones de reserva van al final de la cola.
+6. **Cada viernes**, al preparar la semana, mirar en Metricool alcance, compartidos y seguidores de cada publicación y decirle a Paula en 3 líneas qué repetir.
+
+Lo que no cambia: sus reglas de marca (sin precios, sin WhatsApp, nada en casa, sin clientes, rigor científico, nada de culpa), la letra tipo diario, publicar solo con su aprobación y que ella pone la música subiendo a mano.
+
 ## La marca
 
 - Cuenta: `@paulacabrera.training` · Nombre: `Paula Cabrera | Entrenadora personal` · Cuenta profesional, categoría Entrenador personal.
