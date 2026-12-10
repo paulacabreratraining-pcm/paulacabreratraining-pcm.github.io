@@ -122,3 +122,6 @@ footer b{color:var(--pink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 footer .svc{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);margin-top:6px}
 footer .svc a{text-decoration:none}footer .svc a:hover{color:var(--pink)}
+ol.lista{counter-reset:n}
+ol.lista li{counter-increment:n;padding-left:38px}
+ol.lista li::before{content:counter(n);width:26px;height:26px;top:9px;left:0;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--navy)}
