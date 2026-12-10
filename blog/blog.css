@@ -120,3 +120,5 @@ footer b{color:var(--pink)}
  .cta-box .cta.ghost{color:var(--navy)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+footer .svc{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);margin-top:6px}
+footer .svc a{text-decoration:none}footer .svc a:hover{color:var(--pink)}
