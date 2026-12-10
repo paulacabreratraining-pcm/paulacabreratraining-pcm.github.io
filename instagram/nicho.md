@@ -38,3 +38,36 @@ Elegidas por Paula el 07/11/2026 (se cambió @thehybridhunter_ por @mavifittrain
 **Límites:** muestra pequeña (unas 80 publicaciones, 3 cuentas con datos útiles), sin visualizaciones. Son pistas, no garantías: mandan las estadísticas de Paula.
 
 **Ideas para el mes (pendientes de aprobar en el calendario):** ver `calendario.md`, filas marcadas «Idea».
+
+## Investigación 10/12/2026: ganchos, tendencias y edición (para el plan simple)
+
+**Qué mira Instagram (Adam Mosseri, recogido por Buffer, Sprout, Later y SocialPilot en 2026):** tiempo de visionado (y que se vea entero o se repita), envíos por mensaje privado por persona alcanzada y «me gusta» por persona alcanzada. Los envíos pesan unas 3–5 veces más que los «me gusta» para llegar a gente que no te sigue. Guardados también cuentan. Pruebas de reels («Trial Reels»): se enseñan primero a no seguidores. No subir vídeos con marca de agua de TikTok.
+→ Para Paula: reels cortos (7–15 s) que se puedan ver dos veces, frase o idea que alguien quiera **mandar a una amiga**, y cierre del pie tipo «Mándaselo a quien…».
+
+**Datos propios (10/12):** frase surf skate 993 de alcance y 17 envíos; «Un día conmigo» 746 y 21; furgo 699 y 9; sentadilla 500; pierna 337. Carruseles educativos o de servicio: 93–143. Lo personal y lo que se comparte gana.
+
+**Ganchos (las 4 funciones que cumplen los buenos, CreatorsJet 2025):** llamar a alguien concreto, crear curiosidad, señalar un error que la persona reconoce o prometer algo útil rápido. Siempre en texto en el primer fotograma.
+Fórmulas para Paula (criterio práctico, no estudio):
+- «Si estás empezando en el gimnasio, no hagas esto» (error).
+- «Lo que nadie te cuenta de preparar un HYROX» (curiosidad + su historia).
+- «Mándaselo a tu amiga que dice que no tiene tiempo» (para alguien + envío).
+- «Esto lo grabé y nunca lo subí» (personal, ya funcionó).
+- «Entrenadora y estudiante: así me organizo» (día a día).
+- Frase reflexiva fija (serie de frase).
+
+**Tendencias de diciembre 2026 que encajan (New Engen 4/12, SocialBee 3/12, SocialPilot 2–10/12, Later):**
+- «Dear Santa, I'm a size…» / lista de deseos fitness con «All I Want for Christmas Is You»: «Querido Papá Noel: quiero…» y objetivos (correr mi primer HYROX, 5 kg más en sentadilla…). 5–10 s.
+- «Siento que no he hecho mucho este año» («Coming Up Roses», Harry Styles): un clip por mes. Ideal para su resumen de 2026 (CAFYD, la marca, la furgo, HYROX). Finales de diciembre.
+- «5 fases de…»: 5 clips numerados de 2–3 s (p. ej. «5 fases de un entreno de HYROX»).
+- «Drop It Like It's Hot x Stayin' Alive»: el mejor levantamiento y una frase de ánimo al final; también el texto pequeño que hace zoom.
+- «Who You Share It With» (Layup): gratitud y «lo que he aprendido este año».
+- «I'm With You» a cámara lenta: ella entrenando seria en cámara lenta mientras todo pasa alrededor.
+- Navidad: que siga siendo de fitness (regla de ThePixTale).
+Las canciones las pone Paula al subir; en cuentas de empresa algunas no están: comprobarlo en la app.
+
+**Edición:**
+- Texto del gancho en el primer fotograma, en la zona segura (centro), sin franjas oscuras.
+- Cortes cada 1–3 s en reels de ritmo; frase fija en reels de frase.
+- Duración corta para que se repita; el final enlaza con el principio (bucle).
+- Subtítulos si hay voz. App Edits de Instagram: subtítulos automáticos, sin marca de agua y estadísticas de retención de cada reel (dónde se va la gente): pedirle a Paula una captura de esa gráfica cuando un reel vaya bien o mal.
+- Vertical 1080×1920, móvil a la altura de la cadera a 2–3 m, luz de frente.
