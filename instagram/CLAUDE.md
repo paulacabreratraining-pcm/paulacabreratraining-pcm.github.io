@@ -163,6 +163,10 @@ Al publicar o programar, pon `"publicado": true`, actualiza `calendario.md` y ha
 
 Todo el texto en **blanco con sombra suave**, con **letra tipo diario** (Inter Display Bold, centrada abajo; elegida el 4/12 frente a minimalista y cursiva, y confirmada tras probar la minimalista en mayúsculas espaciadas: le gusta más la diario). Nada de letras oscuras sobre la foto y nada de franjas oscuras. En carruseles de un entreno: **una foto por ejercicio con solo su nombre**; si el entreno va por bloques que empiezan corriendo, una foto corriendo antes de cada bloque, y **solo esa foto lleva «Bloque N»** encima, más pequeño. Ver `posts/2026-12-08-entreno-hyrox/render.py`.
 
+### Reels de frase (decisión de Paula, 6/12/2026)
+
+Formato que mejor está funcionando («Solo tienes que dar el primer paso», 6/12): una frase reflexiva **entera y fija todo el vídeo** (no palabra a palabra), centrada en el cielo o en la zona libre, letra tipo diario en blanco con sombra suave, sobre 3–4 clips bonitos suyos (no hace falta que sean de entreno). Unos 14 s, sin música: la pone Paula al subirlo a mano. Pie de foto personal y reflexivo, no de venta. Paula no quiere dejar este formato: incluir uno cada 2–4 semanas en el calendario (17/12, 15/1…) y también se puede usar para temas de oferta (reel de la tarjeta regalo del 10/12).
+
 ### Texto en los vídeos (decisión de Paula, 3/12/2026)
 
 Nada de franjas ni degradados oscuros detrás del texto: no le gustan nada. Solo el texto con una sombra suave pegada a la letra. Estilo que le gusta: texto tipo diario (frases normales, centradas, en blanco), y la intro con las palabras apareciendo una a una.
