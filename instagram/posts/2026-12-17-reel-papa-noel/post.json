@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-12-17",
+  "hora": "19:00",
+  "formato": "reel",
+  "pilar": "Confianza",
+  "tema": "Querido Papá Noel, este año solo quiero… (tendencia de diciembre)",
+  "ganchos": [
+    [
+      "Querido Papá Noel, este año solo quiero:",
+      8,
+      "elegido (tendencia reconocible)"
+    ],
+    [
+      "Mi carta a Papá Noel, versión HYROX",
+      8,
+      ""
+    ],
+    [
+      "Lo que pide una entrenadora por Navidad",
+      7,
+      ""
+    ]
+  ],
+  "texto": "Mi carta a Papá Noel de este año 🎅\n\nUn trineo que pese un poquito menos, llegar con ganas a HYROX Málaga en abril y más tardes de las que te cargan las pilas.\n\nLo demás ya lo pongo yo entrenando.\n\n¿Qué pondrías tú en tu carta? Te leo 👇",
+  "hashtags": [
+    "#hyrox",
+    "#navidad",
+    "#entrenamientodefuerza",
+    "#malaga",
+    "#entrenadorapersonalmalaga"
+  ],
+  "video": "reel.mp4",
+  "portada": "portada.jpg",
+  "montaje": "reel.json (python3 instagram/reel_fotos.py)",
+  "musica": "Sin música: la pone Paula al subirlo a mano",
+  "aprobado": false,
+  "publicado": false
+}

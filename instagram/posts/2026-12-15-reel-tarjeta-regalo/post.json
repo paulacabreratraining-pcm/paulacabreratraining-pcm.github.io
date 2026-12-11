@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-12-15",
+  "hora": "19:00",
+  "formato": "reel",
+  "pilar": "Oferta",
+  "tema": "Regala algo que no acabe en un cajón (tarjeta regalo)",
+  "ganchos": [
+    [
+      "Regala algo que no acabe en un cajón",
+      9,
+      "elegido"
+    ],
+    [
+      "¿Aún no sabes qué regalar esta Navidad?",
+      8,
+      ""
+    ],
+    [
+      "El mejor regalo dura más que diciembre",
+      7,
+      ""
+    ]
+  ],
+  "texto": "Regala algo que no acabe en un cajón 🎁\n\nEste año puedes regalar entrenamiento: un plan online hecho a su medida o sesiones conmigo en persona.\n\nTe preparo la tarjeta con su nombre y el tuyo, lista para mandar por el móvil o imprimir. Tiene 6 meses para empezar y lo primero será su valoración.\n\nEscríbeme REGALO por mensaje directo y te cuento las opciones.",
+  "hashtags": [
+    "#tarjetaregalo",
+    "#regalosdenavidad",
+    "#entrenamientodefuerza",
+    "#malaga",
+    "#entrenadorapersonalmalaga"
+  ],
+  "video": "reel.mp4",
+  "portada": "portada.jpg",
+  "montaje": "reel.json (python3 instagram/reel_fotos.py)",
+  "musica": "Sin música: la pone Paula al subirlo a mano",
+  "aprobado": false,
+  "publicado": false
+}

@@ -1,0 +1,96 @@
+{
+ "fijo": [
+  [
+   "Querido Papá Noel,",
+   74
+  ],
+  [
+   "este año solo quiero:",
+   74
+  ]
+ ],
+ "fijo_y": 260,
+ "fotos": [
+  {
+   "f": "fotos-paula/2026-12-pared-gris-sonriendo.jpg",
+   "pos": 0.5,
+   "dur": 2.4
+  },
+  {
+   "f": "fotos-paula/2026-12-empuje-trineo-frente.jpg",
+   "pos": 0.6,
+   "dur": 2.3,
+   "texto": [
+    [
+     "un trineo que pese",
+     64
+    ],
+    [
+     "un poquito menos",
+     64
+    ]
+   ],
+   "y": 1480
+  },
+  {
+   "f": "fotos-paula/2026-12-hyrox/a5e06307.jpg",
+   "pos": 0.75,
+   "dur": 2.3,
+   "texto": [
+    [
+     "llegar a HYROX Málaga",
+     64
+    ],
+    [
+     "con ganas",
+     64
+    ]
+   ],
+   "y": 1480
+  },
+  {
+   "f": "fotos-paula/2026-12-hyrox/3710947d.jpg",
+   "pos": 0.2,
+   "dur": 2.3,
+   "texto": [
+    [
+     "brazos para",
+     64
+    ],
+    [
+     "100 wall balls",
+     64
+    ]
+   ],
+   "y": 1480
+  },
+  {
+   "f": "fotos-paula/2026-12-acantilado-riendo.jpg",
+   "pos": 0.5,
+   "dur": 2.3,
+   "texto": [
+    [
+     "y más tardes así",
+     64
+    ]
+   ],
+   "y": 1500
+  },
+  {
+   "f": "fotos-paula/2026-12-gasolinera-gafas.jpg",
+   "pos": 0.5,
+   "dur": 2.8,
+   "texto": [
+    [
+     "Lo demás,",
+     64
+    ],
+    [
+     "ya lo entreno yo.",
+     64
+    ]
+   ],
+   "y": 1480
+  }
+ ]
+}

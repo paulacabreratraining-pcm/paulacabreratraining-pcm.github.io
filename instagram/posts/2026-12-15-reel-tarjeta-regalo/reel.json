@@ -1,0 +1,46 @@
+{
+ "fijo": [
+  [
+   "Regala algo que no",
+   76
+  ],
+  [
+   "acabe en un cajón.",
+   76
+  ]
+ ],
+ "fijo_y": 300,
+ "fotos": [
+  {
+   "f": "fotos-paula/2026-12-empuje-trineo-frente.jpg",
+   "pos": 0.6,
+   "dur": 3.2
+  },
+  {
+   "f": "fotos-paula/2026-12-hyrox/a5e06307.jpg",
+   "pos": 0.75,
+   "dur": 3.0
+  },
+  {
+   "f": "fotos-paula/2026-12-hyrox/963ef4b9.jpg",
+   "pos": 0.7,
+   "dur": 3.0
+  },
+  {
+   "f": "fotos-paula/2026-12-pared-gris-sonriendo.jpg",
+   "pos": 0.5,
+   "dur": 3.6,
+   "texto": [
+    [
+     "Tarjeta regalo",
+     60
+    ],
+    [
+     "de entrenamiento",
+     60
+    ]
+   ],
+   "y": 1500
+  }
+ ]
+}
