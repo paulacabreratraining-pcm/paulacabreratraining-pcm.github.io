@@ -27,7 +27,7 @@ Estados: Borrador → Aprobado → Programado/Publicado.
 | 2026-12-08 | 19:00 | Carrusel | Confianza | Mi entreno de HYROX completo: 3 bloques con sus fotos del 3/12 (`posts/2026-12-08-entreno-hyrox`) | — | Aprobado por Paula en la app el 4/12 y programado en Metricool (letra tipo diario, v5) |
 | — | — | Carrusel | Educa | Tu primera semana de fuerza (movido desde el 8/12; falta sesión de fotos) | — | En reserva |
 | — | — | Carrusel | Confianza | 5 cosas que no sabías de mí (con fotos) | — | En reserva (movido desde el 8/12) |
-| 2026-12-13 | 13:30 | Reel | Confianza | «Entreno para poder decir que sí a todos los planes»: frase fija sobre clips de playa y surf (dron girando, neopreno, tabla, risa, orilla) (`posts/2026-12-13-reel-entreno-planes`) | — | Aprobado por Paula (v3, 10/12). Lo sube ella con «You Make My Dreams» |
+| 2026-12-12 | 14:45 | Reel | Confianza | «Entreno para poder decir que sí a todos los planes»: frase fija sobre clips de playa y surf (dron girando, neopreno, tabla, risa, orilla) (`posts/2026-12-13-reel-entreno-planes`) | — | Publicado por Paula a mano el sábado 12 (adelantado un día) con «You Make My Dreams», en Instagram y TikTok |
 | 2026-12-15 | 19:00 | Reel | Oferta | «Regala algo que no acabe en un cajón»: tarjeta regalo, frase fija sobre 4 fotos suyas entrenando (12 s) | `posts/2026-12-15-reel-tarjeta-regalo` | Borrador |
 | 2026-12-17 | 19:00 | Reel | Confianza | «Querido Papá Noel, este año solo quiero:» un deseo por foto, con fotos del banco (13 s) | `posts/2026-12-17-reel-papa-noel` | Borrador |
 | 2026-12-22 | 19:00 | Reel | Confianza | Navidad sin culpa: reel de frase (antes carrusel; plan simple del 10/12) | — | Idea |
