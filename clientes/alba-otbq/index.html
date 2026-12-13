@@ -448,7 +448,7 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 const FOCUS={
   1:["Tu plan, a tu medida","Ahora son 2 días de fuerza: lunes y jueves, cuerpo completo en 45'. El miércoles, si te apetece, a nadar. Mejor 2 días que hagas siempre que 4 que no te caben. Esta semana, 2 series para coger el ritmo."],
   2:["Tres series en lo principal","Sentadilla, hip thrust, peso muerto y los remos pasan a 3 series porque ya los dominas. Si una semana vas sin energía, haz 2 y no pasa nada: mejor eso que saltarte el día."],
-  3:["Consolidar","Mismo plan que la semana pasada. Donde completes las repeticiones con margen, sube un poco el peso. El brazo izquierdo sigue marcando el ritmo."],
+  3:["Volvemos sin presión","La semana pasada no pudiste y no pasa nada: no hay que recuperar nada, seguimos donde lo dejaste. Si un día no tienes ganas o vas justa, haz la versión mínima de 20 minutos que tienes al final de cada sesión: siempre suma más que no hacer nada."],
   4:["Semana de Navidad","Semana más suave: 2 series y sin apurar. Fuerza el lunes 21 y el miércoles 23, y los días de fiesta, a disfrutar y a pasear."]
 };
 const WARM_F=["4' de bici o elíptica suave (RPE 3)","Movilidad de cadera, tobillo y hombro (3')","Pasos laterales y cambios de dirección: 2 × 20\", sin saltos","1 serie ligera de cada ejercicio principal"];
@@ -458,7 +458,7 @@ const IZQ="Empieza siempre por el brazo izquierdo y, con el derecho, haz las mis
 function f1(w){const S=w===2||w===3?3:2,a=2,b1=w===1;return{type:"fuerza",t:"Fuerza 1 · cuerpo completo",dur:45,
   goal:w===4?"Sesión suave antes de las fiestas: los mismos ejercicios, con menos series y sin apurar.":"Piernas fuertes y espalda equilibrada. Los brazos, de uno en uno: así el izquierdo no se esconde detrás del derecho.",
   warm:WARM_F,cool:["3' andando suave","Estiramiento suave de cadera y pecho"],
-  after:"Si el hombro te molesta en un ejercicio, usa la alternativa o la goma y avísame. Incluye proteína en tu siguiente comida.",
+  after:(w>=3?"¿Día sin ganas o sin tiempo? Versión mínima de 20': sentadilla, remo y press inclinado, 2 series de cada uno, y a casa. Cuenta como sesión hecha. ":"")+"Si el hombro te molesta en un ejercicio, usa la alternativa o la goma y avísame. Incluye proteína en tu siguiente comida.",
   ex:[
   {n:"Sentadilla goblet a cajón",sets:S,lo:8,hi:10,rir:"3",rirMin:3,rest:90,inc:2,incTxt:"2 kg",sug:b1?"La última vez, 7 kg × 10 y te sobraban 4. Sube a <b>9 kg</b> y que te sobren 3.":"",how:"Mancuerna pegada al pecho. Siéntate hacia atrás hasta rozar el cajón y levántate sin impulso, con las rodillas en la línea de los pies.",alt:"Prensa de piernas"},
   {n:"Remo con mancuerna",sets:S,lo:10,hi:12,rir:"2-3",rirMin:2,rest:60,inc:2,incTxt:"la siguiente mancuerna",sug:b1?"<b>Mantén 7 kg</b>: con el izquierdo te sobraban 2 y con el derecho, 4. "+IZQ:"",how:"Mano y rodilla en el banco, espalda recta. Lleva el codo hacia la cadera sin girar el tronco. "+IZQ,alt:"Remo en máquina a una mano"},
@@ -471,7 +471,7 @@ function f1(w){const S=w===2||w===3?3:2,a=2,b1=w===1;return{type:"fuerza",t:"Fue
 function f2(w){const S=w===2||w===3?3:2,a=2,b1=w===1;return{type:"fuerza",t:"Fuerza 2 · cuerpo completo",dur:45,
   goal:w===4?"Última sesión del año: suave, con buena técnica y sin apurar.":"Cadera, espalda y una pierna cada vez, y un poco de agilidad en el calentamiento: lo que te hace sentirte ligera y ágil.",
   warm:WARM_F,cool:["3' andando suave","Estira lo que notes cargado"],
-  after:"Si el hombro te molesta en un ejercicio, usa la alternativa o la goma y avísame. Fin de semana: rellena el check-in el domingo.",
+  after:(w>=3?"¿Día sin ganas o sin tiempo? Versión mínima de 20': peso muerto rumano, jalón a una mano y press en polea, 2 series de cada uno, y a casa. Cuenta como sesión hecha. ":"")+"Si el hombro te molesta en un ejercicio, usa la alternativa o la goma y avísame. Fin de semana: rellena el check-in el domingo.",
   ex:[
   {n:"Peso muerto rumano con mancuernas",sets:S,lo:8,hi:10,rir:"3",rirMin:3,rest:90,inc:2,incTxt:"1 kg por mano",sug:b1?"La última vez, 9 kg × 10 y te sobraban 5. Sube <b>2 kg</b> y que te sobren 3.":"",how:"Cadera atrás, mancuernas pegadas a las piernas y espalda neutra. Baja hasta notar tensión detrás del muslo.",alt:"Puente de glúteo con peso"},
   {n:"Jalón a una mano",sets:S,lo:10,hi:12,rir:"3",rirMin:3,rest:60,inc:2.5,incTxt:"1 placa",sug:b1?"Es nuevo: empieza con <b>7-9 kg</b> y ajusta para que te sobren 3 con el izquierdo. El derecho, el mismo peso.":"",how:"En la polea alta con un agarre de una mano, sentada o de rodillas. Tira llevando el codo hacia el costado, sin girar el tronco. "+IZQ,alt:"Jalón a una mano con goma"},
