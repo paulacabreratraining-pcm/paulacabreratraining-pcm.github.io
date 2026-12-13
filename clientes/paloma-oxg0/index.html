@@ -463,7 +463,7 @@ const FOCUS={
   1:["Empezamos con calma","Dos series de cada ejercicio y cargas muy cómodas: termina cada serie sintiendo que podías hacer 3 o 4 más. Espalda neutra en todo y suelta el aire al hacer el esfuerzo. Lunes y miércoles, tu pilates: márcalo como hecho, que cuenta igual."],
   2:["Repetimos y sumamos un paseo","Esta semana cambiamos el orden: el martes hacemos juntas en el gimnasio la sesión B, la que hiciste en casa, y el viernes haces la A en casa. Mismos ejercicios y 2 series, para que la técnica te salga sola. Si la semana pasada te sobraban más de 4 repeticiones, sube un poco la carga. Añadimos un paseo en llano el domingo: caminar es de lo que mejor le sienta a tu espalda."],
   3:["Semana en casa","Martes y jueves entrenas en casa con tus pesas de agua y la kettlebell. Esta semana no subimos nada: mismas series, mismos minutos de paseo. Primero quiero que tu espalda esté tranquila, y luego subimos con seguridad."],
-  4:["Semana de valoración","El martes apuntamos tus medidas y tu fuerza de partida. El jueves, sesión suave. El sábado repites la caminata cómoda para ver cómo responde tu espalda. Con todo esto preparo tu siguiente mes."]
+  4:["Semana de valoración","El martes por la mañana te mides en casa y me mandas los vídeos de movilidad, y por la tarde hacemos juntas el test de fuerza. El jueves, sesión suave. El sábado repites la caminata cómoda para ver cómo responde tu espalda. Con todo esto preparo tu siguiente mes."]
 };
 const WARM_F=["5' andando en cinta en llano, a paso cómodo (RPE 3)","Respiración: 5 respiraciones lentas soltando el aire largo, como en pilates","Movilidad de cadera y hombros, de pie (3'), sin doblar la espalda","1 serie ligera del primer ejercicio"];
 const COOL_F=["3' andando suave","Bebe agua"];
@@ -558,15 +558,15 @@ function paseo(mins,w){return{type:"motor",t:"Paseo en llano",dur:mins,
   cardio:{mins,txt:"Caminar por terreno llano"},
   after:w===1?"Si al día siguiente tu espalda está peor que antes de caminar, apúntalo en la nota y bajamos los minutos.":"Si un día no puedes, no pasa nada: no lo recuperes."}}
 
-function testFuerza(){return{type:"test",t:"Test de fuerza y medidas",dur:50,
-  goal:"Saber con qué cargas trabajas de verdad. Estos datos son tu punto de partida para el próximo mes.",
+function testFuerza(){return{type:"test",t:"Medidas en casa y test de fuerza conmigo",dur:50,
+  goal:"Por la mañana, en casa: peso, cintura y los dos vídeos de movilidad (mándamelos por WhatsApp). Por la tarde, en el gimnasio conmigo, vemos con qué cargas trabajas de verdad. Con todo esto vemos lo que has mejorado y preparo tu siguiente mes.",
   warm:WARM_F,cool:["3' andando suave","Apunta todo antes de irte"],
   after:"Nada de entrenamiento intenso hasta el jueves. El miércoles, tu pilates normal.",
   tests:[
    {k:"peso",n:"Peso",u:"kg",h:"Por la mañana, tras ir al baño, en ayunas y con ropa ligera. Misma báscula siempre."},
    {k:"cintura",n:"Perímetro de cintura",u:"cm",h:"De pie, a mitad de camino entre la última costilla y el hueso de la cadera, al soltar el aire. Cinta horizontal sin apretar. Mide 2 veces y apunta la media."},
-   {k:"mob_sentadilla",n:"Sentadilla con brazos arriba",sel:true,h:"Sin pared. Baja con los brazos estirados arriba solo hasta donde tu espalda siga neutra y sin dolor. Nada de forzar."},
-   {k:"mob_brazos",n:"Brazos arriba contra la pared",sel:true,h:"Espalda, glúteos y cabeza apoyados. Sube los brazos estirados hasta tocar la pared sin despegar la zona lumbar."},
+   {k:"mob_sentadilla",n:"Sentadilla con brazos arriba",sel:true,h:"En casa: grábate de lado y de frente y mándame el vídeo. Sin pared. Baja con los brazos estirados arriba solo hasta donde tu espalda siga neutra y sin dolor. Nada de forzar."},
+   {k:"mob_brazos",n:"Brazos arriba contra la pared",sel:true,h:"En casa: grábate de lado y mándame el vídeo. Espalda, glúteos y cabeza apoyados. Sube los brazos estirados hasta tocar la pared sin despegar la zona lumbar."},
    {k:"rm_sentadilla",n:"Sentadilla goblet a banco · 8-10RM",rm:true},
    {k:"rm_curl",n:"Curl femoral sentada · 8-10RM",rm:true},
    {k:"rm_press",n:"Press de pecho en máquina · 8-10RM",rm:true},
