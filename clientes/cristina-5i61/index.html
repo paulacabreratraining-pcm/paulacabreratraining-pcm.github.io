@@ -379,11 +379,11 @@ input.hora{width:130px}
    DATOS DEL CLIENTE · lo único que cambia de un cliente a otro
    ========================================================================= */
 const CLIENTE={
-  id:"cristina-5i61",
+  id:"cristina-5i61-b2",               // bloque 2: datos separados del bloque 1 (que sigue en bloque-1/)
   nombre:"Cristina",
   ejemplo:false,
   servicio:"Esencial",
-  inicio:"2026-11-16",
+  inicio:"2026-12-14",
   objetivo:"Ganar músculo y perder grasa",
   nivel:"Principiante",
   edad:62, sexo:"mujer",
@@ -392,6 +392,7 @@ const CLIENTE={
 };
 /* Valoración de Paula al cerrar el bloque (aparece en Progreso → Informe). Sin datos de salud. */
 const INFORME={fuerte:"",mejorar:"",siguiente:""};
+const BLOQUES_ANT=[{n:"Bloque 1",fechas:"16 nov – 13 dic",url:"bloque-1/"}];
 
 /* ================= Fechas ================= */
 const START=(()=>{const [y,m,d]=CLIENTE.inicio.split("-").map(Number);return new Date(y,m-1,d)})();
@@ -450,73 +451,65 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 
 /* ================= Plan · 4 semanas · fase Base ================= */
 const FOCUS={
-  1:["Volvemos con calma","Dos series de cada ejercicio y cargas cómodas: termina cada serie sintiendo que podías hacer 3 o 4 más. Esta semana la fuerza es martes y viernes. Lo importante es moverte bien y apuntar los pesos."],
-  2:["Repetimos y apuntamos","Repetimos la semana 1, con 2 series, porque la sesión B se quedó sin hacer. El martes empiezas por la B y el viernes haces la A. Muy importante: apunta los kilos y las repeticiones de cada ejercicio, que así la app te dice cuándo subir."],
-  3:["Tres series","Hiciste la semana completa, así que pasamos a 3 series. Vuelven los jueves y añadimos 10 minutos suaves al final: el martes en bici y el jueves andando en cinta. La patada de glúteo ya es en la máquina que te enseñé, empezando con poco peso."],
-  4:["Cerrar el mes","Seguimos con 3 series, pero esta semana no subimos ningún peso: repite los kilos de la última vez. La semana pasada acabaste con agujetas y descansando poco, y antes de seguir subiendo quiero que te recuperes bien. El press de hombro lo quitamos hasta que te lo enseñe en persona. Al terminar, quedamos para tu valoración presencial."],
+  1:["Empieza el bloque 2","Mismas sesiones que ya conoces, con 3 series desde el principio. Lo nuevo: 6.000 pasos al día y, en cada máquina, qué hacer si está ocupada, para que no te quedes sin entrenar. En cada ejercicio te digo con qué peso empezar."],
+  2:["Semana de Navidad","Con las fiestas, si algún día de fuerza no te cuadra, escríbemelo y lo movemos. Si no hay aquagym, sal a caminar 30 minutos: cuenta igual y te suma pasos."],
+  3:["Fin de año en marcha","Seguimos con lo mismo. Intenta que los días de fiesta no bajen de 6.000 pasos: un paseo después de comer ayuda mucho."],
+  4:["Cerramos el bloque","Última semana del bloque. Si algún peso ya te sale con las repeticiones completas, la app te dirá que subas. Al terminar, quedamos para tu valoración presencial."]
 };
 const WARM_A=["5' andando en cinta a paso cómodo (RPE 3): así sumas pasos","Movilidad de cadera y hombros, de pie (3')","1 serie ligera del primer ejercicio con carga"];
 const WARM_B=["5' de bici sentada suave (RPE 3)","Movilidad de cadera y hombros, de pie (3')","1 serie ligera del primer ejercicio con carga"];
+const CHK="El domingo, rellena tu check-in y mándamelo por WhatsApp.";
+const SKIP="Si un día no puedes venir, no pasa nada: la próxima vez haz la sesión que te tocaba y sigue.";
 
 function aquagym(w){return{type:"motor",t:"Aquagym",dur:30,
   goal:"Tu cardio de la semana, sin impacto y en un ambiente que te gusta. Cuenta igual que una sesión: márcala como hecha.",
   warm:["El calentamiento de la clase"],cool:["Al salir del agua, ve despacio a la ducha"],
   cardio:{mins:30,txt:"Clase de aquagym"},
-  after:"Si un día no puedes ir, no lo recuperes: lo importante son las dos sesiones de fuerza."}}
+  after:"Si no hay clase o no puedes ir, sal a caminar 30 minutos a paso cómodo y márcala como hecha: cuenta igual y te suma pasos."}}
 
-function sesA(w,last){const s=w<=2?2:3;return{type:"fuerza",t:"Fuerza A · piernas, pecho y espalda",dur:w>=3?60:50,
-  goal:"Piernas fuertes y espalda que tire bien: lo que más ayuda a ganar músculo y a moverte con soltura en el día a día. Todo en máquina para que te concentres en hacerlo bien. Al cambiar de máquina, levántate despacio.",
+/* Peso de partida en la semana 1, a partir de lo que apuntó en el bloque 1 */
+const INI={"Prensa horizontal":"Última vez: 18 kg × 12 y te sobraban 4. Empieza <b>subiendo 1 placa</b>.",
+  "Press de pecho en máquina":"Última vez: 11 kg × 12. Empieza con <b>11 kg</b>.",
+  "Remo sentado en máquina":"Última vez: 12 kg × 12. Empieza con <b>12 kg</b>.",
+  "Abductores en máquina":"Última vez: 18 kg × 15 y te sobraban 2. Empieza <b>subiendo 1 placa</b>.",
+  "Patada de glúteo en máquina":"Última vez: 9 kg × 12. Empieza con <b>9 kg</b>.",
+  "Curl femoral sentada":"Última vez: 23 kg × 12. Empieza con <b>23 kg</b>.",
+  "Jalón al pecho":"Última vez: 23 kg × 12. Empieza con <b>23 kg</b>."};
+function arranque(w,ses){if(w===1)ses.ex.forEach(e=>{if(INI[e.n])e.ajuste=INI[e.n]});return ses}
+
+function sesA(w,last){const s=3;return arranque(w,{type:"fuerza",t:"Fuerza A · piernas, pecho y espalda",dur:60,
+  goal:"Piernas fuertes y espalda que tire bien: lo que más ayuda a ganar músculo y a moverte con soltura en el día a día. Si una máquina está ocupada, en cada ejercicio tienes qué hacer en su lugar. Al cambiar de máquina, levántate despacio.",
   warm:WARM_A,cool:["Estiramiento suave de cadera, de pie","Bebe agua"],
   expres:"Haz solo los 3 primeros ejercicios, 2 series de cada uno. Mejor 30 minutos que no venir.",
-  after:last?"El domingo, rellena tu check-in y mándamelo por WhatsApp.":"Si un día no puedes venir, no pasa nada: la próxima vez haz la sesión que te tocaba y sigue.",
-  easyEnd:w>=3?10:null,easyTxt:"andando en cinta a paso cómodo · RPE 3",
+  after:last?CHK:SKIP,
+  easyEnd:10,easyTxt:"andando en cinta a paso cómodo · RPE 3 (si está ocupada, 10' andando al salir)",
   ex:[
   {n:"Sentadilla isométrica en pared",sets:s,time:"20-30\"",rest:60,how:"Espalda apoyada en la pared y pies un paso por delante. Baja poco, sin llegar a doblar mucho las rodillas, y aguanta respirando con normalidad. Si notas la rodilla, sube un poco más y apúntalo en la nota.",alt:"Menos tiempo o bajando menos"},
-  {n:"Prensa horizontal",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Sentada, con la espalda pegada al respaldo y los pies a la anchura de la cadera en el centro de la plataforma. Recorrido corto: dobla las rodillas solo un poco, menos que un ángulo recto, y empuja soltando el aire sin bloquearlas al estirar. Si notas la rodilla, acorta más y apúntalo en la nota.",alt:"Sentadilla isométrica en pared"},
-  {n:"Press de pecho en máquina",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada y asas a la altura del pecho. Empuja soltando el aire y vuelve despacio.",alt:"Press de pecho en polea"},
-  {n:"Remo sentado en máquina",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho apoyado en el respaldo. Lleva los codos hacia atrás y junta las escápulas al final, sin encoger los hombros.",alt:"Remo en polea baja sentada"},
-  {n:"Abductores en máquina",sets:s,lo:12,hi:15,rir:"2-3",rirMin:2,rest:60,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada. Abre las piernas con control y vuelve despacio, sin dejar que el peso caiga de golpe.",alt:"Abducción de pie en polea"},
-  {n:"Pallof press en polea",sets:s,reps:"10 / lado",rest:45,how:"De pie, de lado a la polea y con el asa pegada al pecho. Empuja al frente sin que el tronco gire y suelta el aire al empujar.",alt:"Con banda elástica"}]}}
+  {n:"Prensa horizontal",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Sentada, con la espalda pegada al respaldo y los pies a la anchura de la cadera en el centro de la plataforma. Recorrido corto: dobla las rodillas solo un poco, menos que un ángulo recto, y empuja soltando el aire sin bloquearlas al estirar. Si notas la rodilla, acorta más y apúntalo en la nota.",alt:"Sentarte y levantarte de un banco con una mancuerna pegada al pecho, 10-12 repeticiones"},
+  {n:"Press de pecho en máquina",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada y asas a la altura del pecho. Empuja soltando el aire y vuelve despacio.",alt:"Flexiones en la pared, 10-12 repeticiones"},
+  {n:"Remo sentado en máquina",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho apoyado en el respaldo. Lleva los codos hacia atrás y junta las escápulas al final, sin encoger los hombros.",alt:"Remo en polea baja sentada (Seated cable row), con el mismo peso"},
+  {n:"Abductores en máquina",sets:s,lo:12,hi:15,rir:"2-3",rirMin:2,rest:60,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada. Abre las piernas con control y vuelve despacio, sin dejar que el peso caiga de golpe.",alt:"Abducción sentada en un banco con una goma por encima de las rodillas, 15 repeticiones"},
+  {n:"Pallof press en polea",sets:s,reps:"10 / lado",rest:45,how:"De pie, de lado a la polea y con el asa pegada al pecho. Empuja al frente sin que el tronco gire y suelta el aire al empujar.",alt:"Con una goma enganchada a la espaldera"}]})}
 
-function sesB(w,last){const s=w<=2?2:3;return{type:"fuerza",t:"Fuerza B · glúteos, espalda y hombros",dur:w>=3?60:50,
-  goal:"Glúteos, parte de atrás de las piernas y espalda: lo que te sostiene y te ayuda a agacharte y levantarte con facilidad. Al cambiar de máquina, levántate despacio.",
+function sesB(w,last){const s=3;return arranque(w,{type:"fuerza",t:"Fuerza B · glúteos y espalda",dur:55,
+  goal:"Glúteos, parte de atrás de las piernas y espalda: lo que te sostiene y te ayuda a agacharte y levantarte con facilidad. Si una máquina está ocupada, en cada ejercicio tienes qué hacer en su lugar. Al cambiar de máquina, levántate despacio.",
   warm:WARM_B,cool:["Movilidad de hombros, de pie","Bebe agua"],
   expres:"Haz solo los 3 primeros ejercicios, 2 series de cada uno. Mejor 30 minutos que no venir.",
-  after:last?"El domingo, rellena tu check-in y mándamelo por WhatsApp.":"Si un día no puedes venir, no pasa nada: la próxima vez haz la sesión que te tocaba y sigue.",
-  easyEnd:w>=3?10:null,easyTxt:"bici sentada suave · RPE 3",
+  after:last?CHK:SKIP,
+  easyEnd:10,easyTxt:"bici sentada suave · RPE 3 (si están ocupadas, 10' andando en cinta o al salir)",
   ex:[
   {n:"Sentadilla en pared con foam roller",sets:s,reps:"8-10",rest:60,how:"El foam roller entre la pared y la zona lumbar, pies un paso por delante. Baja deslizando solo un poco, sin llegar a sentarte, y sube empujando el suelo. Suelta el aire al subir. Si notas la rodilla, baja menos y apúntalo en la nota.",alt:"Sentadilla isométrica en pared"},
-  {n:"Patada de glúteo en máquina",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:60,inc:2.5,incTxt:"1 placa",how:"Como la vimos juntas: pecho y antebrazos apoyados, el pie en la plataforma. Empuja hacia atrás apretando el glúteo, sin arquear la zona lumbar, y vuelve despacio. Empieza con poco peso. Haz todas las repeticiones con una pierna y luego con la otra; apunta las de la que te cueste más.",alt:"Abductores en máquina"},
-  {n:"Curl femoral sentada",sets:s,lo:10,hi:12,rir:"2-3",rirMin:2,rest:60,inc:2.5,incTxt:"1 placa",how:"Ajusta el rodillo justo encima del tobillo. Lleva los talones hacia abajo y atrás y vuelve despacio.",alt:"Curl femoral en polea de pie"},
-  {n:"Jalón al pecho",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho arriba. Tira llevando los codos hacia abajo y atrás, hasta la parte alta del pecho.",alt:"Jalón con agarre neutro"},
-  {n:"Press de hombro en máquina",sets:s,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada y abdomen firme. Sube soltando el aire, sin arquear la zona lumbar.",alt:"Elevaciones laterales con mancuernas ligeras"},
-  {n:"Dead bug",sets:s,reps:"6 / lado",rest:45,how:"Tumbada boca arriba en la colchoneta, brazos al techo y rodillas dobladas en el aire. Estira un brazo y la pierna contraria soltando el aire, sin que la zona lumbar se despegue del suelo. Lo dejamos al final para que solo bajes al suelo una vez. Para levantarte, en tres pasos: gírate de lado, quédate sentada unos segundos y después ponte de pie despacio.",alt:"Solo piernas, con los brazos apoyados en el suelo"}]}}
+  {n:"Patada de glúteo en máquina",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:60,inc:2.5,incTxt:"1 placa",how:"Como la vimos juntas: pecho y antebrazos apoyados, el pie en la plataforma. Empuja hacia atrás apretando el glúteo, sin arquear la zona lumbar, y vuelve despacio. Haz todas las repeticiones con una pierna y luego con la otra; apunta las de la que te cueste más.",alt:"Patada de glúteo de pie con una goma en los tobillos, agarrada a la espaldera, 12 por pierna"},
+  {n:"Curl femoral sentada",sets:s,lo:10,hi:12,rir:"2-3",rirMin:2,rest:60,inc:2.5,incTxt:"1 placa",how:"Ajusta el rodillo justo encima del tobillo. Lleva los talones hacia abajo y atrás y vuelve despacio.",alt:"Curl femoral de pie en polea, con la tobillera, 12 por pierna"},
+  {n:"Jalón al pecho",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho arriba. Tira llevando los codos hacia abajo y atrás, hasta la parte alta del pecho.",alt:"Remo sentado en máquina (Seated row), con tu peso de siempre"},
+  {n:"Dead bug",sets:s,reps:"6 / lado",rest:45,how:"Tumbada boca arriba en la colchoneta, brazos al techo y rodillas dobladas en el aire. Estira un brazo y la pierna contraria soltando el aire, sin que la zona lumbar se despegue del suelo. Lo dejamos al final para que solo bajes al suelo una vez. Para levantarte, en tres pasos: gírate de lado, quédate sentada unos segundos y después ponte de pie despacio.",alt:"Solo piernas, con los brazos apoyados en el suelo"}]})}
 
-function sesCasa(w,last){const s=w<=2?2:3;return{type:"fuerza",t:"Fuerza A en casa · piernas, pecho y espalda",dur:45,
-  goal:"Esta semana el jueves no te venía bien, así que la sesión A la haces el viernes en casa con tus gomas y tus pesas. Mismo trabajo que en el gimnasio: piernas, pecho y espalda. Todo de pie o sentada, sin bajar al suelo.",
-  warm:["5' andando por casa o marchando en el sitio (RPE 3)","Movilidad de cadera y hombros, de pie (3')","1 serie suave del primer ejercicio"],
-  cool:["Estiramiento suave de cadera, de pie","Bebe agua"],
-  expres:"Haz solo los 3 primeros ejercicios, 2 series de cada uno. Mejor 20 minutos que nada.",
-  after:last?"Apunta en la nota cuántos kilos tienen tus pesas. El domingo, rellena tu check-in y mándamelo por WhatsApp.":"Apunta en la nota cuántos kilos tienen tus pesas.",
-  easyEnd:w>=3?10:null,easyTxt:"paseo suave por la calle · RPE 3",
-  ex:[
-  {n:"Sentadilla isométrica en pared",sets:s,time:"20-30\"",rest:60,how:"Igual que en el gimnasio: espalda apoyada en la pared y pies un paso por delante. Baja poco y aguanta respirando con normalidad. Si notas la rodilla, sube un poco más.",alt:"Menos tiempo o bajando menos"},
-  {n:"Levantarse de la silla con pesa",sets:s,reps:"8-10",rest:90,how:"Silla alta y estable (si es baja, pon un cojín). Pesa pegada al pecho con las dos manos, pies a la anchura de la cadera. Siéntate despacio, sin dejarte caer, y levántate empujando el suelo y soltando el aire. Al terminar la serie, quédate unos segundos de pie antes de moverte.",alt:"Sin pesa"},
-  {n:"Flexiones en la pared",sets:s,reps:"8-12",rest:90,how:"De pie frente a la pared, manos a la altura del pecho y un poco más abiertas que los hombros. Baja el pecho hacia la pared con el cuerpo recto y empuja soltando el aire. Cuanto más lejos pongas los pies, más cuesta.",alt:"Press de pecho con goma pasada por la espalda"},
-  {n:"Remo con pesa apoyada en la mesa",sets:s,reps:"10-12 / brazo",rest:90,how:"Una mano y un pie adelantado apoyados en la mesa, espalda recta. Tira de la pesa llevando el codo hacia atrás, pegado al cuerpo, y baja despacio.",alt:"Remo con goma enganchada a una puerta"},
-  {n:"Abducción sentada con goma",sets:s,reps:"12-15",rest:60,how:"Sentada en la silla, goma justo por encima de las rodillas. Abre las rodillas con control y vuelve despacio, como en la máquina de abductores.",alt:"De pie, agarrada a la silla, abriendo una pierna"},
-  {n:"Pallof press con goma",sets:s,reps:"10 / lado",rest:45,how:"Engancha la goma a la altura del pecho (en el pomo de una puerta cerrada). De lado a la puerta, lleva la goma al pecho y empuja al frente sin que el tronco gire, soltando el aire.",alt:"Con menos tensión, más cerca de la puerta"}]}}
-
-/* Semana 4: mismas cargas que la semana anterior, sin subir. El press de hombro sale hasta enseñárselo en presencial. */
-function mantener(ses){ses.ex=ses.ex.filter(e=>e.n!=="Press de hombro en máquina");ses.ex.forEach(e=>e.keep=true);return ses}
-
-/* Fuerza martes y jueves. Las semanas 1 y 2, el jueves pasa al viernes. Lunes y miércoles, aquagym.
-   Desde la semana 2, B el martes y A el jueves/viernes (la B se quedó sin hacer en la semana 1). */
+/* Bloque 2 (base). Fuerza A martes y B jueves; los festivos se ajustan con los check-ins. */
 const PLAN={
-  1:{lun:aquagym(1),mar:sesA(1),mie:aquagym(1),vie:sesB(1,true)},
-  2:{lun:aquagym(2),mar:sesB(2),mie:aquagym(2),vie:sesA(2,true)},
-  3:{lun:aquagym(3),mar:sesB(3),mie:aquagym(3),vie:sesCasa(3,true)},
-  4:{lun:aquagym(4),mar:mantener(sesB(4)),mie:aquagym(4),jue:mantener(sesA(4,true))}
+  1:{lun:aquagym(1),mar:sesA(1),mie:aquagym(1),jue:sesB(1,true)},
+  2:{lun:aquagym(2),mar:sesA(2),mie:aquagym(2),jue:sesB(2,true)},
+  3:{lun:aquagym(3),mar:sesA(3),mie:aquagym(3),jue:sesB(3,true)},
+  4:{lun:aquagym(4),mar:sesA(4),mie:aquagym(4),jue:sesB(4,true)}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
 
@@ -648,6 +641,7 @@ function exCard(w,id,e,i){
     <div class="exmeta"><div class="dots">${dots}</div>${e.rir?`<span class="rirtag">RIR ${e.rir}</span>`:""}
       <button class="restbtn" type="button" data-rest="${e.rest}" data-label="${esc(e.n)}">${IC.timer} ${tdur(e.rest)}</button></div>
     ${sg?`<div class="sugg">${sg}</div>`:""}
+    ${EN[e.n]&&e.alt?`<p class="note" style="margin:6px 0 0"><b>¿Máquina ocupada?</b> ${esc(e.alt)}</p>`:""}
     ${loaded?`<div class="exin">
       <div class="field"><label for="kg-${id}-${i}">Kg</label><input class="num" inputmode="decimal" id="kg-${id}-${i}" data-ex="${id}|${i}|kg" value="${esc(st.kg??"")}"></div>
       ${e.lo?`<div class="field"><label for="rp-${id}-${i}">Reps última serie</label><input class="num" inputmode="numeric" id="rp-${id}-${i}" data-ex="${id}|${i}|reps" value="${esc(st.reps??"")}"></div>
@@ -846,7 +840,7 @@ function renderInforme(){
   const chip=(v,i)=>`<span class="semchip ${v?v.toLowerCase():"na"}">S${i+1}<b>${v?v[0]+v.slice(1).toLowerCase():"—"}</b></span>`;
   const nota=IN.fuerte||IN.mejorar||IN.siguiente;
   return `<div class="card"><p class="eyebrow">Informe del bloque</p><h2>${esc(CLIENTE.objetivo)}</h2>
-      <p class="lead">${fmt(dateOf(1,"lun"))} – ${fmt(dateOf(NW,"dom"))}. Así han ido tus ${NW} semanas.</p></div>
+      <p class="lead">${fmt(dateOf(1,"lun"))} – ${fmt(dateOf(NW,"dom"))}. Así han ido tus ${NW} semanas.</p>${typeof BLOQUES_ANT!=="undefined"?BLOQUES_ANT.map(x=>`<p class="note"><a href="${x.url}">Ver tu ${esc(x.n)} (${esc(x.fechas)}) y su informe →</a></p>`).join(""):""}</div>
     <div class="wsum"><div><b>${dn}/${tot}</b><span>sesiones</span></div><div><b>${tot?Math.round(dn/tot*100):0}%</b><span>constancia</span></div><div><b>${verdes}/${conCi||NW}</b><span>semanas verdes</span></div><div><b>${hbMax?Math.round(hb/hbMax*100):0}%</b><span>hábitos</span></div></div>
     <div class="card"><p class="eyebrow">Semana a semana</p><h2>Tu semáforo</h2><div class="semrow">${sem.map(chip).join("")}</div>
       <p class="note">Sale de tus check-ins. Una semana en amarillo o rojo no es un fracaso: es la información que me ayuda a ajustar tu plan.</p></div>
@@ -991,7 +985,7 @@ function renderProgreso(){
 const HABITS=[
   ["creatina","Tomar la creatina","Cada día, también los de descanso. Marca el día cuando te la tomes."],
   ["sueno","Dormir 7 horas o más","Es cuando te recuperas del entrenamiento."],
-  ["caminar","Caminar 30 minutos","Fuera del entrenamiento. Suma mucho a tu salud y a tu gasto diario."],
+  ["pasos","6.000 pasos o más","Míralos en el móvil al final del día. Si no llegas, un paseo después de comer o de cenar te acerca."],
   ["proteina","Proteína en cada comida principal","Ayuda a ganar y mantener músculo."],
   ["agua","Beber agua a lo largo del día","Sobre todo los días de entreno."]
 ];
