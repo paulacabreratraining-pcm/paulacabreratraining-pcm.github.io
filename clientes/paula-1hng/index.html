@@ -494,37 +494,48 @@ function testRemoHyrox(){return{type:"test",t:"Test de remo + estaciones",dur:70
   {n:"Arrastre de trineo",sets:4,reps:"12,5 m",rest:90,kg:true,inc:5,incTxt:"5 kg",how:"Mano sobre mano, cadera baja y espalda recta.",alt:"Remo pesado con cuerda"},
   {n:"Wall ball",sets:3,reps:"10",rest:60,how:"Sentadilla completa y lanza con el impulso de las piernas.",alt:"Sentadilla con balón sin lanzar"}]}}
 
-function sesA(w){return{type:"fuerza",t:"Fuerza A · pierna",dur:70,
-  goal:"Pierna y cadera para el trineo, las zancadas con saco y los wall balls, con dos ejercicios que testearemos en enero: sentadilla y hip thrust.",warm:WARM_F,cool:["5' andando suave","Estiramiento suave de cadera y gemelo"],
+/* Superseries: el primer ejercicio del par no lleva descanso (rest:0) y el segundo lleva el descanso del par.
+   Accesorios: cambian cada 2 semanas (r = semanas 3-4). Los 4 ejercicios del test no cambian. */
+const SS=(txt,e)=>({...e,how:"Superserie con "+txt+": una serie de cada uno y descansa al terminar los dos. "+e.how});
+function sesA(w){const r=w>=3;return{type:"fuerza",t:"Fuerza A · pierna",dur:60,
+  goal:"Pierna y cadera para el trineo, las zancadas con saco y los wall balls, con dos ejercicios que testearemos en enero: sentadilla y hip thrust. Los accesorios van en superseries para que la sesión vaya más rápida.",warm:WARM_F,cool:["5' andando suave","Estiramiento suave de cadera y gemelo"],
   after:"Regla de la rodilla: hasta 3-4/10 durante el ejercicio vale si al día siguiente estás igual o mejor; si no, baja la carga o el recorrido y apúntalo. Si vas justa de tiempo, sesión mínima: sentadilla, press banca y jalón, 2 series de cada uno.",
   ex:[
   {n:"Sentadilla trasera",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:150,inc:2.5,incTxt:"2,5 kg",how:"Empieza con 45 kg. Rodillas en la línea de los pies y la misma profundidad en todas las repeticiones. Con barras de seguridad.",alt:"Prensa de piernas (apúntalo en la nota)"},
-  {n:"Hip thrust",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:120,inc:5,incTxt:"5 kg",how:"Empieza con 30 kg y ajusta por el RIR: con 20 kg te sobraban repeticiones. Espalda alta en el banco, barbilla al pecho y 1 segundo arriba apretando glúteos.",alt:"Hip thrust en máquina"},
-  {n:"Step up con mancuernas",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:90,inc:2,incTxt:"1 kg por mano",how:"Cajón a la altura de la rodilla o más bajo. Sube empujando con la pierna de arriba, sin impulsarte con la de abajo, y baja despacio. Reps por pierna.",alt:"Zancada atrás"},
-  {n:"Extensión de cuádriceps",sets:3,lo:12,hi:15,rir:RA,rirMin:0,rest:75,inc:2.5,incTxt:"1 placa",how:"Empieza con 35 kg. Estira del todo, 1 segundo arriba y baja en 2-3 segundos.",alt:"Sentadilla española con banda"},
-  {n:"Abducción de cadera en máquina",sets:2,lo:12,hi:15,rir:RA,rirMin:0,rest:60,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada, 1 segundo fuera y vuelve despacio. Ayuda a que la rodilla no se vaya hacia dentro.",alt:"Paseo lateral con banda"},
-  {n:"Gemelo de pie",sets:2,lo:12,hi:15,rir:RA,rirMin:0,rest:60,inc:5,incTxt:"5 kg",how:"Un segundo arriba y bajada lenta. Prepara el tendón de Aquiles para correr más.",alt:"Gemelo en prensa"}]}}
+  SS("el gemelo",{n:"Hip thrust",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:0,inc:5,incTxt:"5 kg",how:"Empieza con 30 kg y ajusta por el RIR: con 20 kg te sobraban repeticiones. Espalda alta en el banco, barbilla al pecho y 1 segundo arriba apretando glúteos.",alt:"Hip thrust en máquina"}),
+  r?{n:"Gemelo sentado",sets:3,lo:12,hi:15,rir:RA,rirMin:0,rest:90,inc:5,incTxt:"5 kg",how:"Un segundo arriba y bajada lenta. Trabaja el sóleo, que es el que más aguanta al correr.",alt:"Gemelo en prensa"}
+   :{n:"Gemelo de pie",sets:3,lo:12,hi:15,rir:RA,rirMin:0,rest:90,inc:5,incTxt:"5 kg",how:"Un segundo arriba y bajada lenta. Prepara el tendón de Aquiles para correr más.",alt:"Gemelo en prensa"},
+  SS("la abducción",r?{n:"Zancada atrás con mancuernas",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:0,inc:2,incTxt:"1 kg por mano",how:"Paso largo hacia atrás y la rodilla de atrás roza el suelo. Reps por pierna. Si la rodilla de delante molesta, paso más corto.",alt:"Step up"}
+   :{n:"Step up con mancuernas",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:0,inc:2,incTxt:"1 kg por mano",how:"Cajón a la altura de la rodilla o más bajo. Sube empujando con la pierna de arriba, sin impulsarte con la de abajo, y baja despacio. Reps por pierna.",alt:"Zancada atrás"}),
+  r?{n:"Abducción de cadera en polea",sets:2,lo:12,hi:15,rir:RA,rirMin:0,rest:75,inc:1.25,incTxt:"1 placa",how:"De pie, tobillera en la pierna de fuera. Abre la pierna sin inclinar el tronco y vuelve despacio. Reps por pierna.",alt:"Abducción en máquina"}
+   :{n:"Abducción de cadera en máquina",sets:2,lo:12,hi:15,rir:RA,rirMin:0,rest:75,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada, 1 segundo fuera y vuelve despacio. Ayuda a que la rodilla no se vaya hacia dentro.",alt:"Paseo lateral con banda"},
+  {n:"Extensión de cuádriceps",sets:3,lo:12,hi:15,rir:RA,rirMin:0,rest:75,inc:2.5,incTxt:"1 placa",how:"Empieza con 35 kg. Estira del todo, 1 segundo arriba y baja en 2-3 segundos. Se queda todo el bloque: es tu ejercicio para la rodilla.",alt:"Sentadilla española con banda"}]}}
 
-function sesB(w){return{type:"fuerza",t:"Andar-correr + empuje y tracción",dur:55,
-  goal:"El trote primero, porque es tu prioridad, y después empuje y tracción para el wall ball, el remo y el arrastre del trineo.",warm:WARM_M,cool:["5' andando","Movilidad de hombros"],
+function sesB(w){const r=w>=3;return{type:"fuerza",t:"Andar-correr + empuje y tracción",dur:55,
+  goal:"El trote primero, porque es tu prioridad, y después empuje y tracción en superseries para el wall ball, el remo y el arrastre del trineo.",warm:WARM_M,cool:["5' andando","Movilidad de hombros"],
   runwalk:RUNW[w],
   after:"Trote a ritmo de conversación: si a 7,5 km/h puedes hablar con frases completas, perfecto; si no, baja. Si un tramo largo se te hace bola, haz ese tramo partido en dos y sigue.",
   ex:[
-  {n:"Press banca",sets:4,lo:8,hi:12,rir:RB,rirMin:1,rest:120,inc:2.5,incTxt:"2,5 kg",how:"Sube a 32,5 kg: completaste 12 con 30 kg. Escápulas juntas y atrás, pies firmes. La barra baja a la mitad del pecho.",alt:"Press con mancuernas"},
-  {n:"Remo en máquina",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho apoyado. Codos atrás y junta las escápulas al final. Apunta la máquina y la altura del asiento: en enero lo testearemos igual.",alt:"Remo con mancuerna a una mano"},
-  {n:"Jalón al pecho",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:90,inc:2.5,incTxt:"1 placa",how:"Sube a la placa siguiente (unos 35 kg): completaste 12 con 32 kg. Pecho arriba, codos hacia abajo y atrás.",alt:"Dominada asistida con banda"}]}}
+  SS("el remo en máquina",{n:"Press banca",sets:4,lo:8,hi:12,rir:RB,rirMin:1,rest:0,inc:2.5,incTxt:"2,5 kg",how:"Sube a 32,5 kg: completaste 12 con 30 kg. Escápulas juntas y atrás, pies firmes. La barra baja a la mitad del pecho.",alt:"Press con mancuernas"}),
+  {n:"Remo en máquina",sets:4,lo:8,hi:12,rir:RB,rirMin:1,rest:120,inc:2.5,incTxt:"1 placa",how:"Pecho apoyado. Codos atrás y junta las escápulas al final. Apunta la máquina y la altura del asiento: en enero lo testearemos igual.",alt:"Remo con mancuerna a una mano"},
+  ...(r?[SS("el face pull",{n:"Jalón al pecho",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:0,inc:2.5,incTxt:"1 placa",how:"Pecho arriba, codos hacia abajo y atrás.",alt:"Dominada asistida con banda"}),
+     {n:"Face pull",sets:3,lo:12,hi:15,rir:RA,rirMin:0,rest:75,inc:1.25,incTxt:"1 placa",how:"Polea a la altura de la cara, cuerda. Tira hacia la frente separando las manos y con los codos altos. Hombros sanos para el remo y el SkiErg.",alt:"Pájaros con mancuernas"}]
+   :[{n:"Jalón al pecho",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:90,inc:2.5,incTxt:"1 placa",how:"Sube a la placa siguiente (unos 35 kg): completaste 12 con 32 kg. Pecho arriba, codos hacia abajo y atrás.",alt:"Dominada asistida con banda"}])]}}
 
-function sesC(w){const cinta=w>=3;return{type:"motor",t:cinta?"Andar-correr suave + fuerza corta":"Motor suave + fuerza corta",dur:50,
-  goal:cinta?"En vacaciones, segundo día de carrera: más suave que el martes. Después, una fuerza corta y ejercicios que te gustan.":"Un poco de motor sin impacto y una fuerza corta. Es el día que más se te cae, así que está pensado para que te quepa.",
+function sesC(w){const cinta=w>=3,r=w>=3;return{type:"motor",t:cinta?"Andar-correr suave + fuerza corta":"Motor suave + fuerza corta",dur:50,
+  goal:cinta?"En vacaciones, segundo día de carrera: más suave que el martes. Después, una fuerza corta en superseries con ejercicios que te gustan.":"Un poco de motor sin impacto y una fuerza corta en superseries. Es el día que más se te cae, así que está pensado para que te quepa.",
   warm:cinta?WARM_M:["5' suave en la misma máquina"],cool:["Estira suave lo que notes cargado"],
   ...(cinta?{runwalk:RUNW_MIE[w]}:{cardio:{mins:20,txt:"Remo, bici o elíptica, a ritmo de conversación"}}),
-  after:"Si vas justa de tiempo, haz el motor y solo el rumano y el press militar. Lo que no se hace no se recupera otro día.",
+  after:"Si vas justa de tiempo, haz el motor y solo la primera superserie. Lo que no se hace no se recupera otro día.",
   ex:[
-  {n:"Peso muerto rumano",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:120,inc:2.5,incTxt:"2,5 kg",how:"Empieza con 40 kg. Cadera atrás, barra pegada a las piernas y espalda neutra.",alt:"Rumano con mancuernas"},
-  {n:"Press militar con mancuernas",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:90,inc:2,incTxt:"1 kg por mano",how:"Sube a 9-10 kg por mano: con 8 kg completaste 12. Sentada, abdomen firme y sin arquear la zona lumbar.",alt:"Press en máquina"},
-  {n:"Elevaciones laterales",sets:2,lo:12,hi:15,rir:RA,rirMin:0,rest:60,inc:1,incTxt:"1 kg por mano",how:"Codos un poco flexionados, sube hasta la altura de los hombros sin balancearte.",alt:"En polea"},
-  {n:"Curl de bíceps",sets:2,lo:10,hi:15,rir:RA,rirMin:0,rest:60,inc:1,incTxt:"1 kg por mano",how:"Codos pegados al cuerpo y bajada controlada.",alt:"Curl en polea"},
-  {n:"Pallof press",sets:2,reps:"10 / lado",rest:45,how:"Empuja la polea al frente sin que el tronco gire.",alt:"Con banda elástica"}]}}
+  SS("el press militar",{n:"Peso muerto rumano",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:0,inc:2.5,incTxt:"2,5 kg",how:"Empieza con 40 kg. Cadera atrás, barra pegada a las piernas y espalda neutra.",alt:"Rumano con mancuernas"}),
+  {n:"Press militar con mancuernas",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:120,inc:2,incTxt:"1 kg por mano",how:"Sube a 9-10 kg por mano: con 8 kg completaste 12. Sentada, abdomen firme y sin arquear la zona lumbar.",alt:"Press en máquina"},
+  SS("el curl",r?{n:"Elevaciones laterales en polea",sets:2,lo:12,hi:15,rir:RA,rirMin:0,rest:0,inc:1.25,incTxt:"1 placa",how:"Polea baja, por delante del cuerpo. Sube hasta la altura del hombro sin balancearte. Reps por brazo.",alt:"Con mancuernas"}
+   :{n:"Elevaciones laterales",sets:2,lo:12,hi:15,rir:RA,rirMin:0,rest:0,inc:1,incTxt:"1 kg por mano",how:"Codos un poco flexionados, sube hasta la altura de los hombros sin balancearte.",alt:"En polea"}),
+  r?{n:"Curl martillo",sets:2,lo:10,hi:15,rir:RA,rirMin:0,rest:60,inc:1,incTxt:"1 kg por mano",how:"Palmas mirándose, codos pegados y bajada controlada. Ayuda al agarre del granjero.",alt:"Curl con cuerda en polea"}
+   :{n:"Curl de bíceps",sets:2,lo:10,hi:15,rir:RA,rirMin:0,rest:60,inc:1,incTxt:"1 kg por mano",how:"Codos pegados al cuerpo y bajada controlada.",alt:"Curl en polea"},
+  r?{n:"Dead bug",sets:2,reps:"8 / lado",rest:45,how:"Zona lumbar pegada al suelo. Suelta el aire al estirar brazo y pierna contrarios.",alt:"Solo piernas"}
+   :{n:"Pallof press",sets:2,reps:"10 / lado",rest:45,how:"Empuja la polea al frente sin que el tronco gire.",alt:"Con banda elástica"}]}}
 
 function sesH(w){return{type:"hyrox",t:"HYROX · técnica de estaciones",dur:65,
   goal:"Técnica de las estaciones y moverte entre ellas, con tus compañeras. Seguimos en la Base: RPE 6-7, nada a tope.",warm:WARM_H,cool:["5' andando","Bebe y come antes de ir a trabajar"],
@@ -538,7 +549,7 @@ function sesH(w){return{type:"hyrox",t:"HYROX · técnica de estaciones",dur:65,
 function semana1mie(){const A=sesA(1).ex,B=sesB(1).ex;return{...sesB(1),t:"Andar-correr + fuerza completa",dur:70,
   goal:"Esta semana solo tienes dos días por los festivos, así que hoy juntamos lo esencial del lunes y del martes: el trote, sentadilla, hip thrust, press banca y jalón.",
   after:"Mañana tienes HYROX con trineo: en las piernas, quédate en 2-3 repeticiones de margen. Lo que falta del lunes y del martes no se recupera.",
-  ex:[A[0],A[1],B[0],B[2]]}}
+  ex:[A[0],A[1],B[0],B[2]].map(e=>({...e,rest:e.rest||120,how:e.how.replace(/^Superserie con [^:]+: una serie de cada uno y descansa al terminar los dos\. /,"")}))}}
 
 const PLAN={
   1:{mie:semana1mie(),jue:sesH(1)},
