@@ -452,16 +452,16 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 /* ================= Plan · bloque 2 · Base (7 dic – 3 ene). Valoración: primera semana de enero ================= */
 const FOCUS={
   1:["Empieza el bloque 2","Lunes y martes son festivo, así que esta semana son dos días: el miércoles juntamos lo esencial y el jueves, HYROX. Un cambio importante: ya no te trato como principiante, así que en los básicos puedes ir a 1-3 repeticiones de margen (nunca al fallo en sentadilla y press) y en los accesorios a 0-2. Press banca y jalón suben porque completaste el rango."],
-  2:["Ejercicios nuevos","Entran el hip thrust, el step up y el remo en máquina, que son los que testearemos en enero: así llegas sabiendo hacerlos. El trote sube a tramos de 2': si puedes hablar, vas bien. El miércoles es corto; si vas justa, haz solo el rumano y el press militar."],
-  3:["Vacaciones: corres dos días","Empiezan tus vacaciones, así que el miércoles el motor pasa a ser andar-correr en cinta. Correr dos días a la semana es lo que más rápido te va a hacer avanzar. El martes, tramos de 3'. El jueves es Nochebuena: si no puedes ir, haz el HYROX el miércoles y sáltate el otro."],
-  4:["Cierre del bloque","Tramos de 4' de trote: casi lo mismo que un tramo de carrera de HYROX andando un poco. El jueves es Nochevieja: si no puedes, muévelo al miércoles. La semana que viene, valoración: test de fuerza y 2 km de remo. Esta vez sin cambiar la fecha."]
+  2:["Retomamos","Llevas unos 9 días sin entrenar entre el puente, la muela y el médico, así que esta semana retomas con calma: el trote repite los tramos de 1'30\" en lugar de subir a 2', y en los ejercicios nuevos busca la carga con 2-3 repeticiones de margen. Lo perdido no se recupera: el lunes no se hizo, así que el miércoles cambia la sesión corta por la de pierna, que es más importante (sentadilla y hip thrust se testean en enero). Si te han hecho algo en la boca o tomas medicación, pregunta al dentista o al médico si puedes entrenar fuerte y, mientras, todo suave."],
+  3:["Vacaciones: corres dos días","Empiezan tus vacaciones, así que el miércoles el motor pasa a ser andar-correr en cinta. Correr dos días a la semana es lo que más rápido te va a hacer avanzar. El martes, tramos de 2'. El jueves es Nochebuena: si no puedes ir, haz el HYROX el miércoles y sáltate el otro."],
+  4:["Cierre del bloque","Tramos de 3' de trote: el doble que hace un mes. El jueves es Nochevieja: si no puedes, muévelo al miércoles. La semana que viene, valoración: test de fuerza y 2 km de remo. Esta vez sin cambiar la fecha."]
 };
 const WARM_F=["5' de bici o remo suave (RPE 3)","Movilidad de cadera, tobillo y hombro (3')","1-2 series ligeras del primer ejercicio"];
 const WARM_M=["5' andando rápido en la cinta (1 % de inclinación)"];
 const WARM_H=["5' de remo suave","Movilidad general (3')","2 tramos de trineo sin discos"];
 /* andar-correr: [tramos, segundos trotando, segundos andando] */
-const RUNW={1:[8,90,90],2:[6,120,90],3:[5,180,120],4:[4,240,120]};
-const RUNW_MIE={3:[8,90,90],4:[6,120,90]};
+const RUNW={1:[8,90,90],2:[8,90,90],3:[6,120,90],4:[5,180,120]};
+const RUNW_MIE={3:[8,60,90],4:[8,90,90]};
 const RB="1-3",RA="0-2";
 
 function testFuerza(){return{type:"test",t:"Test de fuerza y medidas",dur:75,rmTxt:[3,6],
@@ -542,7 +542,7 @@ function semana1mie(){const A=sesA(1).ex,B=sesB(1).ex;return{...sesB(1),t:"Andar
 
 const PLAN={
   1:{mie:semana1mie(),jue:sesH(1)},
-  2:{lun:sesA(2),mar:sesB(2),mie:sesC(2),jue:sesH(2)},
+  2:{mar:sesB(2),mie:{...sesA(2),goal:"Hoy toca la pierna del lunes, en lugar de la sesión corta: es la más importante para el trineo y para los tests de enero. Mañana hay HYROX, así que en las piernas quédate en 2-3 repeticiones de margen.",after:"Si vas justa de tiempo, sentadilla, hip thrust y extensión; el resto, fuera."},jue:sesH(2)},
   3:{lun:sesA(3),mar:sesB(3),mie:sesC(3),jue:sesH(3)},
   4:{lun:sesA(4),mar:sesB(4),mie:sesC(4),jue:sesH(4)}
 };
