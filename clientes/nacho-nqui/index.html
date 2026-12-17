@@ -442,70 +442,92 @@ const vidUrl=e=>e.vid||VIDEOS[e.n]||"https://www.youtube.com/results?search_quer
 const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="noopener">${PLAY} Ver vídeo${e.vid||VIDEOS[e.n]?"":" en YouTube"}</a>`;
 
 /* ================= Plan · 4 semanas · fase Base ================= */
-/* Semana 1: solo el sábado 19 (primer día). Semanas 2-4: lunes, martes, miércoles y sábado. */
+/* Semana 1: solo el sábado 19 (primer día, cuerpo completo). Semanas 2-4: torso / pierna / torso + correr / pierna. */
 const FOCUS={
   1:["Arrancamos el sábado","Primer día: te mido, vemos cómo te mueves y practicamos los básicos con poco peso. No vienes a reventarte, vienes a hacerlo bien. Este mes lo único que te pido es no dejarlo."],
-  2:["Semana de técnica","Lunes, miércoles y sábado pesas; martes, natación suave. Cargas cómodas: que te sobren 3-4 repeticiones en cada serie, porque ahora estamos afinando cómo te mueves. Navidad cae en viernes, así que tus días no cambian."],
-  3:["Tres series en lo básico","Sentadilla, peso muerto rumano, press y remo pasan a 3 series porque ya llevas dos semanas practicándolos. Sube lo mínimo solo si completaste el rango con margen. El sábado 2, aunque vengas de Nochevieja, haz al menos la versión mínima."],
-  4:["Test de fuerza","El lunes buscamos tu peso real en los cuatro básicos, de 8 a 10 repeticiones y sin romper la técnica. Con esos números ajusto el siguiente bloque. El miércoles es Reyes: si el gimnasio cierra, haz esa sesión el jueves."]
+  2:["Torso y pierna por separado","Lunes torso, martes pierna, miércoles torso y a correr, sábado pierna. Así cada músculo trabaja dos veces por semana y cada día es más corto de pensar. Cargas cómodas: que te sobren 3-4 repeticiones, porque seguimos afinando la técnica."],
+  3:["Tres series en lo básico","Sentadilla, peso muerto rumano, press y remo pasan a 3 series porque ya llevas dos semanas practicándolos. Sube lo mínimo solo si completaste el rango con margen. Corriendo, bloques un poco más largos. El sábado 2, aunque vengas de Nochevieja, haz al menos la versión mínima."],
+  4:["Test de fuerza","El lunes buscamos tu peso real en los cuatro básicos, de 8 a 10 repeticiones y sin romper la técnica. Martes, a correr suave; miércoles, torso; sábado, pierna. El miércoles es Reyes: si el gimnasio cierra, haz esa sesión el jueves."]
 };
 const WARM_F=["5' de bici, remo o elíptica suave (RPE 3)","Movilidad de cadera, tobillo y hombro (3')","Series de aproximación del primer ejercicio: barra sola y luego una más ligera"];
-const MIN="¿Día de pereza? Versión mínima de 20-30': sentadilla, press y remo, 2 series de cada uno, y a casa. Cuenta como sesión hecha, y vale mucho más que no ir.";
-const sB=w=>w>=3?3:2;                                  // básicos: 2 series para aprender, 3 desde la semana 3
-const rB=w=>w===1?"4":"3-4";
+const WARM_T=["5' de remo o elíptica suave (RPE 3)","Movilidad de hombro y espalda alta (3')","1 serie ligera del primer ejercicio"];
+const WARM_P=["5' de bici suave (RPE 3)","Movilidad de cadera y tobillo (3')","Series de aproximación del primer ejercicio: barra sola y luego una más ligera"];
+const MIN="¿Día de pereza? Versión mínima de 20-30': sentadilla (o prensa), press con mancuernas y remo, 2 series de cada uno, y a casa. Cuenta como sesión hecha, y vale mucho más que no ir.";
 
-/* Fuerza A · sentadilla, press, remo */
-function sesA(w){const s=sB(w),pri=w===1;return{type:"fuerza",t:pri?"Primer día · medidas y técnica":"Fuerza A · cuerpo completo",dur:60,
-  goal:pri?"Antes de empezar te mido peso y cintura y miramos tu movilidad (apúntalo en Progreso → Medidas). Después, técnica de los básicos con poco peso: hoy importa cómo se mueve la barra, no cuánto pesa.":"Piernas, pecho y espalda: los ejercicios que más músculo mueven, y los que más te van a cambiar el cuerpo.",
+/* Primer día · sábado 19 · cuerpo completo para aprender los básicos */
+function sesA(w){const s=2;return{type:"fuerza",t:"Primer día · medidas y técnica",dur:60,
+  goal:"Antes de empezar te mido peso y cintura y miramos tu movilidad (apúntalo en Progreso → Medidas). Después, técnica de los básicos con poco peso: hoy importa cómo se mueve la barra, no cuánto pesa.",
   warm:WARM_F,cool:["3' andando suave","Estira cadera y pecho"],
-  after:(pri?"":MIN+" ")+"Mete proteína en tu siguiente comida."+(w===1||w===4?" Mañana domingo, check-in.":""),
+  after:"Desde el lunes ya no haces todo el cuerpo cada día: torso y pierna por separado. Mete proteína en tu siguiente comida. Mañana domingo, check-in.",
   ex:[
-  {n:"Sentadilla con barra",sets:s,lo:8,hi:10,rir:rB(w),rirMin:3,rest:150,inc:2.5,incTxt:"2,5 kg (1,25 por lado)",how:"Barra sobre la parte alta de la espalda, pies a la anchura de los hombros. Baja con el pecho arriba y las rodillas en la línea de los pies, hasta donde mantengas la espalda neutra. Misma profundidad en todas.",alt:"Sentadilla goblet"},
-  {n:"Press con mancuernas en banco",sets:s,lo:8,hi:10,rir:rB(w),rirMin:3,rest:120,inc:2,incTxt:"la siguiente mancuerna",how:"Escápulas juntas y atrás, pies firmes en el suelo. Baja las mancuernas con control hasta la altura del pecho. Nada de banca libre, como pediste.",alt:"Press en máquina"},
-  {n:"Remo con mancuerna",sets:s,lo:8,hi:10,rir:rB(w),rirMin:3,rest:90,inc:2,incTxt:"la siguiente mancuerna",how:"Mano y rodilla en el banco, espalda recta. Lleva el codo hacia la cadera sin girar el tronco. Mismas repeticiones con los dos brazos.",alt:"Remo en máquina"},
-  {n:"Elevaciones laterales",sets:2,lo:12,hi:15,rir:"2-3",rirMin:2,rest:60,inc:1,incTxt:"la siguiente mancuerna",how:"Codos un poco doblados. Sube hasta la altura de los hombros, sin balancearte. Peso ligero: aquí manda la técnica.",alt:"Elevaciones laterales en polea"},
-  {n:"Plancha frontal",sets:2,time:"30-40\"",rest:45,how:"Cuerpo en línea recta, abdomen y glúteos apretados. Respira con normalidad.",alt:"Con las rodillas apoyadas"}]}}
+  {n:"Sentadilla con barra",sets:s,lo:8,hi:10,rir:"4",rirMin:3,rest:150,inc:2.5,incTxt:"2,5 kg (1,25 por lado)",how:"Barra sobre la parte alta de la espalda, pies a la anchura de los hombros. Baja con el pecho arriba y las rodillas en la línea de los pies, hasta donde mantengas la espalda neutra. Misma profundidad en todas.",alt:"Sentadilla goblet"},
+  {n:"Peso muerto rumano con barra",sets:s,lo:8,hi:10,rir:"4",rirMin:3,rest:150,inc:5,incTxt:"5 kg (2,5 por lado)",how:"Rodillas un poco dobladas y fijas. Lleva la cadera atrás con la barra pegada a las piernas y la espalda neutra. Baja hasta notar tensión detrás del muslo y sube apretando glúteos.",alt:"Peso muerto rumano con mancuernas"},
+  {n:"Press con mancuernas en banco",sets:s,lo:8,hi:10,rir:"4",rirMin:3,rest:120,inc:2,incTxt:"la siguiente mancuerna",how:"Escápulas juntas y atrás, pies firmes en el suelo. Baja las mancuernas con control hasta la altura del pecho. Nada de banca libre, como pediste.",alt:"Press en máquina"},
+  {n:"Remo con mancuerna",sets:s,lo:8,hi:10,rir:"4",rirMin:3,rest:90,inc:2,incTxt:"la siguiente mancuerna",how:"Mano y rodilla en el banco, espalda recta. Lleva el codo hacia la cadera sin girar el tronco. Mismas repeticiones con los dos brazos.",alt:"Remo en máquina"}]}}
 
-/* Fuerza B · bisagra, tracción, una pierna, hombro */
-function sesB(w){const s=sB(w);return{type:"fuerza",t:"Fuerza B · cuerpo completo",dur:60,
-  goal:"Espalda, parte de atrás de las piernas y hombros. El peso muerto rumano es el que más técnica pide: sin prisa.",
-  warm:WARM_F,cool:["3' andando suave","Estira isquios y espalda"],
+/* Torso A · lunes */
+function torsoA(w){const s=w>=3?3:2;return{type:"fuerza",t:"Torso A · pecho, espalda y hombro",dur:60,
+  goal:"Hoy solo tren superior: así cada día lo dedicas a una zona y le puedes meter más trabajo.",
+  warm:WARM_T,cool:["3' andando suave","Estira pecho y hombros"],
   after:MIN+" Mete proteína en tu siguiente comida.",
   ex:[
-  {n:"Peso muerto rumano con barra",sets:s,lo:8,hi:10,rir:rB(w),rirMin:3,rest:150,inc:5,incTxt:"5 kg (2,5 por lado)",how:"Rodillas un poco dobladas y fijas. Lleva la cadera atrás con la barra pegada a las piernas y la espalda neutra. Baja hasta notar tensión detrás del muslo y sube apretando glúteos.",alt:"Peso muerto rumano con mancuernas"},
-  {n:"Jalón al pecho",sets:s,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho arriba. Tira llevando los codos hacia abajo y atrás, sin balancearte.",alt:"Dominadas asistidas"},
-  {n:"Zancada atrás con mancuernas",sets:2,lo:8,hi:10,rir:"2-3",rirMin:2,rest:90,inc:2,incTxt:"la siguiente mancuerna",how:"Paso largo hacia atrás y baja la rodilla de atrás casi al suelo. Empuja con la pierna de delante para volver. Repeticiones por pierna.",alt:"Subida al cajón"},
+  {n:"Press con mancuernas en banco",sets:s,lo:8,hi:10,rir:"3-4",rirMin:3,rest:120,inc:2,incTxt:"la siguiente mancuerna",how:"Escápulas juntas y atrás, pies firmes en el suelo. Baja las mancuernas con control hasta la altura del pecho. Nada de banca libre, como pediste.",alt:"Press en máquina"},
+  {n:"Remo con mancuerna",sets:s,lo:8,hi:10,rir:"3-4",rirMin:3,rest:90,inc:2,incTxt:"la siguiente mancuerna",how:"Mano y rodilla en el banco, espalda recta. Lleva el codo hacia la cadera sin girar el tronco. Mismas repeticiones con los dos brazos.",alt:"Remo en máquina"},
   {n:"Press militar con mancuernas sentado",sets:2,lo:8,hi:10,rir:"2-3",rirMin:2,rest:90,inc:2,incTxt:"la siguiente mancuerna",how:"Respaldo casi vertical. Sube las mancuernas por encima de la cabeza sin arquear la zona lumbar.",alt:"Press de hombro en máquina"},
-  {n:"Pallof press",sets:2,reps:"10 / lado",rest:45,how:"Polea a la altura del pecho. Empuja al frente sin que el tronco gire.",alt:"Con banda elástica"}]}}
+  {n:"Jalón al pecho",sets:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho arriba. Tira llevando los codos hacia abajo y atrás, sin balancearte.",alt:"Dominadas asistidas"},
+  {n:"Elevaciones laterales",sets:2,lo:12,hi:15,rir:"2-3",rirMin:2,rest:60,inc:1,incTxt:"la siguiente mancuerna",how:"Codos un poco doblados. Sube hasta la altura de los hombros, sin balancearte. Peso ligero: aquí manda la técnica.",alt:"Elevaciones laterales en polea"}]}}
 
-/* Fuerza C · sábado · máquinas y brazos */
-function sesC(w){const s=w>=3?3:2;return{type:"fuerza",t:"Fuerza C · cuerpo completo y brazos",dur:60,
-  goal:"Más volumen con máquinas y algo de brazos. Es la sesión para disfrutar del gimnasio sin pensar tanto en la técnica.",
-  warm:["5' de bici, remo o elíptica suave (RPE 3)","Movilidad de cadera y hombro (3')","1 serie ligera de prensa"],cool:["3' andando suave","Estira lo que notes cargado"],
+/* Pierna A · martes */
+function piernaA(w){const s=w>=3?3:2;return{type:"fuerza",t:"Pierna A · sentadilla",dur:60,
+  goal:"Piernas y glúteos, empezando por la sentadilla: el ejercicio que más técnica pide del día.",
+  warm:WARM_P,cool:["3' andando suave","Estira cadera y cuádriceps"],
+  after:MIN+" Mete proteína en tu siguiente comida.",
+  ex:[
+  {n:"Sentadilla con barra",sets:s,lo:8,hi:10,rir:"3-4",rirMin:3,rest:150,inc:2.5,incTxt:"2,5 kg (1,25 por lado)",how:"Barra sobre la parte alta de la espalda, pies a la anchura de los hombros. Baja con el pecho arriba y las rodillas en la línea de los pies, hasta donde mantengas la espalda neutra. Misma profundidad en todas.",alt:"Sentadilla goblet"},
+  {n:"Hip thrust",sets:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:5,incTxt:"5 kg",how:"Espalda alta apoyada en el banco. Sube apretando glúteos, sin arquear la zona lumbar.",alt:"Puente de glúteo con peso"},
+  {n:"Zancada atrás con mancuernas",sets:2,lo:8,hi:10,rir:"2-3",rirMin:2,rest:90,inc:2,incTxt:"la siguiente mancuerna",how:"Paso largo hacia atrás y baja la rodilla de atrás casi al suelo. Empuja con la pierna de delante para volver. Repeticiones por pierna.",alt:"Subida al cajón"},
+  {n:"Plancha frontal",sets:2,time:"30-40\"",rest:45,how:"Cuerpo en línea recta, abdomen y glúteos apretados. Respira con normalidad.",alt:"Con las rodillas apoyadas"}]}}
+
+/* Torso B · miércoles + correr-andar */
+function torsoB(w){return{type:"fuerza",t:"Torso B + correr",dur:65,
+  goal:"Tren superior con máquinas y brazos, y al final tu carrera. Corremos después del torso para que las piernas lleguen frescas al día de pierna.",
+  warm:WARM_T,cool:["3' andando muy suave","Estira gemelos, cadera y pecho"],
+  after:MIN+" Si no te da tiempo a todo, prioriza la carrera y los dos primeros ejercicios.",
+  ex:[
+  {n:"Press inclinado en máquina",sets:w>=3?3:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada y escápulas atrás. Empuja sin despegar los hombros del respaldo.",alt:"Press inclinado con mancuernas"},
+  {n:"Remo en polea baja",sets:w>=3?3:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho alto. Lleva los codos atrás y junta las escápulas al final, sin echarte hacia atrás.",alt:"Remo en máquina"},
+  {n:"Curl de bíceps con mancuernas",sets:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:60,inc:2,incTxt:"la siguiente mancuerna",how:"Codos pegados al cuerpo. Sube sin balancearte y baja despacio.",alt:"Curl en polea"},
+  {n:"Extensión de tríceps en polea",sets:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:60,inc:2.5,incTxt:"1 placa",how:"Codos pegados al cuerpo. Estira los brazos del todo sin mover los hombros.",alt:"Fondos en banco"}],
+  ...correr(w)}}
+
+/* Pierna B · sábado */
+function piernaB(w){const s=w>=3?3:2;return{type:"fuerza",t:"Pierna B · peso muerto rumano",dur:60,
+  goal:"Parte de atrás de las piernas, glúteos y agarre. El peso muerto rumano, el primero y sin prisa.",
+  warm:WARM_P,cool:["3' andando suave","Estira isquios y espalda"],
   after:MIN+" Mañana domingo, check-in: 2 minutos.",
   ex:[
+  {n:"Peso muerto rumano con barra",sets:s,lo:8,hi:10,rir:"3-4",rirMin:3,rest:150,inc:5,incTxt:"5 kg (2,5 por lado)",how:"Rodillas un poco dobladas y fijas. Lleva la cadera atrás con la barra pegada a las piernas y la espalda neutra. Baja hasta notar tensión detrás del muslo y sube apretando glúteos.",alt:"Peso muerto rumano con mancuernas"},
   {n:"Prensa de piernas",sets:s,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:5,incTxt:"5 kg",how:"Pies a la anchura de la cadera. Baja hasta donde mantengas la zona lumbar apoyada.",alt:"Sentadilla goblet"},
-  {n:"Hip thrust",sets:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:5,incTxt:"5 kg",how:"Espalda alta apoyada en el banco. Sube apretando glúteos, sin arquear la zona lumbar.",alt:"Puente de glúteo con peso"},
-  {n:"Press inclinado en máquina",sets:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada y escápulas atrás. Empuja sin despegar los hombros del respaldo.",alt:"Press inclinado con mancuernas"},
-  {n:"Remo en polea baja",sets:s,lo:10,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho alto. Lleva los codos atrás y junta las escápulas al final, sin echarte hacia atrás.",alt:"Remo en máquina"},
-  {n:"Curl de bíceps con mancuernas",sets:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:60,inc:2,incTxt:"la siguiente mancuerna",how:"Codos pegados al cuerpo. Sube sin balancearte y baja despacio.",alt:"Curl en polea"},
-  {n:"Extensión de tríceps en polea",sets:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:60,inc:2.5,incTxt:"1 placa",how:"Codos pegados al cuerpo. Estira los brazos del todo sin mover los hombros.",alt:"Fondos en banco"},
-  {n:"Paseo del granjero",sets:2,reps:"30 m",rest:75,inc:2,incTxt:"2 kg por mano",kg:true,how:"Hombros abajo, tronco recto y pasos cortos. El agarre también se entrena.",alt:"Con kettlebells"}]}}
+  {n:"Curl femoral en máquina",sets:2,lo:10,hi:12,rir:"2-3",rirMin:2,rest:75,inc:2.5,incTxt:"1 placa",how:"Rodilla alineada con el eje de la máquina. Dobla las piernas sin levantar la cadera y vuelve despacio.",alt:"Curl femoral con fitball"},
+  {n:"Paseo del granjero",sets:2,reps:"30 m",rest:75,inc:2,incTxt:"2 kg por mano",kg:true,how:"Hombros abajo, tronco recto y pasos cortos. El agarre también se entrena.",alt:"Con kettlebells"},
+  {n:"Pallof press",sets:2,reps:"10 / lado",rest:45,how:"Polea a la altura del pecho. Empuja al frente sin que el tronco gire.",alt:"Con banda elástica"}]}}
 
-/* Motor · martes */
-function natacion(w){const mins={2:25,3:30,4:35}[w];return{type:"motor",t:"Natación suave + core",dur:mins+20,
-  goal:"Mover el cuerpo sin impacto entre dos días de pesas y sumar gasto sin cansarte. Todo suave: cada semana, solo 5 minutos más.",
-  warm:["3' de movilidad de hombros fuera del agua","2 largos muy suaves"],cool:["Ducha y estira suave lo que notes cargado"],
-  cardio:{mins,txt:"Natación a ritmo cómodo, con pausas en la pared cuando quieras. Si la piscina cierra por las fiestas: bici, remo o elíptica"},
-  after:"El core, al salir del agua o en casa. Si vas justo de tiempo, haz el cardio y 2 series de core.",
+/* Correr-andar: todo suave. El tiempo corriendo de cada salida sube menos de un 10 % */
+function correr(w){const iv={2:[6,120,60],3:[5,150,60],4:[4,195,60]}[w];
+  return{intervals:iv,ivCfg:{lbl:"Correr-andar · cinta o en la calle",on:"corriendo suave (RPE 3-4)",off:"andando entre bloques",kOn:"Corriendo: puedes hablar en frases",kOff:"Andando"}}}
+function carrera(w){return{type:"motor",t:"Correr-andar + core",dur:40,
+  goal:"Tu carrera de la semana sin pesas antes: el lunes fue el test y hoy toca soltar. Suave de principio a fin.",
+  warm:["5' andando a buen paso","Movilidad de tobillo y cadera"],cool:["5' andando","Estira gemelos y cadera"],
+  after:"Si te cuesta hablar mientras corres, ve más despacio o anda un poco más: suave es suave.",
   ex:[
-  {n:"Dead bug",sets:3,reps:"8 / lado",rest:45,how:"Zona lumbar pegada al suelo. Suelta el aire al estirar brazo y pierna contrarios.",alt:"Solo piernas"},
-  {n:"Plancha lateral",sets:3,time:"25-35\" / lado",rest:45,how:"Codo bajo el hombro y cuerpo en línea recta. Empuja el suelo con el antebrazo.",alt:"Con las rodillas apoyadas"}]}}
+  {n:"Dead bug",sets:2,reps:"8 / lado",rest:45,how:"Zona lumbar pegada al suelo. Suelta el aire al estirar brazo y pierna contrarios.",alt:"Solo piernas"},
+  {n:"Plancha lateral",sets:2,time:"25-35\" / lado",rest:45,how:"Codo bajo el hombro y cuerpo en línea recta. Empuja el suelo con el antebrazo.",alt:"Con las rodillas apoyadas"}],
+  ...correr(w)}}
 
 function testFuerza(){return{type:"test",t:"Test de fuerza y medidas",dur:75,
   goal:"Saber con qué pesos trabajas de verdad. Con estos números te hago el siguiente bloque.",
   warm:["5-10' de bici o remo suave","Movilidad de cadera, tobillo y hombro"],cool:["5' andando suave","Apunta todo antes de irte"],
-  after:"Mañana, natación suave. Nada intenso hasta el miércoles.",
+  after:"Mañana, correr-andar suave. Nada intenso hasta el miércoles.",
   tests:[
    {k:"peso",n:"Peso",u:"kg",h:"Por la mañana, tras ir al baño, en ayunas y con ropa ligera. Misma báscula siempre."},
    {k:"cintura",n:"Perímetro de cintura",u:"cm",h:"De pie, a mitad de camino entre la última costilla y el hueso de la cadera, al soltar el aire. Cinta horizontal sin apretar. Mide 2 veces y apunta la media."},
@@ -519,9 +541,9 @@ function testFuerza(){return{type:"test",t:"Test de fuerza y medidas",dur:75,
 
 const PLAN={
   1:{sab:sesA(1)},
-  2:{lun:sesA(2),mar:natacion(2),mie:sesB(2),sab:sesC(2)},
-  3:{lun:sesA(3),mar:natacion(3),mie:sesB(3),sab:sesC(3)},
-  4:{lun:testFuerza(),mar:natacion(4),mie:sesB(4),sab:sesA(4)}
+  2:{lun:torsoA(2),mar:piernaA(2),mie:torsoB(2),sab:piernaB(2)},
+  3:{lun:torsoA(3),mar:piernaA(3),mie:torsoB(3),sab:piernaB(3)},
+  4:{lun:testFuerza(),mar:carrera(4),mie:torsoA(4),sab:piernaB(4)}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
 
@@ -622,10 +644,10 @@ function dayCard(w,d,s){
   if(s.cardio)b+=`<p class="sub">Cardio suave</p><div class="cardio"><div class="top"><b>${s.cardio.mins}'</b><span>${esc(s.cardio.txt)} · RPE 3-4</span></div>
      <p class="note" style="color:var(--ink)">Puedes hablar en frases completas. Si no puedes, baja el ritmo.</p></div>`;
   if(s.ex){b+=`<p class="sub">Ejercicios</p>`;b+=s.ex.map((e,i)=>exCard(w,id,e,i)).join("")}
-  if(s.intervals){const [n,on,off]=s.intervals;const segs=[];for(let i=0;i<n;i++){segs.push(`<i class="h" style="flex:${on}"></i>`);if(i<n-1)segs.push(`<i class="e" style="flex:${off}"></i>`)}
-    b+=`<p class="sub">Intervalos · bici o elíptica</p><div class="cardio"><div class="top"><b>${n} × ${tdur(on)}</b><span>moderado (RPE 6) · ${tdur(off)} suave entre bloques</span></div>
+  if(s.intervals){const [n,on,off]=s.intervals,C=s.ivCfg||{};const segs=[];for(let i=0;i<n;i++){segs.push(`<i class="h" style="flex:${on}"></i>`);if(i<n-1)segs.push(`<i class="e" style="flex:${off}"></i>`)}
+    b+=`<p class="sub">${esc(C.lbl||"Intervalos · bici o elíptica")}</p><div class="cardio"><div class="top"><b>${n} × ${tdur(on)}</b><span>${esc(C.on||"moderado (RPE 6)")} · ${tdur(off)} ${esc(C.off||"suave entre bloques")}</span></div>
      <div class="ibar" aria-hidden="true">${segs.join("")}</div>
-     <div class="ckey"><span><i style="background:var(--pink-ink)"></i>Moderado: frases cortas</span><span><i style="background:var(--pink)"></i>Suave</span></div>
+     <div class="ckey"><span><i style="background:var(--pink-ink)"></i>${esc(C.kOn||"Moderado: frases cortas")}</span><span><i style="background:var(--pink)"></i>${esc(C.kOff||"Suave")}</span></div>
      <button class="restbtn" type="button" style="margin-left:0;align-self:flex-start" data-iv="${n},${on},${off}">${IC.timer} Empezar intervalos</button></div>`}
   if(s.easyEnd)b+=`<p class="sub">Final</p><div class="cardio"><div class="top"><b>${s.easyEnd}'</b><span>bici o elíptica suave · RPE 3</span></div></div>`;
   if(s.tests)b+=testBlock(id,s);
@@ -733,7 +755,7 @@ function renderGuia(){
     h+=`<div class="card"><p class="eyebrow">Test del habla</p><h2>A qué ritmo vas</h2>
       <div class="zones">
         <div class="zone" style="background:var(--blue-soft)"><b>Suave</b><p>Hablas en frases completas<small>RPE 2-4 · la mayor parte de tu cardio</small></p></div>
-        <div class="zone" style="background:var(--pink-soft)"><b>Moderado</b><p>Solo frases cortas<small>RPE 5-7 · tus intervalos</small></p></div>
+        <div class="zone" style="background:var(--pink-soft)"><b>Moderado</b><p>Solo frases cortas<small>RPE 5-7</small></p></div>
         <div class="zone" style="background:var(--bad-soft)"><b>Intenso</b><p>Solo palabras sueltas<small>RPE 8-10 · aún no lo trabajamos</small></p></div>
       </div></div>
     <div class="card"><p class="eyebrow">Por qué casi todo suave</p><h2>La base aguanta lo demás</h2>
@@ -1019,10 +1041,10 @@ function renderProgreso(){
   }
   if(s==="informe")h+=renderInforme();
   if(s==="motor"){
-    const mins=[];for(let w=1;w<=NW;w++)for(const dd of DAYS(w)){const x=PLAN[w][dd];if(x.type==="motor"&&S.ses[sid(w,dd)]?.done)mins.push(x.cardio.mins)}
-    h+=`<div class="card"><p class="eyebrow">Motor</p><h2>Tu natación</h2>
-      <div class="wsum"><div><b>${mins.length}</b><span>sesiones</span></div><div><b>${mins.reduce((a,b)=>a+b,0)}'</b><span>minutos</span></div></div>
-      <p class="note">Este bloque no hacemos test de resistencia: la seguimos con tus martes de natación, siempre a ritmo suave. Cuando quieras medirla, te pongo un test.</p></div>`;
+    const mins=[];for(let w=1;w<=NW;w++)for(const dd of DAYS(w)){const x=PLAN[w][dd];if(x.intervals&&S.ses[sid(w,dd)]?.done){const [n,on]=x.intervals;mins.push(n*on/60)}}
+    h+=`<div class="card"><p class="eyebrow">Motor</p><h2>Tu carrera</h2>
+      <div class="wsum"><div><b>${mins.length}</b><span>salidas</span></div><div><b>${nf(mins.reduce((a,b)=>a+b,0))}'</b><span>corriendo</span></div></div>
+      <p class="note">Este bloque no hacemos test de resistencia: la seguimos con tu correr-andar, siempre suave. Cada semana corres un poco más seguido, sin pasarte.</p></div>`;
   }
   return h;
 }
@@ -1301,7 +1323,7 @@ function tick(){
     $("#tbox").classList.add("end");$("#tlabel").textContent="¡A por la siguiente!";setTimeout(()=>{if(Date.now()>=tEnd){$("#timer").hidden=true;lockOff()}},4000)}
 }
 function startIntervals(n,on,off){
-  const q=[];for(let i=1;i<=n;i++){q.push([on,`Bloque ${i}/${n} · moderado`]);if(i<n)q.push([off,"Suave"])}
+  const q=[];for(let i=1;i<=n;i++){q.push([on,`Bloque ${i}/${n} · corre suave`]);if(i<n)q.push([off,"Andando"])}
   const [s,l]=q.shift();ivQueue=q;runTimer(s,l);
 }
 $("#tplus").onclick=()=>{tEnd+=15000;tTot+=15};
