@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-12-22",
+  "hora": "19:00",
+  "formato": "reel",
+  "pilar": "Confianza",
+  "tema": "Navidad sin culpa: «El turrón no se paga en el gimnasio» (reel de frase con fotos del banco)",
+  "ganchos": [
+    [
+      "El turrón no se paga en el gimnasio.",
+      9,
+      "elegido (concreto, rompe un mito, sin culpa)"
+    ],
+    [
+      "En Navidad no tienes que compensar nada.",
+      8,
+      ""
+    ],
+    [
+      "Estas fiestas, entrena porque te sienta bien.",
+      7,
+      ""
+    ]
+  ],
+  "texto": "El turrón no se paga en el gimnasio 🎄\n\nEstas fiestas vas a comer distinto, dormir distinto y entrenar menos. Y no pasa nada.\n\nNo hace falta compensar al día siguiente ni hacer el doble para «quemarlo». Si te apetece moverte, que sea porque te sienta bien: un paseo largo, una sesión cortita o jugar con los primos.\n\nDisfruta de la mesa y de tu gente. En enero seguimos.\n\nMándaselo a quien ya está pensando en compensar 🫶",
+  "hashtags": [
+    "#navidad",
+    "#sinculpa",
+    "#entrenamientodefuerza",
+    "#malaga",
+    "#entrenadorapersonalmalaga"
+  ],
+  "video": "reel.mp4",
+  "portada": "portada.jpg",
+  "montaje": "reel.json (python3 instagram/reel_fotos.py)",
+  "musica": "Sin música: la pone Paula al subirlo a mano",
+  "aprobado": false,
+  "publicado": false
+}

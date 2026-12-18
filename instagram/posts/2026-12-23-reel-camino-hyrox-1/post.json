@@ -1,0 +1,39 @@
+{
+  "fecha": "2026-12-23",
+  "hora": "19:00",
+  "formato": "reel",
+  "pilar": "Confianza",
+  "tema": "Camino a HYROX · 1 (adelantado al miércoles por Nochebuena). Versión con fotos del banco; si llegan los clips, se rehace con vídeo",
+  "ganchos": [
+    [
+      "Camino a HYROX · 1",
+      8,
+      "elegido (abre la serie y se reconoce)"
+    ],
+    [
+      "Abril. Málaga. Mi primer HYROX.",
+      8,
+      ""
+    ],
+    [
+      "Me quedan 4 meses para mi primer HYROX",
+      7,
+      ""
+    ]
+  ],
+  "texto": "Camino a HYROX · 1 🏁\n\nEn abril corro mi primer HYROX, aquí en Málaga. Son 8 km corriendo, en tramos de 1 km, y entre cada tramo una estación: SkiErg, trineo, burpees, remo, farmers carry, zancadas con saco y wall balls.\n\nMe quedan unos 4 meses y os lo voy a ir contando por aquí. Lo bueno, lo duro y lo que voy aprendiendo por el camino.\n\n¿Qué estación te daría más miedo a ti? 👇",
+  "hashtags": [
+    "#hyrox",
+    "#caminoahyrox",
+    "#entrenamientohyrox",
+    "#malaga",
+    "#entrenadorapersonalmalaga"
+  ],
+  "fuente": "https://hyrox.com/the-fitness-race/ (formato 8 × 1 km + 8 estaciones)",
+  "video": "reel.mp4",
+  "portada": "portada.jpg",
+  "montaje": "reel.json (python3 instagram/reel_fotos.py)",
+  "musica": "Sin música: la pone Paula al subirlo a mano",
+  "aprobado": false,
+  "publicado": false
+}

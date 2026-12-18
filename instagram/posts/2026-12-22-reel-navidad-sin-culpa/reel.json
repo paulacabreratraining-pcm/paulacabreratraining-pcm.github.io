@@ -1,0 +1,10 @@
+{
+ "fijo": [["El turrón no se paga", 76], ["en el gimnasio.", 76]],
+ "fijo_y": 300,
+ "fotos": [
+  {"f": "fotos-paula/2026-12-acantilado-mirando-al-lado.jpg", "pos": 0.5, "dur": 3.4},
+  {"f": "fotos-paula/2026-12-rocas-sentada.jpg", "pos": 0.5, "dur": 3.4},
+  {"f": "fotos-paula/2026-12-atardecer-de-espaldas.jpg", "pos": 0.4, "dur": 3.4},
+  {"f": "fotos-paula/2026-12-playa-atardecer-selfie.jpg", "pos": 0.5, "dur": 3.8}
+ ]
+}
