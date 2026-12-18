@@ -3,25 +3,25 @@
   "hora": "19:00",
   "formato": "reel",
   "pilar": "Confianza",
-  "tema": "Navidad sin culpa: «El turrón no se paga en el gimnasio» (reel de frase con fotos del banco)",
+  "tema": "Navidad sin culpa en formato tendencia «Cosas que ya no hago en Navidad:» (una por foto, fotos del banco). Cambiado a petición de Paula el 18/12",
   "ganchos": [
     [
-      "El turrón no se paga en el gimnasio.",
+      "Cosas que ya no hago en Navidad:",
       9,
-      "elegido (concreto, rompe un mito, sin culpa)"
+      "elegido (formato tendencia reconocible, sin culpa)"
     ],
     [
-      "En Navidad no tienes que compensar nada.",
-      8,
+      "Cosas que dejé de hacer al ser entrenadora",
+      7,
       ""
     ],
     [
-      "Estas fiestas, entrena porque te sienta bien.",
+      "Navidad de entrenadora: lo que ya no hago",
       7,
       ""
     ]
   ],
-  "texto": "El turrón no se paga en el gimnasio 🎄\n\nEstas fiestas vas a comer distinto, dormir distinto y entrenar menos. Y no pasa nada.\n\nNo hace falta compensar al día siguiente ni hacer el doble para «quemarlo». Si te apetece moverte, que sea porque te sienta bien: un paseo largo, una sesión cortita o jugar con los primos.\n\nDisfruta de la mesa y de tu gente. En enero seguimos.\n\nMándaselo a quien ya está pensando en compensar 🫶",
+  "texto": "Cosas que ya no hago en Navidad 🎄\n\nAntes me pasaba las fiestas pensando en cómo «compensar» cada comida. Ahora sé que unos días comiendo distinto y entrenando menos no deshacen nada.\n\nSi te apetece moverte, que sea porque te sienta bien: un paseo largo, una sesión cortita o jugar con los primos.\n\n¿Cuál de estas has hecho tú alguna vez? 👇\n\nMándaselo a quien ya está pensando en compensar 🫶",
   "hashtags": [
     "#navidad",
     "#sinculpa",
@@ -32,7 +32,7 @@
   "video": "reel.mp4",
   "portada": "portada.jpg",
   "montaje": "reel.json (python3 instagram/reel_fotos.py)",
-  "musica": "Sin música: la pone Paula al subirlo a mano",
+  "musica": "Sin música: Paula pone al subirlo un audio de tendencia que le guste",
   "aprobado": false,
   "publicado": false
 }
