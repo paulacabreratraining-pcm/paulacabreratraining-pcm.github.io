@@ -30,9 +30,9 @@ BO, ME = 'InterDisplay-Bold.otf', 'InterDisplay-Medium.otf'
 S = [
  ('2026-12-playa-brazo-arriba.jpg', 0.5, [('Esta Navidad', BO, 92), ('voy a…', BO, 92), ('(sin culpa)', ME, 48)], 150),
  ('2026-12-acantilado-riendo.jpg', 0.5, [('Repetir postre', BO, 72), ('si me apetece.', ME, 50)], 1040),
- ('2026-12-playa-cueva.jpg', 0.5, [('Saltarme algún entreno', BO, 68), ('sin hacer el doble después.', ME, 46)], 1040),
+ ('2026-12-playa-cueva.jpg', 0.5, [('Entrenar si me apetece,', BO, 68), ('y si no, tampoco pasa nada.', ME, 46)], 1040),
  ('2026-12-rocas-sentada.jpg', 0.5, [('Moverme porque me sienta bien,', BO, 58), ('no para quemar nada.', ME, 46)], 1040),
- ('2026-12-acantilado-mirando-al-lado.jpg', 0.5, [('Dormir más', BO, 72), ('y descansar de verdad.', ME, 50)], 1040),
+ ('2026-12-acantilado-mirando-al-lado.jpg', 0.5, [('Apuntarme a todos los planes.', BO, 62), ('Los de sofá, también.', ME, 50)], 1040),
  ('2026-12-atardecer-de-espaldas.jpg', 0.4, [('Disfrutar de la mesa', BO, 72), ('y de mi gente.', ME, 50)], 1040),
  ('2026-12-playa-atardecer-selfie.jpg', 0.5, [('Y en enero, seguimos.', BO, 72), ('Guárdalo para estas fiestas', ME, 46)], 1040),
 ]
