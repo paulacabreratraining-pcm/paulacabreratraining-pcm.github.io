@@ -1,0 +1,53 @@
+{
+  "fecha": "2026-12-22",
+  "hora": "19:00",
+  "formato": "carrusel",
+  "pilar": "Confianza",
+  "tema": "Navidad sin culpa: «Esta Navidad voy a… (sin culpa)», una frase por foto. Carrusel con fotos del banco (cambiado de reel a carrusel a petición de Paula el 19/12)",
+  "ganchos": [
+    [
+      "Esta Navidad voy a… (sin culpa)",
+      8,
+      "elegido (deja la frase abierta para deslizar)"
+    ],
+    [
+      "Cosas que sí voy a hacer estas fiestas",
+      7,
+      ""
+    ],
+    [
+      "Mi Navidad de entrenadora, sin culpa",
+      7,
+      ""
+    ]
+  ],
+  "texto": "Esta Navidad voy a… 🎄\n\nRepetir postre, saltarme algún entreno, dormir más y estar con mi gente. Sin culpa y sin compensar después.\n\nUnos días comiendo distinto y entrenando menos no deshacen todo lo que llevas hecho. Si te apetece moverte, que sea porque te sienta bien.\n\n¿Qué vas a hacer tú estas fiestas? 👇\n\nMándaselo a quien ya está pensando en compensar 🫶",
+  "hashtags": [
+    "#navidad",
+    "#sinculpa",
+    "#entrenamientodefuerza",
+    "#malaga",
+    "#entrenadorapersonalmalaga"
+  ],
+  "aprobado": false,
+  "publicado": false,
+  "diapositivas": [
+    "Esta Navidad voy a… (sin culpa)",
+    "Repetir postre / si me apetece.",
+    "Saltarme algún entreno / sin hacer el doble después.",
+    "Moverme porque me sienta bien, / no para quemar nada.",
+    "Dormir más / y descansar de verdad.",
+    "Disfrutar de la mesa / y de mi gente.",
+    "Y en enero, seguimos. / Guárdalo para estas fiestas"
+  ],
+  "slides": [
+    "slide-1.jpg",
+    "slide-2.jpg",
+    "slide-3.jpg",
+    "slide-4.jpg",
+    "slide-5.jpg",
+    "slide-6.jpg",
+    "slide-7.jpg"
+  ],
+  "montaje": "render.py (fotos de fotos-paula/, letra tipo diario)"
+}
