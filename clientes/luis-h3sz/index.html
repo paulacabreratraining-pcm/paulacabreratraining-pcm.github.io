@@ -454,7 +454,7 @@ const FOCUS={
   1:["Bloque 2: un poco más de esfuerzo","¡Empezamos el bloque 2, Luis! Como el jueves te vas de viaje, esta semana entrenas lunes, martes y miércoles. Ahora termina cada serie sintiendo que te quedan 2 o 3 repeticiones, no 4: un poquito más de esfuerzo, porque ya te mueves mejor. El jueves estrenas la Fuerza B en el gimnasio. Y tus paseos ya cuentan como entreno: 2 a la semana, tranquilos."],
   2:["Toca subir","¡Primera semana del bloque redonda, Luis! Llegaste a 12 repeticiones en todo con 2-3 en la recámara, así que esta semana subes un poco el peso en cada ejercicio: la app te dice cuánto. Al subir, lo normal es que vuelvas a hacer unas 8-10, y desde ahí vuelves a sumar. Como el martes es festivo, entrenas miércoles, jueves y viernes. Y los paseos, tranquilos: que puedas ir charlando."],
   3:["Paso a paso","¡Otra semana en verde, Luis! Volviste a llegar a 12 en todo, así que esta semana subes otra vez un poquito: la app te dice cuánto. Como te vas a Almería, entrenas lunes, miércoles y jueves. Si el miércoles no tienes piscina, cámbiala por un paseo tranquilo de 45 minutos. Y en el agua, de verdad suave: 1 largo y 30 segundos de pausa, sin contar largos. ¡Los paseos tranquilos de esta semana, de 10!"],
-  4:["Semana de Navidad","Semana de fiestas, ¡disfrútala! Si el jueves 24 no puedes, haz la Fuerza A el lunes 22 y la Fuerza B el miércoles 23, y cambia la piscina por un paseo tranquilo. Y si un día solo tienes 20 minutos, haz la sesión mínima: mejor eso que nada."]
+  4:["Navidad en casa","¡Tercera semana en verde, Luis! Esta semana, como no puedes ir al gimnasio, haces las dos sesiones de fuerza en casa: el lunes la A y el miércoles la B, y así el 24 lo tienes libre. Con tus mancuernas, las tobilleras y la colchoneta: baja despacio y para con 2-3 en la recámara. Y un aviso importante: en los paseos y en el monte, que siempre puedas hablar con frases cortas. En las subidas, más despacio y con paradas. Nunca llegues a un 8 o un 9 de esfuerzo. ¡Feliz Navidad!"]
 };
 const WARM_F=["5' de bici o elíptica suave (RPE 3)","Movilidad de cadera, tobillo, espalda alta y hombro (3')","1 serie ligera de cada ejercicio principal"];
 const RESP="Respira en cada repetición: suelta el aire al hacer fuerza y nunca aguantes la respiración.";
@@ -518,6 +518,19 @@ function testMilla(){return{type:"test",t:"Test de la milla",dur:35,
    {k:"milla_fc",n:"Pulsaciones al terminar",u:"ppm",h:"Las del reloj justo al cruzar la meta."}]}}
 
 /* Fuerza B en casa: 2 tobilleras lastradas, 2 mancuernas de 2 kg y colchoneta */
+/* Fuerza A en casa: 2 tobilleras lastradas, 2 mancuernas de 2 kg, colchoneta, silla y escalón */
+function sesCasaA(w){return{type:"fuerza",t:"Fuerza A · en casa",dur:40,
+  goal:"Agacharte, empujar y levantarte del suelo con lo que tienes en casa. Con poco peso, el esfuerzo lo pones bajando despacio.",
+  warm:["5' andando por casa o subiendo y bajando un escalón","Movilidad de cadera, tobillo y hombros (3')"],cool:["Estira suave en la colchoneta"],
+  after:RESP+" Con poco peso, para cuando te queden 2-3 repeticiones. Si un día no te da tiempo, haz la sesión mínima.",
+  ex:[
+  {n:"Sentadilla a la silla",sets:3,reps:"12-15",rir:"2-3",rest:60,how:"Una mancuerna en cada mano. Siéntate en la silla bajando en 3 segundos, aguanta 1 segundo sin dejarte caer y levántate sin impulso. Si te resulta fácil, usa una silla más baja.",alt:"Con las manos en las rodillas para ayudarte"},
+  {n:"Zancada atrás con apoyo",sets:3,reps:"8-10 / pierna",rir:"2-3",rest:60,how:"Agarrado al respaldo de una silla firme. Da un paso atrás, baja la rodilla de atrás hacia el suelo sin tocarlo y vuelve empujando con la pierna de delante.",alt:"Paso atrás más corto, bajando menos"},
+  {n:"Flexiones inclinadas",sets:3,reps:"8-12",rir:"2-3",rest:60,how:"Manos en una mesa o encimera firme, cuerpo recto de la cabeza a los pies. Baja el pecho hacia el borde y empuja. Cuanto más baja la superficie, más difícil.",alt:"Contra la pared"},
+  {n:"Remo con mancuerna apoyado en una silla",sets:3,reps:"12-15 / brazo",rir:"2-3",rest:60,how:"Mano y rodilla apoyadas en la silla. Coge las dos mancuernas juntas con la otra mano y tira hacia la cadera. Junta la escápula y aguanta 2 segundos arriba.",alt:"Con una tobillera lastrada en la mano"},
+  {n:"Puente de glúteo a una pierna",sets:3,reps:"8-12 / pierna",rir:"2-3",rest:60,how:"Tumbado en la colchoneta, un pie apoyado y la otra pierna estirada. Sube apretando el glúteo, aguanta 1 segundo y baja despacio.",alt:"Con las dos piernas y las tobilleras sobre la cadera"},
+  {n:"Levantarse del suelo",sets:3,reps:"3-5",rest:60,how:"Desde la colchoneta, levántate sin prisa apoyando una sola mano; si te sale fácil, ninguna.",alt:"Apoyando una mano en una silla"}]}}
+
 function sesCasa(w){return{type:"fuerza",t:"Fuerza B · en casa",dur:45,
   goal:"La misma idea que la Fuerza B del gimnasio, con lo que tienes en casa: cadera, piernas y espalda para recoger cosas y levantarte del suelo sin esfuerzo.",
   warm:["5' andando por casa o subiendo y bajando un escalón","Movilidad de cadera, tobillo y hombros (3')"],cool:["Estira suave en la colchoneta"],
@@ -535,7 +548,7 @@ const PLAN={
   1:{lun:sesA(1),mar:sesNat(1),mie:sesC(1)},   // jueves 3 de viaje: lunes, martes y miércoles
   2:{mie:sesA(2),jue:sesNat(2),vie:sesC(2)},   // martes 8 festivo: miércoles, jueves y viernes
   3:{lun:sesA(3),mie:sesNat(3),jue:sesC(3)},   // martes y miércoles en Almería: lunes Fuerza A, miércoles natación, jueves Fuerza B
-  4:{mar:sesA(4),mie:sesNat(4),jue:sesC(4)}
+  4:{lun:sesCasaA(4),mie:sesCasa(4)}   // Navidad: sin gimnasio, las dos sesiones en casa (lunes 21 y miércoles 23)
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
 
