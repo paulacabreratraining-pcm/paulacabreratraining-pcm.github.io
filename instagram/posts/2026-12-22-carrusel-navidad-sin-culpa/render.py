@@ -28,13 +28,13 @@ def pie(im, n):
     sombra(im, lay, (5,))
 BO, ME = 'InterDisplay-Bold.otf', 'InterDisplay-Medium.otf'
 S = [
- ('2026-12-playa-brazo-arriba.jpg', 0.5, [('Esta Navidad', BO, 92), ('voy a…', BO, 92), ('(sin culpa)', ME, 48)], 150),
- ('2026-12-acantilado-riendo.jpg', 0.5, [('Repetir postre', BO, 72), ('si me apetece.', ME, 50)], 1040),
- ('2026-12-playa-cueva.jpg', 0.5, [('Entrenar si me apetece,', BO, 68), ('y si no, tampoco pasa nada.', ME, 46)], 1040),
- ('2026-12-rocas-sentada.jpg', 0.5, [('Moverme porque me sienta bien,', BO, 58), ('no para quemar nada.', ME, 46)], 1040),
- ('2026-12-acantilado-mirando-al-lado.jpg', 0.5, [('Apuntarme a todos los planes.', BO, 62), ('Los de sofá, también.', ME, 50)], 1040),
- ('2026-12-atardecer-de-espaldas.jpg', 0.4, [('Disfrutar de la mesa', BO, 72), ('y de mi gente.', ME, 50)], 1040),
- ('2026-12-playa-atardecer-selfie.jpg', 0.5, [('Y en enero, seguimos.', BO, 72), ('Guárdalo para estas fiestas', ME, 46)], 1040),
+ ('2026-12-playa-brazo-arriba.jpg', 0.5, [('Lo que me gustaría', BO, 84), ('que supieras', BO, 84), ('estas fiestas', ME, 52)], 150),
+ ('2026-12-acantilado-riendo.jpg', 0.5, [('Una cena no deshace', BO, 72), ('meses de trabajo.', BO, 72)], 1010),
+ ('2026-12-playa-cueva.jpg', 0.5, [('Descansar también', BO, 72), ('es parte del plan.', BO, 72)], 1010),
+ ('2026-12-rocas-sentada.jpg', 0.5, [('No tienes que', BO, 72), ('ganarte la comida.', BO, 72)], 1010),
+ ('2026-12-acantilado-mirando-al-lado.jpg', 0.5, [('Enero no es', BO, 72), ('para castigarte.', BO, 72)], 1010),
+ ('2026-12-atardecer-de-espaldas.jpg', 0.4, [('Disfruta.', BO, 72), ('Seguimos cuando vuelvas.', BO, 64)], 1010),
+ ('2026-12-playa-atardecer-selfie.jpg', 0.5, [('Guárdalo para estas fiestas', BO, 62), ('y mándaselo a quien lo necesite', ME, 44)], 1030),
 ]
 ims = []
 for i, (f, pos, lineas, y) in enumerate(S, 1):
