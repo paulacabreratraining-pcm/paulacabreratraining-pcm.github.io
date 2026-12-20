@@ -452,7 +452,7 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 /* ================= Plan · 4 semanas · fase Base ================= */
 const FOCUS={
   1:["Empieza el bloque 2","Mismas sesiones que ya conoces, con 3 series desde el principio. Lo nuevo: 6.000 pasos al día y, en cada máquina, qué hacer si está ocupada, para que no te quedes sin entrenar. En cada ejercicio te digo con qué peso empezar."],
-  2:["Semana de Navidad","Con las fiestas, si algún día de fuerza no te cuadra, escríbemelo y lo movemos. Si no hay aquagym, sal a caminar 30 minutos: cuenta igual y te suma pasos."],
+  2:["Semana de Navidad","Con las fiestas, si algún día de fuerza no te cuadra, escríbemelo y lo movemos. Si no hay aquagym o no puedes mojarte, sal a caminar 30 minutos: cuenta igual y te suma pasos. Y si se te juntan las sesiones, nunca dos días de fuerza seguidos: mejor deja una para la semana siguiente."],
   3:["Fin de año en marcha","Seguimos con lo mismo. Intenta que los días de fiesta no bajen de 6.000 pasos: un paseo después de comer ayuda mucho."],
   4:["Cerramos el bloque","Última semana del bloque. Si algún peso ya te sale con las repeticiones completas, la app te dirá que subas. Al terminar, quedamos para tu valoración presencial."]
 };
@@ -489,7 +489,7 @@ function sesA(w,last){const s=3;return arranque(w,{type:"fuerza",t:"Fuerza A · 
   {n:"Press de pecho en máquina",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada y asas a la altura del pecho. Empuja soltando el aire y vuelve despacio.",alt:"Flexiones en la pared, 10-12 repeticiones"},
   {n:"Remo sentado en máquina",sets:s,lo:10,hi:12,rir:"3-4",rirMin:3,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho apoyado en el respaldo. Lleva los codos hacia atrás y junta las escápulas al final, sin encoger los hombros.",alt:"Remo en polea baja sentada (Seated cable row), con el mismo peso"},
   {n:"Abductores en máquina",sets:s,lo:12,hi:15,rir:"2-3",rirMin:2,rest:60,inc:2.5,incTxt:"1 placa",how:"Espalda apoyada. Abre las piernas con control y vuelve despacio, sin dejar que el peso caiga de golpe.",alt:"Abducción sentada en un banco con una goma por encima de las rodillas, 15 repeticiones"},
-  {n:"Pallof press en polea",sets:s,reps:"10 / lado",rest:45,how:"De pie, de lado a la polea y con el asa pegada al pecho. Empuja al frente sin que el tronco gire y suelta el aire al empujar.",alt:"Con una goma enganchada a la espaldera"}]})}
+  {n:"Pallof press en polea",sets:s,lo:10,hi:12,rir:"2-3",rirMin:2,rest:45,inc:2.5,incTxt:"la placa más pequeña",how:"Repeticiones por lado; apunta el peso de la polea. De pie, de lado a la polea y con el asa pegada al pecho. Empuja al frente sin que el tronco gire y suelta el aire al empujar.",alt:"Con una goma enganchada a la espaldera"}]})}
 
 function sesB(w,last){const s=3;return arranque(w,{type:"fuerza",t:"Fuerza B · glúteos y espalda",dur:55,
   goal:"Glúteos, parte de atrás de las piernas y espalda: lo que te sostiene y te ayuda a agacharte y levantarte con facilidad. Si una máquina está ocupada, en cada ejercicio tienes qué hacer en su lugar. Al cambiar de máquina, levántate despacio.",
