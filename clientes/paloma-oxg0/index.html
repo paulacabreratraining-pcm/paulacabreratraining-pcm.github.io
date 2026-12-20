@@ -403,7 +403,7 @@ const today=new Date();today.setHours(0,0,0,0);
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const fmt=d=>d.toLocaleDateString("es-ES",{day:"numeric",month:"short"}).replace(".","");
 const dateOf=(w,d)=>{const x=new Date(START);x.setDate(x.getDate()+7*(w-1)+OFF[d]);return x};
-const NW=4;
+const NW=6;
 let week=Math.min(Math.max(1,Math.floor((today-START)/(7*864e5))+1||1),NW);
 const WEEK_HOY=week;
 let tab="semana";
@@ -463,7 +463,9 @@ const FOCUS={
   1:["Empezamos con calma","Dos series de cada ejercicio y cargas muy cómodas: termina cada serie sintiendo que podías hacer 3 o 4 más. Espalda neutra en todo y suelta el aire al hacer el esfuerzo. Lunes y miércoles, tu pilates: márcalo como hecho, que cuenta igual."],
   2:["Repetimos y sumamos un paseo","Esta semana cambiamos el orden: el martes hacemos juntas en el gimnasio la sesión B, la que hiciste en casa, y el viernes haces la A en casa. Mismos ejercicios y 2 series, para que la técnica te salga sola. Si la semana pasada te sobraban más de 4 repeticiones, sube un poco la carga. Añadimos un paseo en llano el domingo: caminar es de lo que mejor le sienta a tu espalda."],
   3:["Semana en casa","Martes y jueves entrenas en casa con tus pesas de agua y la kettlebell. Esta semana no subimos nada: mismas series, mismos minutos de paseo. Primero quiero que tu espalda esté tranquila, y luego subimos con seguridad."],
-  4:["Semana de valoración","El martes por la mañana te mides en casa y me mandas los vídeos de movilidad, y por la tarde hacemos juntas el test de fuerza. El jueves, sesión suave. El sábado repites la caminata cómoda para ver cómo responde tu espalda. Con todo esto preparo tu siguiente mes."]
+  4:["Semana de descanso","Esta semana estuviste mala y no entrenaste. No pasa nada: descansar cuando toca también es cuidarte. Lo que hiciste las semanas anteriores no se pierde."],
+  5:["Volvemos con calma","Semana de vuelta después de estar mala, y además es Navidad. Dos sesiones suaves, con 2 series y cargas cómodas: termina cada serie sintiendo que podrías hacer 3 o 4 más. Si un día no puedes por las fiestas, no lo recuperes."],
+  6:["Semana de valoración","Última semana de tu primer bloque. El martes por la mañana te mides en casa y me mandas los vídeos de movilidad, y por la tarde hacemos juntas el test de fuerza. El viernes, sesión suave, y el sábado, la caminata cómoda. Con todo esto vemos lo que has mejorado, te preparo tu informe y tu siguiente mes."]
 };
 const WARM_F=["5' andando en cinta en llano, a paso cómodo (RPE 3)","Respiración: 5 respiraciones lentas soltando el aire largo, como en pilates","Movilidad de cadera y hombros, de pie (3'), sin doblar la espalda","1 serie ligera del primer ejercicio"];
 const COOL_F=["3' andando suave","Bebe agua"];
@@ -486,7 +488,7 @@ function sesA(w){const s=w<=2?2:3,carga=w>=3;return{type:"fuerza",t:"Fuerza A ·
   {n:"Face pull en polea",sets:s,lo:12,hi:15,rir:"2-3",rirMin:2,rest:60,inc:1.25,incTxt:"la placa más pequeña",how:"De pie, polea a la altura de la cara y cuerda en las manos. Tira hacia la frente separando las manos y abriendo los codos, soltando el aire. Espalda recta, sin echarte atrás.",alt:"Aperturas con banda elástica"},
   {n:"Plancha frontal desde rodillas",sets:s,time:w<=2?"15-20\"":"20-25\"",rest:45,how:"Antebrazos y rodillas apoyados, cuerpo en línea de las rodillas a la cabeza. Respira con normalidad todo el tiempo: nada de aguantar el aire.",alt:"Plancha en la pared, de pie"}]}}
 
-function sesB(w){const dl=w===4,s=dl||w<=2?2:3;return{type:"fuerza",t:dl?"Fuerza B · descarga":"Fuerza B · glúteos, isquios y espalda",dur:45,
+function sesB(w){const dl=w===6,s=dl||w<=2?2:3;return{type:"fuerza",t:dl?"Fuerza B · descarga":"Fuerza B · glúteos, isquios y espalda",dur:45,
   goal:dl?"Sesión suave para recuperarte del test del martes. Mismos ejercicios con 2 series y la carga de la semana 3.":"Glúteos, parte de atrás de las piernas y espalda: los músculos que sostienen tu zona lumbar. Sin doblar la espalda con peso.",
   warm:WARM_F,cool:COOL_F,
   after:"El domingo, rellena tu check-in y mándamelo por WhatsApp.",
@@ -561,7 +563,7 @@ function paseo(mins,w){return{type:"motor",t:"Paseo en llano",dur:mins,
 function testFuerza(){return{type:"test",t:"Medidas en casa y test de fuerza conmigo",dur:50,
   goal:"Por la mañana, en casa: peso, cintura y los dos vídeos de movilidad (mándamelos por WhatsApp). Por la tarde, en el gimnasio conmigo, vemos con qué cargas trabajas de verdad. Con todo esto vemos lo que has mejorado y preparo tu siguiente mes.",
   warm:WARM_F,cool:["3' andando suave","Apunta todo antes de irte"],
-  after:"Nada de entrenamiento intenso hasta el jueves. El miércoles, tu pilates normal.",
+  after:"Nada de entrenamiento intenso hasta el viernes. El miércoles, tu pilates normal.",
   tests:[
    {k:"peso",n:"Peso",u:"kg",h:"Por la mañana, tras ir al baño, en ayunas y con ropa ligera. Misma báscula siempre."},
    {k:"cintura",n:"Perímetro de cintura",u:"cm",h:"De pie, a mitad de camino entre la última costilla y el hueso de la cadera, al soltar el aire. Cinta horizontal sin apretar. Mide 2 veces y apunta la media."},
@@ -588,7 +590,9 @@ const PLAN={
   1:{lun:pilates(1),mar:sesA(1),mie:pilates(1),jue:sesCasa(1),sab:paseo(15,1)},
   2:{lun:pilates(2),mar:sesB(2),mie:pilates(2),vie:sesCasaA(2),sab:paseo(15,2),dom:paseo(15,2)},
   3:{lun:pilates(3),mar:sesPesasA(3),mie:pilates(3),jue:sesPesasB(3),sab:paseo(15,3),dom:paseo(15,3)},
-  4:{lun:pilates(4),mar:testFuerza(),mie:pilates(4),jue:sesB(4),sab:testCaminata()}
+  4:{lun:pilates(4),mar:sesA(2),mie:pilates(4),jue:sesB(2),sab:paseo(15,4)},
+  5:{lun:pilates(5),mar:sesA(2),mie:pilates(5),vie:sesB(2),sab:paseo(15,5),dom:paseo(15,5)},
+  6:{lun:pilates(6),mar:testFuerza(),mie:pilates(6),vie:sesB(6),sab:testCaminata()}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
 
@@ -924,7 +928,7 @@ function iniForm(sec){
 }
 
 /* ================= Progreso ================= */
-function testVals(){const a=S.ses[sid(4,"mar")]?.t||{},b=S.ses[sid(4,"sab")]?.t||{};return {...a,...b}}
+function testVals(){const a=S.ses[sid(6,"mar")]?.t||{},b=S.ses[sid(6,"sab")]?.t||{};return {...a,...b}}
 const pdate=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 /* ================= Informe del bloque =================
    Se rellena solo con lo que el cliente apunta. Paula añade su valoración en INFORME (sin datos de salud: la web es pública). */
@@ -1060,11 +1064,11 @@ function renderProgreso(){
       const a=I.movilidad[k],b=T["mob_"+k];const cls=v=>v?v.toLowerCase():"na";
       return `<div><span>${n}</span><span style="display:flex;gap:6px"><span class="st ${cls(a)}">${a||"—"}</span><span class="st ${cls(b)}">${b||"S4"}</span></span></div>`}).join("");
     h+=`<div class="card"><p class="eyebrow">Composición</p><h2>Medidas</h2>
-      <div class="cmp"><div class="head"><span></span><span>Inicio</span><span>Sem. 4</span><span>Cambio</span></div>
+      <div class="cmp"><div class="head"><span></span><span>Inicio</span><span>Sem. 6</span><span>Cambio</span></div>
         <div><span class="k">Peso</span><span class="v ${p1==null?"muted":""}">${p1!=null?nf(p1)+" kg":"—"}</span><span class="v ${p2==null?"muted":""}">${p2!=null?nf(p2)+" kg":"—"}</span>${d(p1,p2,"kg")}</div>
         <div><span class="k">Cintura</span><span class="v ${c1==null?"muted":""}">${c1!=null?nf(c1)+" cm":"—"}</span><span class="v ${c2==null?"muted":""}">${c2!=null?nf(c2)+" cm":"—"}</span>${d(c1,c2,"cm")}</div></div>
       <p class="note">El peso sube y baja de un día a otro. Fíjate en la tendencia, no en un día.</p></div>
-    <div class="card"><p class="eyebrow">Movilidad</p><h2>Cribado</h2><div class="mob">${mobRows}</div><p class="note">Izquierda: inicio. Derecha: semana 4.</p></div>`;
+    <div class="card"><p class="eyebrow">Movilidad</p><h2>Cribado</h2><div class="mob">${mobRows}</div><p class="note">Izquierda: inicio. Derecha: semana 6.</p></div>`;
   }
   if(s==="fuerza")h+=grafFuerza();
   if(s==="fuerza"){
@@ -1076,13 +1080,13 @@ function renderProgreso(){
       return `<div class="barrow"><div class="t">${name}<span>${last!=null?nf(last)+" kg":"sin datos"}</span></div>
         <div class="bw">${vals.map((v,i)=>`<div><div class="track"><i style="width:${v!=null&&mx?Math.round(v/mx*100):0}%"></i></div><small>S${i+1}${v!=null?" · "+nf(v):""}</small></div>`).join("")}</div></div>`}).join("");
     h+=`<div class="card"><p class="eyebrow">En el gimnasio</p><h2>Tus cargas semana a semana</h2><div class="bars">${bars}</div></div>
-    <div class="card"><p class="eyebrow">Test · semana 4</p><h2>8-10RM</h2><div class="cmp">${rms}</div><p class="note">Es tu primera medición de fuerza. La compararemos en la próxima valoración.</p></div>`;
+    <div class="card"><p class="eyebrow">Test · semana 6</p><h2>8-10RM</h2><div class="cmp">${rms}</div><p class="note">Es tu primera medición de fuerza. La compararemos en la próxima valoración.</p></div>`;
   }
   if(s==="informe")h+=renderInforme();
   if(s==="motor"){
     const C=I.cam,row=(n,a,b,u)=>`<div><span class="k">${n}</span><span class="v ${a==null?"muted":""}">${a!=null?nf(a)+u:"—"}</span><span class="v ${b==null?"muted":""}">${b!=null?nf(b)+u:"—"}</span>${a!=null&&b!=null?`<span class="d" style="color:${b>=a?"var(--ok)":"var(--muted)"}">${b-a>0?"+":""}${nf(b-a)}</span>`:'<span class="d"></span>'}</div>`;
     h+=`<div class="card"><p class="eyebrow">Motor</p><h2>Caminata cómoda</h2>
-      <div class="cmp"><div class="head"><span></span><span>Inicio</span><span>Sem. 4</span><span>Cambio</span></div>
+      <div class="cmp"><div class="head"><span></span><span>Inicio</span><span>Sem. 6</span><span>Cambio</span></div>
         ${row("Minutos",C.min,num(T.cam_min)," min")}${row("Espalda al terminar",C.fin,num(T.cam_fin),"/10")}${row("Espalda al día siguiente",C.man,num(T.cam_man),"/10")}</div>
       <p class="note">Más minutos con la espalda igual o mejor al día siguiente es mejora. 10 = muy bien.</p></div>`;
   }
