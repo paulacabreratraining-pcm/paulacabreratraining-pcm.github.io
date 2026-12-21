@@ -451,8 +451,8 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 
 /* ================= Plan · bloque 2 · Base (7 dic – 3 ene). Valoración: primera semana de enero ================= */
 const FOCUS={
-  1:["Empieza el bloque 2","Lunes y martes son festivo, así que esta semana son dos días: el miércoles juntamos lo esencial y el jueves, HYROX. Un cambio importante: ya no te trato como principiante, así que en los básicos puedes ir a 1-3 repeticiones de margen (nunca al fallo en sentadilla y press) y en los accesorios a 0-2. Press banca y jalón suben porque completaste el rango."],
-  2:["Retomamos","Llevas unos 9 días sin entrenar entre el puente, la muela y el médico, así que esta semana retomas con calma: el trote repite los tramos de 1'30\" en lugar de subir a 2', y en los ejercicios nuevos busca la carga con 2-3 repeticiones de margen. Lo perdido no se recupera: el lunes no se hizo, así que el miércoles cambia la sesión corta por la de pierna, que es más importante (sentadilla y hip thrust se testean en enero). Si te han hecho algo en la boca o tomas medicación, pregunta al dentista o al médico si puedes entrenar fuerte y, mientras, todo suave."],
+  1:["Empieza el bloque 2","Lunes y martes son festivo, así que esta semana son dos días: el miércoles juntamos lo esencial y el jueves, HYROX. Un cambio importante: ya no te trato como principiante, así que en los básicos puedes ir a 1-3 repeticiones de margen (nunca al fallo en prensa y press) y en los accesorios a 0-2. Press banca y jalón suben porque completaste el rango."],
+  2:["Retomamos","Llevas unos 9 días sin entrenar entre el puente, la muela y el médico, así que esta semana retomas con calma: el trote repite los tramos de 1'30\" en lugar de subir a 2', y en los ejercicios nuevos busca la carga con 2-3 repeticiones de margen. Lo perdido no se recupera: el lunes no se hizo, así que el miércoles cambia la sesión corta por la de pierna, que es más importante (prensa y hip thrust se testean en enero). Si te han hecho algo en la boca o tomas medicación, pregunta al dentista o al médico si puedes entrenar fuerte y, mientras, todo suave."],
   3:["Vacaciones: corres dos días","Empiezan tus vacaciones, así que el miércoles el motor pasa a ser andar-correr en cinta. Correr dos días a la semana es lo que más rápido te va a hacer avanzar. El martes pasa a ser un HYROX de tren superior: tramos de 2' de trote alternados con SkiErg, remo y wall balls, sin trineo. El jueves es Nochebuena: si no puedes ir, haz el HYROX el miércoles y sáltate el otro."],
   4:["Cierre del bloque","Tramos de 3' de trote: el doble que hace un mes. El jueves es Nochevieja: si no puedes, muévelo al miércoles. La semana que viene, valoración: test de fuerza y 2 km de remo. Esta vez sin cambiar la fecha."]
 };
@@ -474,7 +474,7 @@ function testFuerza(){return{type:"test",t:"Test de fuerza y medidas",dur:75,rmT
    {k:"mob_sentadilla",n:"Sentadilla profunda con brazos arriba",sel:true,h:"Baja todo lo que puedas con los brazos estirados por encima de la cabeza."},
    {k:"mob_bisagra",n:"Bisagra de cadera con palo",sel:true,h:"Palo en la espalda tocando cabeza, espalda alta y sacro. Inclínate sin que se separe."},
    {k:"mob_brazos",n:"Brazos arriba contra la pared",sel:true,h:"Espalda y cabeza apoyadas. Sube los brazos estirados hasta tocar la pared."},
-   {k:"rm_sentadilla",n:"Sentadilla trasera · 3-6RM",rm:true},
+   {k:"rm_sentadilla",n:"Prensa de piernas · 3-6RM",rm:true},
    {k:"rm_hip",n:"Hip thrust · 3-6RM",rm:true},
    {k:"rm_press",n:"Press banca · 3-6RM",rm:true},
    {k:"rm_remo",n:"Remo en máquina · 3-6RM",rm:true}]}}
@@ -498,10 +498,10 @@ function testRemoHyrox(){return{type:"test",t:"Test de remo + estaciones",dur:70
    Accesorios: cambian cada 2 semanas (r = semanas 3-4). Los 4 ejercicios del test no cambian. */
 const SS=(txt,e)=>({...e,how:"Superserie con "+txt+": una serie de cada uno y descansa al terminar los dos. "+e.how});
 function sesA(w){const r=w>=3;return{type:"fuerza",t:"Fuerza A · pierna",dur:60,
-  goal:"Pierna y cadera para el trineo, las zancadas con saco y los wall balls, con dos ejercicios que testearemos en enero: sentadilla y hip thrust. Los accesorios van en superseries para que la sesión vaya más rápida.",warm:WARM_F,cool:["5' andando suave","Estiramiento suave de cadera y gemelo"],
-  after:"Regla de la rodilla: hasta 3-4/10 durante el ejercicio vale si al día siguiente estás igual o mejor; si no, baja la carga o el recorrido y apúntalo. Si vas justa de tiempo, sesión mínima: sentadilla, press banca y jalón, 2 series de cada uno.",
+  goal:"Pierna y cadera para el trineo, las zancadas con saco y los wall balls, con dos ejercicios que testearemos en enero: prensa y hip thrust. Los accesorios van en superseries para que la sesión vaya más rápida.",warm:[...WARM_F,"2 × 10 sentadilla goblet ligera: técnica para el wall ball"],cool:["5' andando suave","Estiramiento suave de cadera y gemelo"],
+  after:"Regla de la rodilla: hasta 3-4/10 durante el ejercicio vale si al día siguiente estás igual o mejor; si no, baja la carga o el recorrido y apúntalo. Si vas justa de tiempo, sesión mínima: prensa, press banca y jalón, 2 series de cada uno.",
   ex:[
-  {n:"Sentadilla trasera",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:150,inc:2.5,incTxt:"2,5 kg",how:"Empieza con 45 kg. Rodillas en la línea de los pies y la misma profundidad en todas las repeticiones. Con barras de seguridad.",alt:"Prensa de piernas (apúntalo en la nota)"},
+  {n:"Prensa de piernas",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:150,inc:10,incTxt:"10 kg",how:"Sustituye a la sentadilla: no depende del rack y es la que testearemos en enero. Con 60 kg hiciste 12 con RIR 3, así que empieza con 65-70 kg. Pies a la anchura de la cadera en el centro de la plataforma, baja hasta unos 90° de rodilla sin despegar la zona lumbar y apunta siempre la misma posición de pies y de respaldo.",alt:"Sentadilla trasera si el rack está libre (apúntalo en la nota)"},
   SS("el gemelo",{n:"Hip thrust",sets:3,lo:8,hi:12,rir:RB,rirMin:1,rest:0,inc:5,incTxt:"5 kg",how:"Empieza con 30 kg y ajusta por el RIR: con 20 kg te sobraban repeticiones. Espalda alta en el banco, barbilla al pecho y 1 segundo arriba apretando glúteos.",alt:"Hip thrust en máquina"}),
   r?{n:"Gemelo sentado",sets:3,lo:12,hi:15,rir:RA,rirMin:0,rest:90,inc:5,incTxt:"5 kg",how:"Un segundo arriba y bajada lenta. Trabaja el sóleo, que es el que más aguanta al correr.",alt:"Gemelo en prensa"}
    :{n:"Gemelo de pie",sets:3,lo:12,hi:15,rir:RA,rirMin:0,rest:90,inc:5,incTxt:"5 kg",how:"Un segundo arriba y bajada lenta. Prepara el tendón de Aquiles para correr más.",alt:"Gemelo en prensa"},
@@ -549,13 +549,13 @@ function sesH(w){return{type:"hyrox",t:"HYROX · técnica de estaciones",dur:65,
   {n:"Circuito · 3 rondas",sets:3,reps:w<=2?"400 m andar-correr en cinta + 300 m remo + 6 burpees + 20 m zancada con saco + 40 m granjero":"500 m trotando en cinta + 300 m remo + 6 burpees + 20 m zancada con saco + 40 m granjero",rest:120,how:"Ritmo de conversación en la cinta. Burpees sin salto largo todavía: los saltos entran en Construcción.",alt:"Zancada sin peso"}]}}
 
 function semana1mie(){const A=sesA(1).ex,B=sesB(1).ex;return{...sesB(1),t:"Andar-correr + fuerza completa",dur:70,
-  goal:"Esta semana solo tienes dos días por los festivos, así que hoy juntamos lo esencial del lunes y del martes: el trote, sentadilla, hip thrust, press banca y jalón.",
+  goal:"Esta semana solo tienes dos días por los festivos, así que hoy juntamos lo esencial del lunes y del martes: el trote, prensa, hip thrust, press banca y jalón.",
   after:"Mañana tienes HYROX con trineo: en las piernas, quédate en 2-3 repeticiones de margen. Lo que falta del lunes y del martes no se recupera.",
   ex:[A[0],A[1],B[0],B[2]].map(e=>({...e,rest:e.rest||120,how:e.how.replace(/^Superserie con [^:]+: una serie de cada uno y descansa al terminar los dos\. /,"")}))}}
 
 const PLAN={
   1:{mie:semana1mie(),jue:sesH(1)},
-  2:{mar:sesB(2),mie:{...sesA(2),goal:"Hoy toca la pierna del lunes, en lugar de la sesión corta: es la más importante para el trineo y para los tests de enero. Mañana hay HYROX, así que en las piernas quédate en 2-3 repeticiones de margen.",after:"Si vas justa de tiempo, sentadilla, hip thrust y extensión; el resto, fuera."},jue:sesH(2)},
+  2:{mar:sesB(2),mie:{...sesA(2),goal:"Hoy toca la pierna del lunes, en lugar de la sesión corta: es la más importante para el trineo y para los tests de enero. Mañana hay HYROX, así que en las piernas quédate en 2-3 repeticiones de margen.",after:"Si vas justa de tiempo, prensa, hip thrust y extensión; el resto, fuera."},jue:sesH(2)},
   3:{lun:sesA(3),mar:sesB(3),mie:sesC(3),jue:sesH(3)},
   4:{lun:sesA(4),mar:sesB(4),mie:sesC(4),jue:sesH(4)}
 };
@@ -1028,9 +1028,9 @@ function renderProgreso(){
   }
   if(s==="fuerza")h+=grafFuerza();
   if(s==="fuerza"){
-    const rms=[["rm_sentadilla","Sentadilla trasera"],["rm_hip","Hip thrust"],["rm_press","Press banca"],["rm_remo","Remo en máquina"]].map(([k,n])=>{
+    const rms=[["rm_sentadilla","Prensa de piernas"],["rm_hip","Hip thrust"],["rm_press","Press banca"],["rm_remo","Remo en máquina"]].map(([k,n])=>{
       const kg=num(I[k+"_kg"]),r=num(I[k+"_r"]);return `<div><span class="k">${n}</span><span class="v ${kg==null?"muted":""}">${kg!=null?nf(kg)+" kg":"—"}</span><span class="v ${r==null?"muted":""}">${r!=null?"× "+r:""}</span><span class="d"></span></div>`}).join("");
-    const bars=["Sentadilla trasera","Hip thrust","Press banca","Remo en máquina","Peso muerto con barra hexagonal","Empuje de trineo"].map(name=>{
+    const bars=["Prensa de piernas","Hip thrust","Press banca","Remo en máquina","Peso muerto con barra hexagonal","Empuje de trineo"].map(name=>{
       const vals=[1,2,3,4].map(w=>{for(const dd of DAYS(w)){const x=PLAN[w][dd];if(!x.ex)continue;const i=x.ex.findIndex(e=>e.n===name);if(i<0)continue;const v=num(S.ses[sid(w,dd)]?.ex?.[i]?.kg);if(v!=null)return v}return null});
       const mx=Math.max(...vals.filter(x=>x!=null),0),last=[...vals].reverse().find(x=>x!=null);
       return `<div class="barrow"><div class="t">${name}<span>${last!=null?nf(last)+" kg":"sin datos"}</span></div>
