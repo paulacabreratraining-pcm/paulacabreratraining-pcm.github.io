@@ -464,7 +464,7 @@ const FOCUS={
   2:["Repetimos y sumamos un paseo","Esta semana cambiamos el orden: el martes hacemos juntas en el gimnasio la sesión B, la que hiciste en casa, y el viernes haces la A en casa. Mismos ejercicios y 2 series, para que la técnica te salga sola. Si la semana pasada te sobraban más de 4 repeticiones, sube un poco la carga. Añadimos un paseo en llano el domingo: caminar es de lo que mejor le sienta a tu espalda."],
   3:["Semana en casa","Martes y jueves entrenas en casa con tus pesas de agua y la kettlebell. Esta semana no subimos nada: mismas series, mismos minutos de paseo. Primero quiero que tu espalda esté tranquila, y luego subimos con seguridad."],
   4:["Semana de descanso","Esta semana estuviste mala y no entrenaste. No pasa nada: descansar cuando toca también es cuidarte. Lo que hiciste las semanas anteriores no se pierde."],
-  5:["Volvemos con calma","Semana de vuelta después de estar mala, y además es Navidad. Dos sesiones suaves, con 2 series y cargas cómodas: termina cada serie sintiendo que podrías hacer 3 o 4 más. Si un día no puedes por las fiestas, no lo recuperes."],
+  5:["Volvemos con calma","Semana de vuelta después de estar mala, y además es Navidad. Dos sesiones suaves (la del miércoles, en casa), con 2 series y cargas cómodas: termina cada serie sintiendo que podrías hacer 3 o 4 más. Si un día no puedes por las fiestas, no lo recuperes."],
   6:["Semana de valoración","Última semana de tu primer bloque. El martes por la mañana te mides en casa y me mandas los vídeos de movilidad, y por la tarde hacemos juntas el test de fuerza. El viernes, sesión suave, y el sábado, la caminata cómoda. Con todo esto vemos lo que has mejorado, te preparo tu informe y tu siguiente mes."]
 };
 const WARM_F=["5' andando en cinta en llano, a paso cómodo (RPE 3)","Respiración: 5 respiraciones lentas soltando el aire largo, como en pilates","Movilidad de cadera y hombros, de pie (3'), sin doblar la espalda","1 serie ligera del primer ejercicio"];
@@ -591,7 +591,7 @@ const PLAN={
   2:{lun:pilates(2),mar:sesB(2),mie:pilates(2),vie:sesCasaA(2),sab:paseo(15,2),dom:paseo(15,2)},
   3:{lun:pilates(3),mar:sesPesasA(3),mie:pilates(3),jue:sesPesasB(3),sab:paseo(15,3),dom:paseo(15,3)},
   4:{lun:pilates(4),mar:sesA(2),mie:pilates(4),jue:sesB(2),sab:paseo(15,4)},
-  5:{lun:pilates(5),mar:sesA(2),mie:pilates(5),vie:sesB(2),sab:paseo(15,5),dom:paseo(15,5)},
+  5:{lun:pilates(5),mar:sesA(2),mie:sesPesasB(5),sab:paseo(15,5),dom:paseo(15,5)},
   6:{lun:pilates(6),mar:testFuerza(),mie:pilates(6),vie:sesB(6),sab:testCaminata()}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
