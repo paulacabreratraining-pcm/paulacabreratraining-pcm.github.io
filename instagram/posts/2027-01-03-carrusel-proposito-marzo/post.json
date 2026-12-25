@@ -1,0 +1,31 @@
+{
+  "fecha": "2027-01-03",
+  "hora": "19:00",
+  "formato": "carrusel",
+  "pilar": "Educa",
+  "tema": "Propósitos de año nuevo: «Que tu propósito de entrenar llegue a marzo». 5 claves (2 con estudio verificado, 3 de experiencia práctica) sobre fotos del banco. Domingo por la tarde, víspera de la primera semana completa de enero",
+  "ganchos": [
+    ["Que tu propósito de entrenar llegue a marzo", 8, "elegido"],
+    ["Por qué casi nadie sigue entrenando en marzo", 7, "suena a culpa"],
+    ["Propósitos 2027: lo que dice la ciencia", 7, ""]
+  ],
+  "fuentes": [
+    "Oscarsson, M., Carlbring, P., Andersson, G., & Rozental, A. (2020). A large-scale experiment on New Year's resolutions: Approach-oriented goals are more successful than avoidance-oriented goals. PLOS ONE, 15(12), e0234097. https://doi.org/10.1371/journal.pone.0234097 (58,9 % de éxito al año con metas en positivo frente a 47,1 % con metas de evitar algo)",
+    "Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40(6), 998-1009. https://doi.org/10.1002/ejsp.674 (media de 66 días, rango 18-254; saltarse una ocasión no afectó de forma significativa). Comprobado en https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit y https://www.surrey.ac.uk/news/does-it-really-take-66-days-form-habit-we-asked-expert-dr-pippa-lally"
+  ],
+  "texto": "Que tu propósito de entrenar llegue a marzo 📌\n\nDos cosas que sí están estudiadas:\n\n1. Los propósitos en positivo («voy a entrenar») se cumplieron más que los de «voy a dejar de…» en un estudio con más de mil personas (Oscarsson et al., 2020).\n\n2. Un hábito tarda. En otro estudio salió una media de 66 días, con gente que tardó 18 y gente que tardó más de 250. Y fallar un día suelto no lo estropeó (Lally et al., 2010).\n\nLo demás es lo que veo cada día en el gimnasio: empieza con 2 días, ponles día y hora, y si fallas uno, vuelve al siguiente sin compensar.\n\nGuárdalo y vuelve a él en febrero.\n\nSi quieres que te ayude con tu plan, escríbeme EMPEZAR.",
+  "hashtags": ["#propositos2027", "#entrenamientodefuerza", "#habitossaludables", "#malaga", "#entrenadorapersonalmalaga"],
+  "aprobado": false,
+  "publicado": false,
+  "diapositivas": [
+    "Que tu propósito de entrenar llegue a marzo · lo que dice la ciencia (y mi experiencia)",
+    "Dilo en positivo. «Voy a entrenar 2 días» funciona mejor que «voy a dejar de…»",
+    "Empieza con poco. Dos días a la semana ya cuentan.",
+    "Un hábito no sale en una semana. En un estudio, de media, 66 días.",
+    "Fallar un día no lo rompe. Lo que cuenta es volver al siguiente.",
+    "Ponle día y hora. «Martes y jueves, al salir de clase» a mí me funciona más que «cuando pueda».",
+    "Guárdalo y vuelve a él en febrero y mándaselo a quien empieza contigo"
+  ],
+  "slides": ["slide-1.jpg", "slide-2.jpg", "slide-3.jpg", "slide-4.jpg", "slide-5.jpg", "slide-6.jpg", "slide-7.jpg"],
+  "montaje": "render.py (fotos de fotos-paula/, letra tipo diario)"
+}

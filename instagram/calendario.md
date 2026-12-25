@@ -34,6 +34,8 @@ Estados: Borrador → Aprobado → Programado/Publicado.
 | 2026-12-23 | 19:00 | Reel | Confianza | Camino a HYROX · 1: abril, Málaga, 8 km y 8 estaciones. Versión con fotos del banco (11 s); si llegan los clips antes del lunes 21 a las 20:00, se rehace en vídeo (en colaboración con su compañero si él quiere) | `posts/2026-12-23-reel-camino-hyrox-1` | Borrador |
 | 2026-12-24 / 25 / 31 y 2027-01-01 | — | Historia | — | Sin publicaciones: solo una historia de felicitación | — | Decisión de Paula (23/11) |
 | 2026-12-29 | — | — | — | Sin publicación: es el cumpleaños de Paula (decisión 10/12). El resumen del año queda descartado (los vídeos de playa y surf son de 2025) | — | — |
+| 2026-12-30 | 19:00 | Reel | Confianza | Reel de frase de fin de año: «Para 2027 no quiero empezar de cero. Quiero seguir.» (4 fotos del banco, 13 s; miércoles porque el 29 es su cumpleaños y el 31 Nochevieja) | `posts/2026-12-30-reel-no-empezar-de-cero` | Borrador |
+| 2027-01-03 | 19:00 | Carrusel | Educa | Que tu propósito de entrenar llegue a marzo (Oscarsson 2020 y Lally 2010 verificados; 7 fotos del banco) | `posts/2027-01-03-carrusel-proposito-marzo` | Borrador |
 | 2027-01-08 | 19:00 | Reel | Confianza | Humor: cosas que solo entiende quien da clases… en enero (gimnasio lleno) | — | Idea aprobada (movida desde el 31/12) |
 | 2027-01-13 | 19:00 | Reel | Educa | Qué es HYROX en 30 segundos (antes carrusel; fuente: hyrox.com) | — | Idea |
 | 2027-01-15 | 19:00 | Reel | Confianza | Reel de frase · 3 (serie cada 2–4 semanas) | — | Idea. «Por qué me hice entrenadora» pasa a reserva |

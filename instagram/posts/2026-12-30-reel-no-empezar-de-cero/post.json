@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-30",
+  "hora": "19:00",
+  "formato": "reel",
+  "pilar": "Confianza",
+  "tema": "Reel de frase de fin de año: «Para 2027 no quiero empezar de cero. Quiero seguir.» Frase fija sobre 4 fotos del banco (13 s). Va el miércoles porque el martes 29 es su cumpleaños y el jueves 31 es Nochevieja",
+  "ganchos": [
+    ["Para 2027 no quiero empezar de cero.", 8, "elegido (rompe con el «año nuevo, vida nueva» sin culpa)"],
+    ["Mi propósito: no empezar de cero en enero", 8, ""],
+    ["Este año no hago lista de propósitos", 7, ""]
+  ],
+  "texto": "Cada enero parece que hay que empezar de cero. Nueva rutina, nueva dieta, nueva tú.\n\nYo para 2027 no quiero eso. Quiero seguir con lo que ya me hace bien: entrenar con ganas, llegar a HYROX Málaga en abril y guardar tiempo para lo que me carga las pilas.\n\nSi este año has empezado algo, aunque sea poco, no lo tires en enero. Sigue desde ahí 🫶",
+  "hashtags": ["#propositos2027", "#entrenamientodefuerza", "#hyrox", "#malaga", "#entrenadorapersonalmalaga"],
+  "video": "reel.mp4",
+  "portada": "portada.jpg",
+  "montaje": "reel.json (python3 instagram/reel_fotos.py)",
+  "musica": "Sin música: la pone Paula al subirlo a mano",
+  "aprobado": false,
+  "publicado": false
+}

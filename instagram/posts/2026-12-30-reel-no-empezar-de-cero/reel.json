@@ -1,0 +1,10 @@
+{
+ "fijo": [["Para 2027 no quiero", 76], ["empezar de cero.", 76], ["Quiero seguir.", 76]],
+ "fijo_y": 250,
+ "fotos": [
+  {"f": "fotos-paula/2026-12-playa-brazo-arriba.jpg", "pos": 0.5, "dur": 3.4},
+  {"f": "fotos-paula/2026-12-acantilado-riendo.jpg", "pos": 0.5, "dur": 3.4},
+  {"f": "fotos-paula/2026-12-rocas-agua-contraluz.jpg", "pos": 0.5, "dur": 3.4},
+  {"f": "fotos-paula/2026-12-playa-atardecer-selfie.jpg", "pos": 0.5, "dur": 3.8}
+ ]
+}
