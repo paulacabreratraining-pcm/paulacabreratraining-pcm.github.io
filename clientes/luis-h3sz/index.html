@@ -379,11 +379,11 @@ input.hora{width:130px}
    DATOS DEL CLIENTE · lo único que cambia de un cliente a otro
    ========================================================================= */
 const CLIENTE={
-  id:"luis-h3sz-b2",                  // bloque 2: datos separados del bloque 1 (que sigue en bloque-1/)
+  id:"luis-h3sz-b3",                  // bloque 3: datos separados (bloques anteriores en bloque-1/ y bloque-2/)
   nombre:"Luis",
   ejemplo:false,
   servicio:"Estándar",
-  inicio:"2026-11-30",                // lunes de la semana 1 del bloque 2
+  inicio:"2026-12-28",                // lunes de la semana 1 del bloque 3
   objetivo:"Agacharte y levantarte del suelo con facilidad",
   nivel:"Principiante",
   edad:64, sexo:"hombre",
@@ -392,7 +392,7 @@ const CLIENTE={
 };
 /* Valoración de Paula al cerrar el bloque (aparece en Progreso → Informe). Sin datos de salud. */
 const INFORME={fuerte:"",mejorar:"",siguiente:""};
-const BLOQUES_ANT=[{n:"Bloque 1",fechas:"2 nov – 29 nov",url:"bloque-1/"}];
+const BLOQUES_ANT=[{n:"Bloque 1",fechas:"2 nov – 29 nov",url:"bloque-1/"},{n:"Bloque 2",fechas:"30 nov – 27 dic",url:"bloque-2/"}];
 
 /* ================= Fechas ================= */
 const START=(()=>{const [y,m,d]=CLIENTE.inicio.split("-").map(Number);return new Date(y,m-1,d)})();
@@ -451,10 +451,10 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 
 /* ================= Plan · bloque 2 · 4 semanas · fase Base ================= */
 const FOCUS={
-  1:["Bloque 2: un poco más de esfuerzo","¡Empezamos el bloque 2, Luis! Como el jueves te vas de viaje, esta semana entrenas lunes, martes y miércoles. Ahora termina cada serie sintiendo que te quedan 2 o 3 repeticiones, no 4: un poquito más de esfuerzo, porque ya te mueves mejor. El jueves estrenas la Fuerza B en el gimnasio. Y tus paseos ya cuentan como entreno: 2 a la semana, tranquilos."],
-  2:["Toca subir","¡Primera semana del bloque redonda, Luis! Llegaste a 12 repeticiones en todo con 2-3 en la recámara, así que esta semana subes un poco el peso en cada ejercicio: la app te dice cuánto. Al subir, lo normal es que vuelvas a hacer unas 8-10, y desde ahí vuelves a sumar. Como el martes es festivo, entrenas miércoles, jueves y viernes. Y los paseos, tranquilos: que puedas ir charlando."],
-  3:["Paso a paso","¡Otra semana en verde, Luis! Volviste a llegar a 12 en todo, así que esta semana subes otra vez un poquito: la app te dice cuánto. Como te vas a Almería, entrenas lunes, miércoles y jueves. Si el miércoles no tienes piscina, cámbiala por un paseo tranquilo de 45 minutos. Y en el agua, de verdad suave: 1 largo y 30 segundos de pausa, sin contar largos. ¡Los paseos tranquilos de esta semana, de 10!"],
-  4:["Navidad en casa","¡Tercera semana en verde, Luis! Esta semana, como no puedes ir al gimnasio, haces las dos sesiones de fuerza en casa: el lunes la A y el miércoles la B, y así el 24 lo tienes libre. Con tus mancuernas, las tobilleras y la colchoneta: baja despacio y para con 2-3 en la recámara. Y un aviso importante: en los paseos y en el monte, que siempre puedas hablar con frases cortas. En las subidas, más despacio y con paradas. Nunca llegues a un 8 o un 9 de esfuerzo. ¡Feliz Navidad!"]
+  1:["Bloque 3: empezamos en casa","¡Empezamos el bloque 3, Luis! Las fiestas siguen, así que esta semana entrenas en casa: el lunes la Fuerza A y el miércoles la B. Al levantarte del suelo, pon un cojín bajo la rodilla y ayúdate con una mano en una silla; si la rodilla molesta más de un 3-4 sobre 10, me avisas. Y en los paseos, que siempre puedas hablar. ¡Feliz año nuevo!"],
+  2:["Vuelta al gimnasio","¡De vuelta al gimnasio! Retomas los pesos donde los dejaste, y en la sentadilla ya coges la de 15 kg: si te salen 8-10, perfecto, desde ahí vuelves a sumar. El miércoles 6 es Reyes: si la piscina está cerrada, cambia la natación por un paseo tranquilo de 45 minutos. En la piscina, 1 largo y 30 segundos de pausa, tranquilo."],
+  3:["La última antes de las pruebas","Sigue lo que te diga la app: sumar repeticiones o subir un poco. Es la última semana antes de las pruebas, así que nada de llegar al límite: 2-3 en la recámara, como siempre. Los paseos y el monte, de poder hablar."],
+  4:["Semana de pruebas","¡Toca ver todo lo que has mejorado desde noviembre! Martes, test de fuerza y medidas; miércoles, natación muy suave; jueves, la milla en el mismo recorrido de siempre. Hasta el jueves, paseos cortos y tranquilos (5 km como mucho, RPE 4). En los tests, para cuando la técnica empiece a fallar: no hace falta llegar al «no puedo más»."]
 };
 const WARM_F=["5' de bici o elíptica suave (RPE 3)","Movilidad de cadera, tobillo, espalda alta y hombro (3')","1 serie ligera de cada ejercicio principal"];
 const RESP="Respira en cada repetición: suelta el aire al hacer fuerza y nunca aguantes la respiración.";
@@ -464,14 +464,14 @@ function sesA(w){const s=3;return{type:"fuerza",t:"Fuerza A · agacharse y empuj
   goal:"Fuerza de piernas y cadera para agacharte y levantarte con facilidad. Ahora, con 2-3 repeticiones en la recámara.",warm:WARM_F,cool:["5' andando suave","Estiramiento suave de cadera"],
   after:RESP+" Incluye proteína en tu siguiente comida."+CAMBIO,
   ex:[
-  {n:"Sentadilla goblet",start:"10 kg",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:120,inc:2,incTxt:"2 kg",how:"Mancuerna pegada al pecho y rodillas en la línea de los pies. Siéntate hacia atrás hasta rozar un banco bajo y levántate sin impulso. Si ya bajas bien, prueba sin banco.",alt:"Prensa de piernas"},
-  {n:"Hip thrust",start:"12 kg",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:120,inc:2.5,incTxt:"2,5 kg",how:"Espalda alta apoyada en el banco. Sube apretando glúteos, aguanta 1 segundo arriba y baja despacio, sin arquear la zona lumbar.",alt:"Puente de glúteo en el suelo"},
-  {n:"Press con mancuernas en banco",start:"8 kg por mano",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:120,inc:1,incTxt:"la siguiente mancuerna",how:"Escápulas juntas y atrás. Baja las mancuernas hasta la altura del pecho, con control, y suelta el aire al subir.",alt:"Press en máquina"},
-  {n:"Remo en máquina",start:"20 kg",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"La máquina de fuerza con placas, no el remo de cardio. Pecho apoyado: tira de las asas llevando los codos atrás y junta las escápulas al final.",alt:"Remo con mancuerna"},
-  {n:"Levantarse del suelo",sets:s,reps:"3-5",rest:90,how:"Siéntate en el suelo y levántate sin prisa. En este bloque, intenta apoyar una sola mano; cuando te salga fácil, ninguna.",alt:"Con apoyo en un banco o una espaldera"}]}}
+  {n:"Sentadilla goblet",start:"15 kg (aunque te salgan 8-10)",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:120,inc:2,incTxt:"2 kg",how:"Mancuerna pegada al pecho y rodillas en la línea de los pies. Siéntate hacia atrás hasta rozar un banco bajo y levántate sin impulso. Si ya bajas bien, prueba sin banco.",alt:"Prensa de piernas"},
+  {n:"Hip thrust",start:"15 kg",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:120,inc:2.5,incTxt:"2,5 kg",how:"Espalda alta apoyada en el banco. Sube apretando glúteos, aguanta 1 segundo arriba y baja despacio, sin arquear la zona lumbar.",alt:"Puente de glúteo en el suelo"},
+  {n:"Press con mancuernas en banco",start:"10 kg por mano",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:120,inc:1,incTxt:"la siguiente mancuerna",how:"Escápulas juntas y atrás. Baja las mancuernas hasta la altura del pecho, con control, y suelta el aire al subir.",alt:"Press en máquina"},
+  {n:"Remo en máquina",start:"27 kg",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"La máquina de fuerza con placas, no el remo de cardio. Pecho apoyado: tira de las asas llevando los codos atrás y junta las escápulas al final.",alt:"Remo con mancuerna"},
+  {n:"Levantarse del suelo",sets:s,reps:"3-5",rest:90,how:"Siéntate en el suelo y levántate sin prisa. Pon un cojín bajo la rodilla que apoyes y ayúdate con una mano en un banco o una silla. Si notas molestia en la rodilla, que no pase de un 3-4 sobre 10 y que al día siguiente esté igual o mejor; si no, avísame.",alt:"Con apoyo en un banco o una espaldera"}]}}
 
 function sesNat(w){const mins=25;return{type:"motor",t:"Natación suave + movilidad",dur:mins+20,
-  goal:"Sumar resistencia con lo que más te gusta, y sin cansarte para la fuerza del jueves. Hoy todo suave.",
+  goal:w===4?"Hoy, solo para soltar el cuerpo: mañana tienes la milla y tienes que llegar fresco.":"Sumar resistencia con lo que más te gusta, y sin cansarte para la fuerza del jueves. Hoy todo suave.",
   warm:["3' de movilidad de hombros fuera del agua","2 largos muy suaves"],cool:["Ducha y estira suave lo que notes cargado"],
   cardio:{mins,txt:"1 largo suave y 30 segundos de pausa en la pared; repite hasta completar los minutos. No cuentes largos"},
   after:"Si un día no puedes ir a la piscina, cámbiala por un paseo tranquilo de 45 minutos y apúntalo en tus paseos.",
@@ -487,11 +487,11 @@ function sesC(w){const s=3;
   warm:WARM_F,cool:["5' andando suave","Movilidad de hombros"],
   after:RESP+CAMBIO+" El domingo, rellena el check-in.",
   ex:[
-  {n:"Peso muerto rumano con mancuernas",start:"8 kg por mano",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:120,inc:1,incTxt:"1 kg por mano",how:"Como la bisagra con el palo, que ya te sale bien: cadera atrás, mancuernas pegadas a las piernas y espalda recta. Baja hasta notar tensión detrás del muslo.",alt:"Puente de glúteo con peso"},
-  {n:"Prensa de piernas",start:"un peso ligero",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:90,inc:5,incTxt:"5 kg",how:"Pies a la anchura de la cadera. Baja hasta donde mantengas la zona lumbar apoyada. La primera vez, empieza ligero y sube hasta que te queden 2-3 repeticiones.",alt:"Sentadilla goblet"},
-  {n:"Jalón al pecho",start:"un peso ligero",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho arriba. Tira llevando los codos hacia abajo y atrás, hasta la barbilla.",alt:"Remo con banda elástica"},
-  {n:"Subida al cajón (por pierna)",start:"2 kg por mano",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:90,inc:1,incTxt:"1 kg por mano",how:"Cajón o escalón a media espinilla. Sube empujando con la pierna de arriba, sin impulsarte con la de abajo. Apóyate en algo si lo necesitas.",alt:"Subir escaleras despacio"},
-  {n:"Paseo del granjero",start:"10 kg por mano",sets:s,reps:"30 m",rest:75,inc:2,incTxt:"2 kg por mano",kg:true,how:"Recoge las mancuernas del suelo con cadera atrás y espalda recta. Hombros abajo, tronco recto y pasos cortos.",alt:"Con kettlebells"}]}}
+  {n:"Peso muerto rumano con mancuernas",start:"10 kg por mano",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:120,inc:1,incTxt:"1 kg por mano",how:"Como la bisagra con el palo, que ya te sale bien: cadera atrás, mancuernas pegadas a las piernas y espalda recta. Baja hasta notar tensión detrás del muslo.",alt:"Puente de glúteo con peso"},
+  {n:"Prensa de piernas",start:"36 kg",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:90,inc:5,incTxt:"5 kg",how:"Pies a la anchura de la cadera. Baja hasta donde mantengas la zona lumbar apoyada. La primera vez, empieza ligero y sube hasta que te queden 2-3 repeticiones.",alt:"Sentadilla goblet"},
+  {n:"Jalón al pecho",start:"las mismas placas que la última vez (unos 39,5 kg)",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:90,inc:2.5,incTxt:"1 placa",how:"Pecho arriba. Tira llevando los codos hacia abajo y atrás, hasta la barbilla.",alt:"Remo con banda elástica"},
+  {n:"Subida al cajón (por pierna)",start:"4 kg por mano",sets:s,lo:8,hi:12,rir:"2-3",rirMin:2,rest:90,inc:1,incTxt:"1 kg por mano",how:"Cajón o escalón a media espinilla. Sube empujando con la pierna de arriba, sin impulsarte con la de abajo. Apóyate en algo si lo necesitas.",alt:"Subir escaleras despacio"},
+  {n:"Paseo del granjero",start:"15 kg por mano",sets:s,reps:"30 m",rest:75,inc:2,incTxt:"2 kg por mano",kg:true,how:"Recoge las mancuernas del suelo con cadera atrás y espalda recta. Hombros abajo, tronco recto y pasos cortos.",alt:"Con kettlebells"}]}}
 
 function testFuerza(){return{type:"test",t:"Test de fuerza y medidas",dur:70,
   goal:"Saber con qué cargas trabajas de verdad. Estos datos son tu punto de partida para el próximo bloque.",
@@ -525,11 +525,11 @@ function sesCasaA(w){return{type:"fuerza",t:"Fuerza A · en casa",dur:40,
   after:RESP+" Con poco peso, para cuando te queden 2-3 repeticiones. Si un día no te da tiempo, haz la sesión mínima.",
   ex:[
   {n:"Sentadilla a la silla",sets:3,reps:"12-15",rir:"2-3",rest:60,how:"Una mancuerna en cada mano. Siéntate en la silla bajando en 3 segundos, aguanta 1 segundo sin dejarte caer y levántate sin impulso. Si te resulta fácil, usa una silla más baja.",alt:"Con las manos en las rodillas para ayudarte"},
-  {n:"Zancada atrás con apoyo",sets:3,reps:"8-10 / pierna",rir:"2-3",rest:60,how:"Agarrado al respaldo de una silla firme. Da un paso atrás, baja la rodilla de atrás hacia el suelo sin tocarlo y vuelve empujando con la pierna de delante.",alt:"Paso atrás más corto, bajando menos"},
+  {n:"Zancada atrás con apoyo",sets:3,reps:"8-10 / pierna",rir:"2-3",rest:60,how:"Agarrado al respaldo de una silla firme. Da un paso atrás, baja la rodilla de atrás hacia el suelo sin tocarlo y vuelve empujando con la pierna de delante.",alt:"Paso atrás más corto, bajando menos. Si notas la rodilla, baja menos o cambia a sentadilla a la silla"},
   {n:"Flexiones inclinadas",sets:3,reps:"8-12",rir:"2-3",rest:60,how:"Manos en una mesa o encimera firme, cuerpo recto de la cabeza a los pies. Baja el pecho hacia el borde y empuja. Cuanto más baja la superficie, más difícil.",alt:"Contra la pared"},
   {n:"Remo con mancuerna apoyado en una silla",sets:3,reps:"12-15 / brazo",rir:"2-3",rest:60,how:"Mano y rodilla apoyadas en la silla. Coge las dos mancuernas juntas con la otra mano y tira hacia la cadera. Junta la escápula y aguanta 2 segundos arriba.",alt:"Con una tobillera lastrada en la mano"},
   {n:"Puente de glúteo a una pierna",sets:3,reps:"8-12 / pierna",rir:"2-3",rest:60,how:"Tumbado en la colchoneta, un pie apoyado y la otra pierna estirada. Sube apretando el glúteo, aguanta 1 segundo y baja despacio.",alt:"Con las dos piernas y las tobilleras sobre la cadera"},
-  {n:"Levantarse del suelo",sets:3,reps:"3-5",rest:60,how:"Desde la colchoneta, levántate sin prisa apoyando una sola mano; si te sale fácil, ninguna.",alt:"Apoyando una mano en una silla"}]}}
+  {n:"Levantarse del suelo",sets:3,reps:"3-5",rest:60,how:"Desde la colchoneta, con un cojín bajo la rodilla que apoyes, levántate sin prisa ayudándote con una mano en una silla. Si notas molestia en la rodilla, que no pase de un 3-4 sobre 10.",alt:"Apoyando las dos manos en una silla"}]}}
 
 function sesCasa(w){return{type:"fuerza",t:"Fuerza B · en casa",dur:45,
   goal:"La misma idea que la Fuerza B del gimnasio, con lo que tienes en casa: cadera, piernas y espalda para recoger cosas y levantarte del suelo sin esfuerzo.",
@@ -545,10 +545,10 @@ function sesCasa(w){return{type:"fuerza",t:"Fuerza B · en casa",dur:45,
   {n:"Elevación lateral de pierna con tobilleras",sets:2,reps:"12-15 / lado",rest:45,how:"Tumbado de lado, con una sola tobillera. Sube la pierna de arriba recta, sin girar la cadera, y baja despacio. Si se te hace fácil, sube y baja más lento antes que añadir peso: tienen que sobrarte 2-3 repeticiones.",alt:"Sin tobillera"}]}}
 
 const PLAN={
-  1:{lun:sesA(1),mar:sesNat(1),mie:sesC(1)},   // jueves 3 de viaje: lunes, martes y miércoles
-  2:{mie:sesA(2),jue:sesNat(2),vie:sesC(2)},   // martes 8 festivo: miércoles, jueves y viernes
-  3:{lun:sesA(3),mie:sesNat(3),jue:sesC(3)},   // martes y miércoles en Almería: lunes Fuerza A, miércoles natación, jueves Fuerza B
-  4:{lun:sesCasaA(4),mie:sesCasa(4)}   // Navidad: sin gimnasio, las dos sesiones en casa (lunes 21 y miércoles 23)
+  1:{lun:sesCasaA(1),mie:sesCasa(1)},   // fiestas: en casa el lunes 28 y el miércoles 30
+  2:{mar:sesA(2),mie:sesNat(2),jue:sesC(2)},
+  3:{mar:sesA(3),mie:sesNat(3),jue:sesC(3)},
+  4:{mar:testFuerza(),mie:sesNat(4),jue:testMilla()}
 };
 const DAYS=w=>Object.keys(OFF).filter(d=>PLAN[w][d]);
 
