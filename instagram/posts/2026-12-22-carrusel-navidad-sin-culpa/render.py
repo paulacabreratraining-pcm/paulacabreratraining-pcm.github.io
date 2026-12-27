@@ -32,9 +32,9 @@ S = [
  ('2026-12-acantilado-riendo.jpg', 0.5, [('Una cena no deshace', BO, 72), ('meses de trabajo.', BO, 72)], 1010),
  ('2026-12-playa-cueva.jpg', 0.5, [('Descansar también', BO, 72), ('es parte del plan.', BO, 72)], 1010),
  ('2026-12-rocas-sentada.jpg', 0.5, [('No tienes que', BO, 72), ('ganarte la comida.', BO, 72)], 1010),
- ('2026-12-acantilado-mirando-al-lado.jpg', 0.5, [('Enero no es', BO, 72), ('para castigarte.', BO, 72)], 1010),
+ ('2026-12-hyrox/22e99e3a.jpg', 0.3, [('Enero no es', BO, 72), ('para castigarte.', BO, 72)], 1010),
  ('2026-12-atardecer-de-espaldas.jpg', 0.4, [('Disfruta.', BO, 72), ('Seguimos cuando vuelvas.', BO, 64)], 1010),
- ('2026-12-playa-atardecer-selfie.jpg', 0.5, [('Guárdalo para estas fiestas', BO, 62), ('y mándaselo a quien lo necesite', ME, 44)], 1030),
+ ('2026-12-hyrox/b3abff67.jpg', 0.1, [('Guárdalo para estas fiestas', BO, 62), ('y mándaselo a quien lo necesite', ME, 44)], 1030),
 ]
 ims = []
 for i, (f, pos, lineas, y) in enumerate(S, 1):
