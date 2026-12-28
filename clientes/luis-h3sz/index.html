@@ -451,7 +451,7 @@ const vidBtn=e=>`<a class="vid" href="${esc(vidUrl(e))}" target="_blank" rel="no
 
 /* ================= Plan · bloque 2 · 4 semanas · fase Base ================= */
 const FOCUS={
-  1:["Bloque 3: empezamos en casa","¡Empezamos el bloque 3, Luis! Las fiestas siguen, así que esta semana entrenas en casa: el lunes la Fuerza A y el miércoles la B. Al levantarte del suelo, pon un cojín bajo la rodilla y ayúdate con una mano en una silla; si la rodilla molesta más de un 3-4 sobre 10, me avisas. Y en los paseos, que siempre puedas hablar. ¡Feliz año nuevo!"],
+  1:["Bloque 3: empezamos en casa","¡Empezamos el bloque 3, Luis! El lunes haces la Fuerza A en casa y el miércoles vuelves al gimnasio con la Fuerza B, retomando tus pesos. Al levantarte del suelo, pon un cojín bajo la rodilla y ayúdate con una mano en una silla; si la rodilla molesta más de un 3-4 sobre 10, me avisas. Y en los paseos, que siempre puedas hablar. ¡Feliz año nuevo!"],
   2:["Vuelta al gimnasio","¡De vuelta al gimnasio! Retomas los pesos donde los dejaste, y en la sentadilla ya coges la de 15 kg: si te salen 8-10, perfecto, desde ahí vuelves a sumar. El miércoles 6 es Reyes: si la piscina está cerrada, cambia la natación por un paseo tranquilo de 45 minutos. En la piscina, 1 largo y 30 segundos de pausa, tranquilo."],
   3:["La última antes de las pruebas","Sigue lo que te diga la app: sumar repeticiones o subir un poco. Es la última semana antes de las pruebas, así que nada de llegar al límite: 2-3 en la recámara, como siempre. Los paseos y el monte, de poder hablar."],
   4:["Semana de pruebas","¡Toca ver todo lo que has mejorado desde noviembre! Martes, test de fuerza y medidas; miércoles, natación muy suave; jueves, la milla en el mismo recorrido de siempre. Hasta el jueves, paseos cortos y tranquilos (5 km como mucho, RPE 4). En los tests, para cuando la técnica empiece a fallar: no hace falta llegar al «no puedo más»."]
@@ -545,7 +545,7 @@ function sesCasa(w){return{type:"fuerza",t:"Fuerza B · en casa",dur:45,
   {n:"Elevación lateral de pierna con tobilleras",sets:2,reps:"12-15 / lado",rest:45,how:"Tumbado de lado, con una sola tobillera. Sube la pierna de arriba recta, sin girar la cadera, y baja despacio. Si se te hace fácil, sube y baja más lento antes que añadir peso: tienen que sobrarte 2-3 repeticiones.",alt:"Sin tobillera"}]}}
 
 const PLAN={
-  1:{lun:sesCasaA(1),mie:sesCasa(1)},   // fiestas: en casa el lunes 28 y el miércoles 30
+  1:{lun:sesCasaA(1),mie:sesC(1)},   // lunes 28 en casa, miércoles 30 en el gimnasio
   2:{mar:sesA(2),mie:sesNat(2),jue:sesC(2)},
   3:{mar:sesA(3),mie:sesNat(3),jue:sesC(3)},
   4:{mar:testFuerza(),mie:sesNat(4),jue:testMilla()}
