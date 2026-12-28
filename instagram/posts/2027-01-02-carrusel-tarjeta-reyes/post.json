@@ -1,0 +1,50 @@
+{
+  "fecha": "2027-01-02",
+  "hora": "19:00",
+  "formato": "carrusel",
+  "pilar": "Oferta",
+  "tema": "Tarjeta regalo para Reyes en formato nota del móvil (lista de regalos con casillas). BORRADOR con fotos del banco: se cambian por las 2 fotos nuevas de Paula cuando las mande",
+  "ganchos": [
+    [
+      "Regalos de Reyes: lista con «Algo que no acabe en un cajón» marcado",
+      9,
+      "elegido (se reconoce al instante y lleva a deslizar)"
+    ],
+    [
+      "¿Aún sin regalo para Reyes?",
+      7,
+      ""
+    ],
+    [
+      "Regala algo que no acabe en un cajón",
+      8,
+      "ya usado en el reel del 15/12 (no salió)"
+    ]
+  ],
+  "diapositivas": [
+    "Nota «Regalos de Reyes»: otra colonia, más calcetines, una taza con frase (tachados) · Algo que no acabe en un cajón (marcado)",
+    "Regalar entrenamiento: un plan online hecho a su medida o sesiones conmigo en persona.",
+    "Cómo funciona: 1. Me escribes REGALO · 2. Te preparo la tarjeta con su nombre y el tuyo · 3. Se la mandas o la imprimes",
+    "Y después: lo primero será su valoración. Tiene 6 meses para empezar.",
+    "Para no olvidarlo: mándaselo a quien siempre se queda sin ideas para Reyes."
+  ],
+  "slides": [
+    "slide-1.jpg",
+    "slide-2.jpg",
+    "slide-3.jpg",
+    "slide-4.jpg",
+    "slide-5.jpg"
+  ],
+  "texto": "Mi lista de Reyes ya está hecha 🎁\n\nSi este año quieres regalar algo que no acabe en un cajón, puedes regalar entrenamiento: un plan online hecho a su medida o sesiones conmigo en persona.\n\nTe preparo la tarjeta con su nombre y el tuyo, lista para mandar al móvil o imprimir. Lo primero será su valoración y tiene 6 meses para empezar.\n\nEscríbeme REGALO por mensaje directo y te cuento las opciones.",
+  "hashtags": [
+    "#tarjetaregalo",
+    "#reyesmagos",
+    "#entrenamientodefuerza",
+    "#malaga",
+    "#entrenadorapersonalmalaga"
+  ],
+  "fotosHasta": "2027-01-01T20:00:00+01:00",
+  "montaje": "render.py (nota del móvil sobre fotos de fotos-paula/)",
+  "aprobado": false,
+  "publicado": false
+}
