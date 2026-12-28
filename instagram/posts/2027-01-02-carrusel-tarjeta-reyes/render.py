@@ -57,7 +57,7 @@ def pie(im, n):
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5))); im.alpha_composite(lay)
 # (foto, posición, y de la nota, título, filas)
 S = [
- ('2026-12-gasolinera-gafas.jpg', 0.5, 900, 'Regalos de Reyes', [('o', 'Otra colonia'), ('o', 'Más calcetines'), ('o', 'Una taza con frase'), ('x', 'Algo que no acabe en un cajón')]),
+ ('2026-12-gasolinera-gafas.jpg', 0.5, 90, 'Regalos de Reyes', [('o', 'Otra colonia'), ('o', 'Más calcetines'), ('o', 'Una taza con frase'), ('x', 'Algo que no acabe en un cajón')]),
  ('2026-12-cinta-de-espaldas.jpg', 0.5, 120, 'Regalar entrenamiento', [('t', 'Un plan online hecho a su medida'), ('t', 'o sesiones conmigo en persona.')]),
  ('2026-12-hyrox/44ed9bd4.jpg', 0.5, 110, 'Cómo funciona', [('n', 1, 'Me escribes REGALO'), ('n', 2, 'Te preparo la tarjeta'), ('t', '      con su nombre y el tuyo'), ('n', 3, 'Se la mandas o la imprimes')]),
  ('2026-12-playa-atardecer-selfie.jpg', 0.5, 760, 'Y después', [('t', 'Lo primero será su valoración.'), ('t', 'Tiene 6 meses para empezar.')]),
