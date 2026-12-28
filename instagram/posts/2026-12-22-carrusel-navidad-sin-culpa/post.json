@@ -3,7 +3,7 @@
   "hora": "19:00",
   "formato": "carrusel",
   "pilar": "Confianza",
-  "tema": "Navidad sin culpa: «Lo que me gustaría que supieras estas fiestas», frases reflexivas sobre fotos del banco (estilo elegido por Paula el 20/12). 27/12: fotos 5 y 7 cambiadas por fotos entrenando (air bike y trineo) a petición de Paula; propuesto para el lunes 28 porque el 22 pasó sin publicar",
+  "tema": "Navidad sin culpa: «Lo que me gustaría que supieras estas fiestas» en formato burbujas de mensaje (pregunta en gris, respuesta de Paula en rosa), elegido por Paula el 28/12 tras mirar tendencias. 5 fotos del banco y 2 entrenando (wall ball y tumbada); sin fotos de trineo (repetidas) ni de la bici de aire",
   "ganchos": [
     [
       "Lo que me gustaría que supieras estas fiestas",
@@ -32,13 +32,13 @@
   "aprobado": false,
   "publicado": false,
   "diapositivas": [
-    "Lo que me gustaría que supieras estas fiestas",
-    "Una cena no deshace meses de trabajo.",
-    "Descansar también es parte del plan.",
-    "No tienes que ganarte la comida.",
-    "Enero no es para castigarte.",
-    "Disfruta. Seguimos cuando vuelvas.",
-    "Guárdalo para estas fiestas y mándaselo a quien lo necesite"
+    "paula, ¿cómo llevo las fiestas? → Te dejo lo que me gustaría que supieras. Desliza →",
+    "¿y si me paso en la cena de Navidad? → Una cena no deshace meses de trabajo.",
+    "llevo una semana sin entrenar… → Descansar también es parte del plan.",
+    "mañana entreno el doble para compensar → No tienes que ganarte la comida.",
+    "el 2 de enero, a darlo todo para recuperar → Enero no es para castigarte.",
+    "¿entonces qué hago? → Disfruta. Seguimos cuando vuelvas.",
+    "Guárdalo para estas fiestas y mándaselo a quien lo necesite. → guardado"
   ],
   "slides": [
     "slide-1.jpg",
@@ -49,5 +49,5 @@
     "slide-6.jpg",
     "slide-7.jpg"
   ],
-  "montaje": "render.py (fotos de fotos-paula/, letra tipo diario)"
+  "montaje": "render.py (burbujas de mensaje sobre fotos de fotos-paula/)"
 }
