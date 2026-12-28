@@ -30,7 +30,7 @@
     "#entrenadorapersonalmalaga"
   ],
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "diapositivas": [
     "paula, ¿cómo llevo las fiestas? → Te dejo lo que me gustaría que supieras. Desliza →",
     "¿y si me paso en la cena de Navidad? → Una cena no deshace meses de trabajo.",
@@ -49,5 +49,6 @@
     "slide-6.jpg",
     "slide-7.jpg"
   ],
-  "montaje": "render.py (burbujas de mensaje sobre fotos de fotos-paula/)"
+  "montaje": "render.py (burbujas de mensaje sobre fotos de fotos-paula/)",
+  "metricoolId": 489861798
 }
