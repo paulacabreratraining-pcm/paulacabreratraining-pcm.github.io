@@ -1,0 +1,38 @@
+{
+  "fecha": "2027-01-07",
+  "hora": "19:00",
+  "formato": "reel",
+  "pilar": "Confianza",
+  "tema": "Humor amable: enero en el gimnasio visto por la monitora (caras nuevas, «¿y esto para qué sirve?», la sentadilla una y otra vez, ver volver a quien empezó). Texto por foto sobre 5 fotos del banco (12 s). Era la idea aprobada para el 8/1; pasa al jueves 7",
+  "ganchos": [
+    [
+      "Enero en el gimnasio, visto por la monitora",
+      9,
+      "elegido"
+    ],
+    [
+      "Cosas de dar clases en enero",
+      8,
+      ""
+    ],
+    [
+      "Lo que veo en el gimnasio cada enero",
+      7,
+      ""
+    ]
+  ],
+  "texto": "Enero en el gimnasio, visto desde el otro lado 😅\n\nCaras nuevas en cada clase, muchas preguntas y la sentadilla explicada unas cuantas veces al día. Y me encanta.\n\nSi estás empezando este mes, pregunta todo lo que necesites. Para eso estamos las monitoras y los monitores, y nadie nace sabiendo usar una máquina.\n\nLo mejor de enero, para mí, es ver a quien empezó volver la semana siguiente 🫶\n\n¿Tú también has vuelto este mes? 👇",
+  "hashtags": [
+    "#gimnasio",
+    "#propositos2027",
+    "#entrenadorapersonal",
+    "#malaga",
+    "#entrenadorapersonalmalaga"
+  ],
+  "video": "reel.mp4",
+  "portada": "portada.jpg",
+  "montaje": "reel.json (python3 instagram/reel_fotos.py)",
+  "musica": "Sin música: la pone Paula al subirlo a mano",
+  "aprobado": false,
+  "publicado": false
+}

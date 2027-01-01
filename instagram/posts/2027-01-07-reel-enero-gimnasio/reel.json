@@ -1,0 +1,9 @@
+{
+ "fotos": [
+  {"f": "fotos-paula/2026-12-hyrox/22e99e3a.jpg", "pos": 0.5, "dur": 2.8, "texto": [["Enero en el gimnasio,", 70], ["visto por la monitora", 70]], "y": 1460},
+  {"f": "fotos-paula/2026-12-hyrox/963ef4b9.jpg", "pos": 0.5, "dur": 2.4, "texto": [["Caras nuevas", 66], ["en cada clase", 66]], "y": 1500},
+  {"f": "fotos-paula/2026-12-empuje-trineo-frente.jpg", "pos": 0.5, "dur": 2.8, "texto": [["«¿Y esto para qué sirve?»", 62], ["Pregunta, que me encanta.", 62]], "y": 1480},
+  {"f": "fotos-paula/2026-12-hyrox/b3abff67.jpg", "pos": 0.5, "dur": 2.6, "texto": [["Explicar la sentadilla", 66], ["una y otra vez (y feliz)", 66]], "y": 1480},
+  {"f": "fotos-paula/2026-12-hyrox/d6545d4c.jpg", "pos": 0.5, "dur": 3.2, "texto": [["Y ver a quien empezó", 66], ["volver la semana siguiente.", 62]], "y": 330}
+ ]
+}

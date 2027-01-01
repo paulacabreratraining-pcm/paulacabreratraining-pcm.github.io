@@ -1,0 +1,9 @@
+{
+ "fotos": [
+  {"f": "fotos-paula/2026-12-hyrox/d1aaa5ff.jpg", "pos": 0.5, "dur": 2.8, "texto": [["¿Agujetas por volver", 70], ["al gimnasio?", 70]], "y": 330},
+  {"f": "fotos-paula/2026-12-hyrox/963ef4b9.jpg", "pos": 0.5, "dur": 2.6, "texto": [["Son normales cuando", 64], ["el ejercicio es nuevo.", 64]], "y": 1460},
+  {"f": "fotos-paula/2026-12-hyrox/3710947d.jpg", "pos": 0.5, "dur": 2.6, "texto": [["Pero no miden si", 64], ["el entreno ha funcionado.", 64]], "y": 300},
+  {"f": "fotos-paula/2026-12-hyrox/ca51ace8.jpg", "pos": 0.5, "dur": 2.6, "texto": [["Si repites, el cuerpo", 64], ["se adapta y duelen menos.", 64]], "y": 300},
+  {"f": "fotos-paula/2026-12-pared-gris-sonriendo.jpg", "pos": 0.4, "dur": 3.2, "texto": [["Lo que cuenta: volver", 64], ["y subir poco a poco.", 64]], "y": 1480}
+ ]
+}

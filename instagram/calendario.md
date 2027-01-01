@@ -37,7 +37,8 @@ Estados: Borrador → Aprobado → Programado/Publicado.
 | 2026-12-30 | 19:00 | Reel | Confianza | Reel de frase de fin de año: «Para 2027 no quiero empezar de cero. Quiero seguir.» (4 fotos del banco, 13 s; miércoles porque el 29 es su cumpleaños y el 31 Nochevieja) | `posts/2026-12-30-reel-no-empezar-de-cero` | Borrador |
 | 2027-01-02 | 19:00 | Carrusel | Oferta | Tarjeta regalo para Reyes en formato nota del móvil («Regalos de Reyes» con casillas). Fotos: las 2 nuevas de Paula (hasta el jueves 1 a las 20:00); si no, las del banco | `posts/2027-01-02-carrusel-tarjeta-reyes` | Borrador |
 | 2027-01-03 | 19:00 | Carrusel | Educa | Que tu propósito de entrenar llegue a marzo (Oscarsson 2020 y Lally 2010 verificados; 7 fotos del banco) | `posts/2027-01-03-carrusel-proposito-marzo` | Borrador |
-| 2027-01-08 | 19:00 | Reel | Confianza | Humor: cosas que solo entiende quien da clases… en enero (gimnasio lleno) | — | Idea aprobada (movida desde el 31/12) |
+| 2027-01-05 | 19:00 | Reel | Educa | ¿Agujetas por volver al gimnasio? Normales con ejercicio nuevo, no miden el entreno y bajan al repetir (Schoenfeld y Contreras, 2013, verificado; 5 fotos del banco, 12 s) | `posts/2027-01-05-reel-agujetas` | Borrador |
+| 2027-01-07 | 19:00 | Reel | Confianza | Humor amable: «Enero en el gimnasio, visto por la monitora» (idea aprobada para el 8/1, pasa al jueves 7; 5 fotos del banco, 12 s). Si graba clips en el gimnasio, se rehace en vídeo | `posts/2027-01-07-reel-enero-gimnasio` | Borrador |
 | 2027-01-13 | 19:00 | Reel | Educa | Qué es HYROX en 30 segundos (antes carrusel; fuente: hyrox.com) | — | Idea |
 | 2027-01-15 | 19:00 | Reel | Confianza | Reel de frase · 3 (serie cada 2–4 semanas) | — | Idea. «Por qué me hice entrenadora» pasa a reserva |
 | 2027-01-19 | 19:00 | Reel | Confianza | Recargando batería: del 1 % al 100 % entrenando (movido del 15/12; grabar cuando se le pase la muela) | — | Clips en «Grabar» |

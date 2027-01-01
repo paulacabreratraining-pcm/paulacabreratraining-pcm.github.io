@@ -1,0 +1,41 @@
+{
+  "fecha": "2027-01-05",
+  "hora": "19:00",
+  "formato": "reel",
+  "pilar": "Educa",
+  "tema": "Agujetas al volver al gimnasio: son normales con un ejercicio nuevo, no miden si el entreno funcionó y bajan al repetir. Texto por foto sobre 5 fotos del banco (12 s)",
+  "ganchos": [
+    [
+      "¿Agujetas por volver al gimnasio?",
+      9,
+      "elegido (cuadra con la primera semana de enero)"
+    ],
+    [
+      "Las agujetas no miden tu entreno",
+      9,
+      ""
+    ],
+    [
+      "Más agujetas no es mejor entreno",
+      8,
+      ""
+    ]
+  ],
+  "fuentes": [
+    "Schoenfeld, B. J., & Contreras, B. (2013). Is postexercise muscle soreness a valid indicator of muscular adaptations? Strength and Conditioning Journal, 35(5), 16-21. https://bretcontreras.com/wp-content/uploads/Is-Postexercise-Muscle-Soreness-a-Valid-Indicator-of-Muscular-Adaptations.pdf (DOMS ligadas a ejercicio nuevo o poco habitual; pico hacia las 48 h; no sirven como medida definitiva de resultados; bajan con el efecto de la carga repetida)"
+  ],
+  "texto": "¿Agujetas estos días por volver al gimnasio? Tranqui, es normal.\n\nSalen sobre todo cuando el ejercicio es nuevo o hace tiempo que no lo haces. Suelen notarse más hacia los dos días y luego se van.\n\nLo que no hacen es decirte si el entreno ha funcionado. Una revisión lo deja claro: las agujetas no sirven para medir lo bien que has entrenado (Schoenfeld y Contreras, 2013).\n\nY si repites el mismo ejercicio, el cuerpo se adapta y cada vez duelen menos. No entrenas peor: te has acostumbrado.\n\nAsí que no busques acabar sin poder andar. Vuelve, sube poco a poco y apunta lo que haces 📌\n\nSi quieres que te ayude con tu plan, escríbeme EMPEZAR.",
+  "hashtags": [
+    "#agujetas",
+    "#entrenamientodefuerza",
+    "#gimnasio",
+    "#malaga",
+    "#entrenadorapersonalmalaga"
+  ],
+  "video": "reel.mp4",
+  "portada": "portada.jpg",
+  "montaje": "reel.json (python3 instagram/reel_fotos.py)",
+  "musica": "Sin música: la pone Paula al subirlo a mano",
+  "aprobado": false,
+  "publicado": false
+}
